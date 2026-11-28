@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="90" viewBox="0 0 970 90" role="img" aria-label="THE LATEST saves you time.">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#060924"/>
+      <stop offset="0.6" stop-color="#0d1730"/>
+      <stop offset="1" stop-color="#1b315b"/>
+    </linearGradient>
+  </defs>
+  <rect width="970" height="90" fill="url(#bg1)"/>
+  <!-- speed streaks -->
+  <g fill="#3f78b6">
+    <rect x="560" y="18" width="150" height="4" opacity="0.55"/>
+    <rect x="600" y="30" width="96" height="4" opacity="0.35"/>
+    <rect x="540" y="58" width="120" height="4" opacity="0.35"/>
+    <rect x="590" y="70" width="170" height="4" opacity="0.55"/>
+  </g>
+  <rect width="8" height="90" fill="#3f78b6"/>
+  <!-- wordmark (matches header logo) -->
+  <g font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="-1">
+    <rect x="30" y="26" width="74" height="38" fill="#f2edf8"/>
+    <text x="35" y="56" fill="#2d214f">THE</text>
+    <rect x="104" y="26" width="132" height="38" fill="#3f78b6"/>
+    <text x="110" y="56" fill="#ffffff">LATEST</text>
+  </g>
+  <text x="252" y="56" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="-1" fill="#ffffff">saves you time.</text>
+  <!-- stopwatch -->
+  <g transform="translate(772 45)" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round">
+    <circle r="22"/>
+    <line x1="0" y1="-22" x2="0" y2="-28"/>
+    <line x1="-7" y1="-30" x2="7" y2="-30"/>
+    <line x1="16" y1="-16" x2="21" y2="-21"/>
+    <line x1="0" y1="0" x2="10" y2="-10" stroke="#7fb0e6"/>
+  </g>
+  <!-- CTA -->
+  <rect x="808" y="28" width="142" height="34" fill="#ffffff"/>
+  <text x="879" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" letter-spacing="0.8" fill="#1a2f50">GET CAUGHT UP →</text>
+</svg>

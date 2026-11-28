@@ -6,6 +6,18 @@
 [dev]
   targetPort = 5173
 
+# rss-aggregator-impl.cjs and perspective.cjs load the frontend source registry
+# via a runtime-computed dynamic import, which the function bundler can't trace.
+# Ship those files alongside every function so ../../src/utils/ resolves.
+# The bundler writes a "type": "commonjs" package.json at each function root,
+# so src/utils/package.json is shipped too to keep these files loading as ESM.
+[functions]
+  included_files = [
+    "src/utils/package.json",
+    "src/utils/sourceProfiles.js",
+    "src/utils/sourceUtils.js",
+  ]
+
 [functions."warmContent"]
   schedule = "@hourly"
 

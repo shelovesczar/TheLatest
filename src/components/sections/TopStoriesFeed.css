@@ -1,0 +1,762 @@
+/* Top Stories feed (Home): X-style single-column timeline with The Compass.
+   Uses only the site's design tokens from App.css so it follows both themes. */
+
+.tsf-window {
+  position: relative;
+  max-height: 82vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-hover) transparent;
+}
+
+/* Neutralise the global `button:hover` accent border from index.css. */
+:where(.tsf-section) button:hover {
+  border-color: var(--border-hover);
+}
+
+/* ── Sticky header: Compass switch + filters ── */
+.tsf-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 12px 16px 10px;
+  background: color-mix(in srgb, var(--bg-secondary) 86%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.tsf-compass-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tsf-compass-icon {
+  flex-shrink: 0;
+  font-size: 1.6rem;
+  color: var(--accent-color);
+}
+
+.tsf-compass-text {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.tsf-switch-wrap {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tsf-switch-side {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.tsf-switch-side.is-on {
+  color: var(--text-primary);
+}
+
+.tsf-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--border-hover);
+  border-radius: 999px;
+  background: var(--bg-tertiary);
+  cursor: pointer;
+  transition: background var(--transition-base);
+}
+
+.tsf-switch.is-on {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.tsf-switch-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base);
+}
+
+.tsf-switch.is-on .tsf-switch-knob {
+  transform: translateX(20px);
+}
+
+.tsf-switch:focus-visible,
+.tsf-chip:focus-visible,
+.tsf-action:focus-visible,
+.tsf-more-btn:focus-visible,
+.tsf-source-tab:focus-visible,
+.tsf-coverage-toggle:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.tsf-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 10px;
+}
+
+.tsf-filter-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.tsf-filter-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.tsf-chip {
+  padding: 4px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tsf-chip:hover {
+  border-color: var(--accent-color);
+  color: var(--text-primary);
+}
+
+.tsf-chip.is-active {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.tsf-chip--liberal.is-active {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.tsf-chip--centrist.is-active {
+  background: #6b7280;
+  border-color: #6b7280;
+  color: #ffffff;
+}
+
+.tsf-chip--conservative.is-active {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
+.tsf-source-filter select {
+  max-width: 200px;
+  padding: 4px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.tsf-clear {
+  padding: 4px 10px;
+  border: 0;
+  background: none;
+  color: var(--accent-color);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.tsf-clear:hover {
+  border: 0;
+  text-decoration: underline;
+}
+
+.tsf-compass-note {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+}
+
+/* ── Feed items ── */
+.tsf-item {
+  border-bottom: 1px solid var(--border-color);
+  transition: background var(--transition-fast);
+}
+
+.tsf-item:hover {
+  background: color-mix(in srgb, var(--accent-light) 40%, transparent);
+}
+
+.tsf-item--group {
+  box-shadow: inset 3px 0 0 var(--accent-color);
+}
+
+.tsf-group-bar {
+  padding: 10px 16px 0 68px;
+}
+
+.tsf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--border-hover);
+  border-radius: 999px;
+  background: var(--accent-light);
+  color: var(--accent-color);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.tsf-story {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.tsf-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--gradient-brand-soft);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.tsf-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-size: 0.86rem;
+  color: var(--text-tertiary);
+}
+
+.tsf-outlet {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 800;
+}
+
+.tsf-outlet:hover {
+  border: 0;
+  text-decoration: underline;
+}
+
+.tsf-headline {
+  margin: 2px 0 4px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.tsf-headline a {
+  color: var(--text-primary);
+}
+
+.tsf-headline a:hover {
+  color: var(--accent-color);
+}
+
+.tsf-excerpt {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Reserves the frame before the image loads so the feed never jumps. */
+.tsf-media {
+  margin-top: 10px;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--bg-tertiary);
+}
+
+.tsf-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Image sits beside the text as a thumbnail rather than a full-width block,
+   so several stories fit in the feed window at once. */
+.tsf-story-body.has-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  column-gap: 14px;
+  align-items: start;
+}
+
+.tsf-story-body.has-media > * {
+  grid-column: 1;
+}
+
+.tsf-story-body.has-media > .tsf-media {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  margin-top: 2px;
+  aspect-ratio: 4 / 3;
+}
+
+.tsf-story-body.has-media > .tsf-actions {
+  grid-column: 1 / -1;
+}
+
+.tsf-story-body.has-media .tsf-excerpt {
+  -webkit-line-clamp: 2;
+}
+
+.tsf-actions {
+  display: flex;
+  gap: 4px;
+  margin: 8px 0 -6px -8px;
+}
+
+.tsf-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-tertiary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tsf-action:hover {
+  border: 0;
+  color: var(--accent-color);
+  background: var(--accent-light);
+}
+
+.tsf-action[aria-pressed="true"] {
+  color: var(--accent-color);
+}
+
+/* ── Side-by-Side source tabs ── */
+.tsf-source-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 16px 0 68px;
+  padding: 6px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+}
+
+.tsf-source-arrow {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.7rem;
+}
+
+.tsf-source-tabs {
+  flex: 1;
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tsf-source-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tsf-source-tab {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.tsf-source-tab.is-active {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.tsf-source-counter {
+  flex-shrink: 0;
+  min-width: 36px;
+  text-align: right;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+}
+
+/* ── The Compass meter ── */
+.tsf-meter {
+  margin: 10px 16px 0 68px;
+  padding: 10px 12px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+}
+
+.tsf-meter-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tsf-meter-track-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tsf-meter-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1d4ed8 0%, #93c5fd 25%, #d1d5db 50%, #fca5a5 75%, #b91c1c 100%);
+}
+
+.tsf-meter-dot {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border: 3px solid #6b7280;
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0.65;
+  transform: translate(-50%, -50%);
+  transition: left var(--transition-slow), opacity var(--transition-base);
+  box-shadow: var(--shadow-sm);
+}
+
+.tsf-meter-dot.is-active {
+  width: 18px;
+  height: 18px;
+  opacity: 1;
+  z-index: 1;
+}
+
+.tsf-meter-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-tertiary);
+}
+
+.tsf-meter-label {
+  min-width: 84px;
+  text-align: right;
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: var(--text-tertiary);
+}
+
+.tsf-meter-method {
+  margin-top: 6px;
+  font-size: 0.74rem;
+  color: var(--text-tertiary);
+}
+
+.tsf-meter-method-label {
+  font-weight: 700;
+}
+
+.tsf-meter-method-link {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-hover);
+  text-underline-offset: 2px;
+}
+
+.tsf-meter-method-link:hover {
+  color: var(--accent-color);
+}
+
+.tsf-meter-why {
+  margin: 6px 0 0;
+  font-size: 0.86rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.tsf-meter-why--loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.tsf-spinner {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--border-hover);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ── Coverage snapshot ── */
+.tsf-coverage {
+  margin: 0 16px 12px 68px;
+  padding: 8px 12px;
+  border: 1px dashed var(--border-hover);
+  border-radius: var(--radius-sm);
+}
+
+.tsf-coverage-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 0.8rem;
+}
+
+.tsf-coverage-spread {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.tsf-coverage-gap {
+  color: var(--text-secondary);
+}
+
+.tsf-coverage-gap::before {
+  content: "⚠ ";
+  color: var(--accent-color);
+}
+
+.tsf-coverage-toggle {
+  margin-left: auto;
+  padding: 2px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-primary);
+  color: var(--accent-color);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.tsf-coverage-list {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.tsf-coverage-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+.tsf-coverage-row.is-active {
+  border-color: var(--accent-color);
+  box-shadow: inset 3px 0 0 var(--accent-color);
+}
+
+.tsf-coverage-row:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.tsf-coverage-outlet {
+  font-weight: 800;
+}
+
+.tsf-coverage-lean {
+  font-weight: 800;
+  text-align: right;
+}
+
+.tsf-coverage-headline {
+  grid-column: 1 / -1;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.tsf-coverage-method {
+  grid-column: 1 / -1;
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+}
+
+/* ── Show more / end of feed ── */
+.tsf-more {
+  padding: 16px;
+  text-align: center;
+}
+
+.tsf-more-btn {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-color);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.tsf-more-btn:hover {
+  background: var(--accent-hover);
+  border: 0;
+}
+
+.tsf-end-note,
+.tsf-empty {
+  margin: 0;
+  padding: 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-tertiary);
+}
+
+.tsf-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 20;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-color);
+  color: #ffffff;
+  font-weight: 600;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+
+.tsf-toast.is-visible {
+  opacity: 1;
+}
+
+/* ── Small screens: no inner scroll trap, tighter gutters ── */
+@media (max-width: 640px) {
+  .tsf-window {
+    max-height: none;
+    overflow: visible;
+  }
+
+  /* Without the inner scroll window the header would stick under the
+     site header, so let it scroll away with the page. */
+  .tsf-header {
+    position: static;
+  }
+
+  .tsf-compass-banner {
+    flex-wrap: wrap;
+  }
+
+  .tsf-compass-text {
+    font-size: 0.92rem;
+  }
+
+  .tsf-group-bar,
+  .tsf-source-nav,
+  .tsf-meter,
+  .tsf-coverage {
+    margin-left: 16px;
+  }
+
+  .tsf-group-bar {
+    padding-left: 16px;
+  }
+
+  .tsf-story-body.has-media {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    column-gap: 10px;
+  }
+
+  .tsf-story-body.has-media > .tsf-media {
+    aspect-ratio: 1 / 1;
+  }
+
+  .tsf-story-body.has-media .tsf-excerpt {
+    -webkit-line-clamp: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tsf-switch,
+  .tsf-switch-knob,
+  .tsf-meter-dot,
+  .tsf-toast {
+    transition: none;
+  }
+
+  .tsf-spinner {
+    animation: none;
+  }
+}

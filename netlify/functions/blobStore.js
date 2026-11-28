@@ -17,6 +17,8 @@ const STORE_NAMES = {
   clientErrors: "client-errors",
   passwordResets: "password-resets",
   storyTakes: "story-takes",
+  compassScores: "compass-scores",
+  compassReview: "compass-review-queue",
 };
 
 let localEnvCache = null;

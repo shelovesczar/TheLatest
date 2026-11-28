@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="90" viewBox="0 0 970 90" role="img" aria-label="THE LATEST provides everything you want, all in one place.">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2d4b83"/>
+      <stop offset="1" stop-color="#1a2f50"/>
+    </linearGradient>
+  </defs>
+  <rect width="970" height="90" fill="url(#bg2)"/>
+  <rect width="8" height="90" fill="#f2edf8"/>
+  <!-- wordmark (matches header logo) -->
+  <g font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="-1">
+    <rect x="30" y="26" width="74" height="38" fill="#f2edf8"/>
+    <text x="35" y="56" fill="#2d214f">THE</text>
+    <rect x="104" y="26" width="132" height="38" fill="#3f78b6"/>
+    <text x="110" y="56" fill="#ffffff">LATEST</text>
+  </g>
+  <g font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="19" letter-spacing="-0.5">
+    <text x="252" y="41" fill="#ffffff">provides everything you want,</text>
+    <text x="252" y="66" fill="#9fc3ec">all in one place.</text>
+  </g>
+  <!-- category chips funneling into one place -->
+  <g fill="none" stroke="#9fc3ec" stroke-width="1.5">
+    <rect x="580" y="16" width="62" height="22"/><rect x="648" y="16" width="62" height="22"/><rect x="716" y="16" width="62" height="22"/>
+    <rect x="580" y="52" width="62" height="22"/><rect x="648" y="52" width="62" height="22"/><rect x="716" y="52" width="62" height="22"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-weight="700" font-size="9" letter-spacing="0.5" text-anchor="middle" fill="#ffffff">
+    <text x="611" y="31">NEWS</text><text x="679" y="31">SPORTS</text><text x="747" y="31">TECH</text>
+    <text x="611" y="67">VIDEOS</text><text x="679" y="67">PODCASTS</text><text x="747" y="67">OPINION</text>
+  </g>
+  <path d="M790 25 L800 45 L790 65" fill="none" stroke="#9fc3ec" stroke-width="3"/>
+  <!-- CTA -->
+  <rect x="808" y="28" width="142" height="34" fill="#ffffff"/>
+  <text x="879" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" letter-spacing="0.8" fill="#1a2f50">SEE IT ALL →</text>
+</svg>

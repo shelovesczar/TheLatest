@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="90" viewBox="0 0 970 90" role="img" aria-label="THE LATEST shows the same story from all angles.">
+  <rect width="970" height="90" fill="#f2f6fc"/>
+  <rect width="8" height="90" fill="#2d4b83"/>
+  <rect y="86" width="970" height="4" fill="#2d4b83"/>
+  <!-- wordmark (inverted for light background) -->
+  <g font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="-1">
+    <rect x="30" y="26" width="74" height="38" fill="#1a2f50"/>
+    <text x="35" y="56" fill="#ffffff">THE</text>
+    <rect x="104" y="26" width="132" height="38" fill="#3f78b6"/>
+    <text x="110" y="56" fill="#ffffff">LATEST</text>
+  </g>
+  <g font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="20" letter-spacing="-0.5">
+    <text x="252" y="41" fill="#1a2f50">shows the same story</text>
+    <text x="252" y="66" fill="#3f78b6">from all angles.</text>
+  </g>
+  <!-- viewpoints converging on one story -->
+  <g transform="translate(708 45)">
+    <g stroke-width="3" stroke-linecap="round">
+      <line x1="-110" y1="-24" x2="-14" y2="-2" stroke="#3f78b6"/>
+      <line x1="-110" y1="0" x2="-15" y2="0" stroke="#8fa8cf"/>
+      <line x1="-110" y1="24" x2="-14" y2="2" stroke="#c0504d"/>
+    </g>
+    <circle cx="-110" cy="-24" r="4.5" fill="#3f78b6"/>
+    <circle cx="-110" cy="0" r="4.5" fill="#8fa8cf"/>
+    <circle cx="-110" cy="24" r="4.5" fill="#c0504d"/>
+    <rect x="-11" y="-11" width="22" height="22" fill="#1a2f50" transform="rotate(45)"/>
+    <g font-family="Arial, sans-serif" font-weight="700" font-size="9" letter-spacing="1.2" fill="#5f7ea9" text-anchor="end">
+      <text x="-120" y="-21">LEFT</text><text x="-120" y="3">CENTER</text><text x="-120" y="27">RIGHT</text>
+    </g>
+    <text x="24" y="4" font-family="Arial, sans-serif" font-weight="700" font-size="9" letter-spacing="1.2" fill="#1a2f50">ONE STORY</text>
+  </g>
+  <!-- CTA -->
+  <rect x="808" y="28" width="142" height="34" fill="#1a2f50"/>
+  <text x="879" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" letter-spacing="0.8" fill="#ffffff">COMPARE NOW →</text>
+</svg>

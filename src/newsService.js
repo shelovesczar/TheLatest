@@ -1786,16 +1786,22 @@ export const fetchTrendingContent = async (category = null, topic = "") => {
           .filter(isPodcastItem),
       );
 
-    const scopedPodcasts = dedupeByMediaKey(
-      applyTopicFilter(await getRSSPodcasts(category), topic).filter(
-        isPodcastItem,
-      ),
-    );
-    const generalPodcasts = dedupeByMediaKey(
-      applyTopicFilter(await getRSSPodcasts(null), topic).filter(isPodcastItem),
-    );
+    // Independent requests — run them together instead of one after another.
+    const [scopedPodcastSource, generalPodcastSource, newsPool] =
+      await Promise.all([
+        getRSSPodcasts(category),
+        category ? getRSSPodcasts(null) : null,
+        fetchTopNews(category, topic),
+      ]);
 
-    const newsPool = await fetchTopNews(category, topic);
+    const scopedPodcasts = dedupeByMediaKey(
+      applyTopicFilter(scopedPodcastSource, topic).filter(isPodcastItem),
+    );
+    const generalPodcasts = generalPodcastSource
+      ? dedupeByMediaKey(
+          applyTopicFilter(generalPodcastSource, topic).filter(isPodcastItem),
+        )
+      : scopedPodcasts;
     const rawPodcasts = (newsPool || [])
       .filter(isPodcastItem)
       .map(normalizePodcastItem);

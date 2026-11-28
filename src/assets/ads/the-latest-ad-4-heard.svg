@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="90" viewBox="0 0 970 90" role="img" aria-label="Heard THE LATEST?">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3f78b6"/>
+      <stop offset="1" stop-color="#2d4b83"/>
+    </linearGradient>
+  </defs>
+  <rect width="970" height="90" fill="url(#bg4)"/>
+  <rect width="8" height="90" fill="#060924"/>
+  <!-- "Heard" + wordmark + "?" -->
+  <text x="30" y="61" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="40" letter-spacing="-1.5" fill="#ffffff">Heard</text>
+  <g font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="40" letter-spacing="-1.5">
+    <rect x="172" y="20" width="98" height="50" fill="#f2edf8"/>
+    <text x="178" y="61" fill="#2d214f">THE</text>
+    <rect x="270" y="20" width="174" height="50" fill="#060924"/>
+    <text x="277" y="61" fill="#ffffff">LATEST</text>
+  </g>
+  <text x="448" y="63" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="48" fill="#ffffff">?</text>
+  <!-- sound wave -->
+  <g fill="#ffffff">
+    <rect x="494" y="38" width="6" height="14" opacity="0.5"/>
+    <rect x="506" y="30" width="6" height="30" opacity="0.7"/>
+    <rect x="518" y="20" width="6" height="50"/>
+    <rect x="530" y="28" width="6" height="34" opacity="0.85"/>
+    <rect x="542" y="14" width="6" height="62"/>
+    <rect x="554" y="26" width="6" height="38" opacity="0.85"/>
+    <rect x="566" y="34" width="6" height="22" opacity="0.7"/>
+    <rect x="578" y="22" width="6" height="46" opacity="0.9"/>
+    <rect x="590" y="32" width="6" height="26" opacity="0.7"/>
+    <rect x="602" y="38" width="6" height="14" opacity="0.5"/>
+  </g>
+  <text x="636" y="50" font-family="Arial, sans-serif" font-weight="700" font-size="11" letter-spacing="1.2" fill="#dbe7f6">READ · WATCH · LISTEN</text>
+  <!-- CTA -->
+  <rect x="808" y="28" width="142" height="34" fill="#ffffff"/>
+  <text x="879" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" letter-spacing="0.8" fill="#1a2f50">TUNE IN →</text>
+</svg>

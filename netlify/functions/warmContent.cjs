@@ -1,4 +1,4 @@
-const { getJson, setJson } = require("./blobStore");
+const { getJson, setJson, STORE_NAMES } = require("./blobStore");
 const { jsonHeaders, requireAdminAccess } = require("./adminAccess");
 const rssAggregator = require("./rss-aggregator.cjs");
 
@@ -183,13 +183,64 @@ async function runWarmContent() {
 exports.runWarmContent = runWarmContent;
 exports.runWarmSummaries = warmSummaries;
 
+// Netlify's scheduler calls this with no user session, so the admin check
+// alone rejected every hourly run (401) and nothing was ever warmed. Scheduled
+// invocations are identified by the header Netlify sends with them; anything
+// else still needs an admin. The header can be spoofed if the URL is
+// reachable, so scheduled runs are also throttled to one per window.
+const SCHEDULED_RUN_KEY = "warm-content/last-scheduled-run";
+const MIN_SCHEDULED_INTERVAL_MS = 20 * 60 * 1000;
+
+function isScheduledInvocation(event = {}) {
+  const headers = event.headers || {};
+  const nfEvent = Object.keys(headers).find(
+    (name) => name.toLowerCase() === "x-nf-event",
+  );
+  return nfEvent ? String(headers[nfEvent]).toLowerCase() === "schedule" : false;
+}
+
+async function claimScheduledRun() {
+  const last = await getJson(STORE_NAMES.rateLimits, SCHEDULED_RUN_KEY).catch(
+    () => null,
+  );
+  const lastRunAt = Date.parse(last?.timestamp || "");
+  if (
+    !Number.isNaN(lastRunAt) &&
+    Date.now() - lastRunAt < MIN_SCHEDULED_INTERVAL_MS
+  ) {
+    return false;
+  }
+
+  await setJson(STORE_NAMES.rateLimits, SCHEDULED_RUN_KEY, {
+    timestamp: new Date().toISOString(),
+  });
+  return true;
+}
+
 exports.handler = async (event) => {
-  const access = await requireAdminAccess(event || {});
-  if (access.response) {
-    return access.response;
+  if (isScheduledInvocation(event)) {
+    if (!(await claimScheduledRun())) {
+      console.log("[warmContent] Skipped: a scheduled run happened recently");
+      return {
+        statusCode: 200,
+        headers: jsonHeaders(),
+        body: JSON.stringify({ warmed: false, skipped: "recent-run" }),
+      };
+    }
+  } else {
+    const access = await requireAdminAccess(event || {});
+    if (access.response) {
+      return access.response;
+    }
   }
 
   const payload = await runWarmContent();
+  console.log(
+    `[warmContent] Warmed ${payload.categories.length} categories: ` +
+      payload.categories
+        .map((result) => `${result.feedKey}=${result.total}`)
+        .join(", "),
+  );
 
   return {
     statusCode: 200,

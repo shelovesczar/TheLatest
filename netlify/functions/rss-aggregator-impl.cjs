@@ -67,7 +67,8 @@ const MAX_FEEDS_BY_KEY = {
   // counts (7/6/7) so selectFeedsForRequest always has rotating slots left
   // over instead of hitting the highPriorityFeeds.length >= maxFeeds bailout,
   // which was returning the same fixed source list on every request.
-  news: 9,
+  // news: 12 leaves 5 rotating slots beside its 7 high-priority feeds.
+  news: 12,
   politics: 9,
   opinions: 8,
   videos: 10,
@@ -95,6 +96,23 @@ const SOURCE_PROFILE_MODULE_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
 const EXTERNAL_FEED_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
 const DEFAULT_FEED_TIMEOUT_MS = 7000;
 const HIGH_PRIORITY_FEED_TIMEOUT_MS = 9000;
+// Upper bound on a fresh fetch when no persisted snapshot exists yet (e.g. a
+// fresh Blobs store). Leaves headroom for snapshot persistence and callers
+// like sharedSummary/clusters that do more work after this returns.
+const NO_SNAPSHOT_FETCH_DEADLINE_MS = 12000;
+const inFlightFetches = new Map();
+// Topic searches live-fetch at most this many empty buckets, in this order.
+const SEARCH_LIVE_TOPUP_PRIORITY = [
+  "news",
+  "politics",
+  "opinions",
+  "business",
+  "tech",
+  "sports",
+  "entertainment",
+];
+const SEARCH_MAX_LIVE_TOPUP_BUCKETS = 3;
+const SEARCH_TOPUP_MIN_CACHED_ITEMS = 150;
 // Every category needs this same stale-snapshot escape hatch, not just the
 // four that originally had it — without it, a slow/hanging feed anywhere in
 // a category's catalog runs out the full per-request wait instead of falling
@@ -121,6 +139,10 @@ const LOW_PRIORITY_FEED = "low";
 const WARM_ROTATION_WINDOW_MS = 60 * 60 * 1000; // 1 hour — matches the warmContent cron cadence
 const WARM_SNAPSHOT_MAX_AGE_MS = 48 * 60 * 60 * 1000; // drop persisted items older than this
 const WARM_SNAPSHOT_MAX_ITEMS = 350; // cap persisted snapshot size per category
+// Extended-tier feeds the warm cron pulls per run, on top of the core feeds.
+// Off the request path, so it can be well above the live cap: with ~30
+// extended news feeds this refreshes every outlet every 3-4 hours, not ~17.
+const WARM_EXTENDED_FEEDS_PER_RUN = 10;
 
 const TOPIC_EXPANSIONS = {
   politics: [
@@ -910,10 +932,13 @@ async function runCategoryWarmFetch(feedKey) {
   const coreFeeds = fullCatalog.filter((feed) => feed?.priority === "high");
   const extendedFeeds = fullCatalog.filter((feed) => feed?.priority !== "high");
 
-  // Keep total per-run fetch volume close to today's live-request cap for this
-  // category, not "core + the entire extended tier every hour".
+  // Rotate through the extended tier in chunks rather than fetching all of it
+  // every hour; never smaller than the live request's rotating slots.
   const targetTotal = getMaxFeedsForKey(feedKey);
-  const chunkSize = Math.max(targetTotal - coreFeeds.length, 3);
+  const chunkSize = Math.max(
+    targetTotal - coreFeeds.length,
+    WARM_EXTENDED_FEEDS_PER_RUN,
+  );
   const chunks = chunkFeedList(extendedFeeds, chunkSize);
   const chunkIndex = Math.floor(Date.now() / WARM_ROTATION_WINDOW_MS) % chunks.length;
   const extendedSlice = chunks[chunkIndex] || [];
@@ -1115,6 +1140,9 @@ function tokenMatches(queryToken, candidateToken) {
 
   const minLength = Math.min(queryToken.length, candidateToken.length);
   if (minLength < 5) return false;
+  // Edit distance is at least the length difference — skip the O(n·m) matrix
+  // for pairs that can't be within one edit (most of them).
+  if (Math.abs(queryToken.length - candidateToken.length) > 1) return false;
 
   // Allow lightweight typo tolerance for longer words: e.g., "meixco" -> "mexico"
   return damerauLevenshteinDistance(queryToken, candidateToken) <= 1;
@@ -1869,20 +1897,15 @@ const RSS_FEEDS = {
       priority: "high",
     },
     { url: "http://rss.cnn.com/rss/cnn_topstories.rss", source: "CNN" },
-    // Reuters topNews has frequent DNS failures in local/serverless runs, so keep it non-priority.
-    {
-      url: "https://feeds.reuters.com/reuters/topNews",
-      source: "Reuters",
-      priority: "low",
-    },
+    // Feeds omitted as dead as of 2026-11-11 (they only burned rotation slots):
+    // Reuters (feeds.reuters.com no longer resolves), Associated Press (403),
+    // Politico (403), Newsweek (406), USA Today (404), The Star Malaysia (404),
+    // HuffPost front-page (200 but zero items). Registry profiles stay for
+    // classification; re-add a feed here once a working path is found.
     {
       url: "https://feeds.npr.org/1001/rss.xml",
       source: "NPR",
       priority: "high",
-    },
-    {
-      url: "https://www.politico.com/rss/politicopicks.xml",
-      source: "Politico",
     },
     { url: "https://www.semafor.com/rss.xml", source: "Semafor" },
     {
@@ -1916,17 +1939,12 @@ const RSS_FEEDS = {
     },
     { url: "https://www.axios.com/feeds/feed.rss", source: "Axios" },
     {
-      url: "https://www.huffpost.com/section/front-page/feed",
-      source: "HuffPost",
-    },
-    {
       url: "https://www.dailywire.com/feeds/rss.xml",
       source: "The Daily Wire",
       priority: "high",
     },
     { url: "https://www.motherjones.com/feed/", source: "Mother Jones" },
     { url: "https://time.com/feed/", source: "Time" },
-    { url: "https://www.newsweek.com/rss", source: "Newsweek" },
     { url: "https://news.yahoo.com/rss/", source: "Yahoo News" },
     // Chicago Tribune has no verified working public RSS feed as of
     // 2026-08-26 — every feed path returns 403 (bot-protection WAF).
@@ -1959,10 +1977,6 @@ const RSS_FEEDS = {
       source: "Times of India",
     },
     {
-      url: "https://www.thestar.com.my/rss/News/Latest/",
-      source: "The Star Malaysia",
-    },
-    {
       url: "https://www.abc.net.au/news/feed/51120/rss.xml",
       source: "ABC News Australia",
     },
@@ -1975,17 +1989,10 @@ const RSS_FEEDS = {
     },
     { url: "https://feeds.abcnews.com/abcnews/topstories", source: "ABC News" },
     { url: "https://www.cbsnews.com/latest/rss/main", source: "CBS News" },
-    { url: "https://www.usatoday.com/rss/", source: "USA Today" },
     {
       url: "https://nypost.com/feed/",
       source: "New York Post",
       priority: "high",
-    },
-    // AP's current endpoint often returns XML that rss-parser rejects, so avoid selecting it in the fast path.
-    {
-      url: "https://apnews.com/apf-topnews",
-      source: "Associated Press",
-      priority: "low",
     },
 
     // RSS APP feeds (for more niche topics)
@@ -3617,8 +3624,28 @@ async function fetchFeeds(feedList, options = {}) {
     `Starting to fetch ${limited.length} RSS feeds (${feedList.length} configured, ${limited.filter((f) => f?.priority === "high").length} priority)...`,
   );
 
-  const feedPromises = limited.map((feed) => parseFeed(feed, options));
+  // With a deadline, a feed that hasn't answered in time contributes nothing
+  // instead of holding the whole request open — the rest still return.
+  const deadlineMs = Number(options.deadlineMs) || 0;
+  const skippedForDeadline = [];
+  const feedPromises = limited.map((feed) => {
+    const feedPromise = parseFeed(feed, options);
+    if (!deadlineMs) return feedPromise;
+    return Promise.race([
+      feedPromise,
+      sleep(deadlineMs).then(() => {
+        skippedForDeadline.push(feed?.source || feed?.url);
+        return [];
+      }),
+    ]);
+  });
   const results = await Promise.allSettled(feedPromises);
+
+  if (skippedForDeadline.length > 0) {
+    console.warn(
+      `[RSS] ${skippedForDeadline.length} feed(s) skipped after ${deadlineMs}ms deadline: ${skippedForDeadline.join(", ")}`,
+    );
+  }
 
   const successful = results.filter(
     (r) => r.status === "fulfilled" && r.value.length > 0,
@@ -3835,6 +3862,7 @@ exports.handler = async (event, _context) => {
       // ── Step 1: Collect all cached data (instant, no network) ──────────────
       const allData = [];
       const staleCacheKeys = [];
+      const emptyCacheKeys = [];
       const searchBuckets = Array.from(
         new Set([
           ...Object.keys(cache),
@@ -3883,16 +3911,26 @@ exports.handler = async (event, _context) => {
         if (!result) return;
         if (Array.isArray(result.items)) allData.push(...result.items);
         if (result.stale) staleCacheKeys.push(result.key);
+        if (!result.items?.length) emptyCacheKeys.push(result.key);
       });
       console.log(
         `[SEARCH] ${allData.length} items in cache (${persistedFallbackHits} from persisted snapshots); ${staleCacheKeys.length} stale/empty buckets across ${searchBuckets.length} feed groups`,
       );
 
-      // ── Step 2: Only fetch categories that are NOT already cached ─────────
-      // This prevents the timeout that caused 500 errors when all categories
-      // had to be fetched fresh in parallel on every search request.
-      // Future-proof: any new category added to RSS_FEEDS is automatically included.
-      if (staleCacheKeys.length > 0) {
+      // ── Step 2: Live top-up only for a few core categories with no data ───
+      // Stale-but-present buckets are searched as-is: the hourly warm cron
+      // keeps them fresh enough. Topping up every stale bucket launched ~180
+      // feed fetches per search; they all blew their budget, returned nothing,
+      // and kept running in the background, pushing concurrent searches
+      // (sharedSummary, clusters, the page itself) past the 30s hard limit.
+      // Skipped entirely when the saved pool is already large enough to search.
+      const liveTopUpKeys =
+        allData.length >= SEARCH_TOPUP_MIN_CACHED_ITEMS
+          ? []
+          : SEARCH_LIVE_TOPUP_PRIORITY.filter((key) =>
+              emptyCacheKeys.includes(key),
+            ).slice(0, SEARCH_MAX_LIVE_TOPUP_BUCKETS);
+      if (liveTopUpKeys.length > 0) {
         // Tightly limited sources per category specifically for search-triggered fetches
         const SEARCH_SOURCES_LIMIT = 8; // keep search freshening under serverless time budgets
         const SEARCH_VIDEO_SOURCES_LIMIT = 10;
@@ -3930,7 +3968,7 @@ exports.handler = async (event, _context) => {
             const perCategoryTimeout = new Promise((_, reject) =>
               setTimeout(
                 () => reject(new Error(`Timeout: ${catKey}`)),
-                catKey === "videos" ? 4000 : 3200,
+                catKey === "videos" ? 5500 : 4500,
               ),
             );
             return await Promise.race([
@@ -3939,6 +3977,9 @@ exports.handler = async (event, _context) => {
                 maxFeeds: sourceLimit,
                 maxItems: catKey === "videos" ? 18 : 24,
                 feedTimeoutMs,
+                // Keep the feeds that answered in time instead of losing the
+                // whole category to one slow source.
+                deadlineMs: feedTimeoutMs,
                 contextRelevance: {
                   category: catKey,
                   search,
@@ -3964,7 +4005,7 @@ exports.handler = async (event, _context) => {
           );
 
           const fetchAll = Promise.all(
-            staleCacheKeys.map(fetchCategoryWithTimeout),
+            liveTopUpKeys.map(fetchCategoryWithTimeout),
           ).then((results) => results.flat());
 
           const freshData = await Promise.race([fetchAll, globalTimeout]);
@@ -4297,19 +4338,36 @@ exports.handler = async (event, _context) => {
     });
 
     // Fetch fresh data
-    console.log(`Fetching fresh data for ${cacheKey}`);
-    const fetchPromise = fetchFeeds(feedsToFetch, {
-      feedKey: activeFeedKey,
-      maxFeeds: getMaxFeedsForKey(activeFeedKey),
-      contextRelevance: {
-        category: normalizedCategory,
-        search,
-      },
-    });
-
     const softTimeoutMs = staleSnapshot?.items?.length
       ? getSoftTimeoutForFeedKey(activeFeedKey)
       : 0;
+
+    // Concurrent requests for the same non-search feed share one fetch instead
+    // of each refetching every source in parallel. With no snapshot to fall
+    // back on, cap the per-feed wait so the request finishes well inside the
+    // platform's hard function timeout.
+    const inFlightKey = search ? null : cacheKey;
+    let fetchPromise = inFlightKey ? inFlightFetches.get(inFlightKey) : null;
+    if (fetchPromise) {
+      console.log(`Joining in-flight fetch for ${cacheKey}`);
+    } else {
+      console.log(`Fetching fresh data for ${cacheKey}`);
+      fetchPromise = fetchFeeds(feedsToFetch, {
+        feedKey: activeFeedKey,
+        maxFeeds: getMaxFeedsForKey(activeFeedKey),
+        contextRelevance: {
+          category: normalizedCategory,
+          search,
+        },
+        deadlineMs: softTimeoutMs > 0 ? 0 : NO_SNAPSHOT_FETCH_DEADLINE_MS,
+      });
+      if (inFlightKey) {
+        inFlightFetches.set(inFlightKey, fetchPromise);
+        fetchPromise
+          .finally(() => inFlightFetches.delete(inFlightKey))
+          .catch(() => {});
+      }
+    }
 
     if (softTimeoutMs > 0) {
       const timedFetch = await Promise.race([
@@ -4385,6 +4443,16 @@ exports.handler = async (event, _context) => {
       data,
       timestamp: Date.now(),
     };
+
+    // Merge into the persisted snapshot rather than overwriting it: a live
+    // request only fetches a capped subset of the catalog, and overwriting
+    // threw away the extended-tier outlets the hourly warm cron had merged in.
+    // Uses the warm job's own age/size bounds — tighter limits here trimmed
+    // the cron's snapshot back down on every visitor refresh between runs.
+    if (staleSnapshot?.items?.length) {
+      data = mergeAndPruneSnapshotItems(staleSnapshot.items, data);
+      cache[cacheKey] = { data, timestamp: Date.now() };
+    }
 
     await persistSnapshot(cacheKey, data, {
       type,
