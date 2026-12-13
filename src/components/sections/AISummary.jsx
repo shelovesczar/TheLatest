@@ -15,7 +15,9 @@ import {
   getSummaryHistory,
   persistSharedSummary,
 } from "../../services/aiService";
-import { getImageProps } from "../../utils/imageUtils";
+import SummaryRailAd from "./SummaryRailAd";
+import { SUMMARY_RAIL_PROMOS } from "./SummaryRailAd.promos";
+import { isCompassHiddenForCategory } from "../../utils/compassVisibility";
 import "./AISummary.css";
 
 const SUMMARY_CACHE_VERSION = "v6";
@@ -38,62 +40,19 @@ const formatBriefingTime = (timestamp, now = new Date()) => {
   });
   return `${day}, ${time}`;
 };
-const SUMMARY_AD_ROTATE_MS = 12000;
+// Different pages open on different promos (stable per category), so a reader
+// moving between sections doesn't see the same one first everywhere.
+const getRailStartIndex = (category = "") =>
+  Array.from(String(category || "home")).reduce(
+    (total, char) => total + char.charCodeAt(0),
+    0,
+  );
 
-const SUMMARY_ADS = [
-  {
-    brand: "Northstar Funds",
-    headline: "Invest Smarter. Build Long-Term Wealth.",
-    copy: "Low-fee index portfolios and automatic rebalancing built for steady growth.",
-    secondaryCopy:
-      "Tax-aware investing plans with guided allocations for long-horizon savers.",
-    statLabel: "Average annual return",
-    statValue: "+10.4%",
-    statSub: "US large-cap blend · 30-year average",
-    cta: "Start Investing Free",
-    disclaimer:
-      "Investing involves risk, including possible loss of principal.",
-    href: "https://example.com/northstar-funds",
-    image:
-      "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=300&h=180&fit=crop",
-    alt: "Finance dashboard advertisement",
-    tone: "finance",
-  },
-  {
-    brand: "Atlas Cloud",
-    headline: "Ship Faster With AI-Ready Infrastructure.",
-    copy: "Deploy secure workloads with observability, autoscaling, and low-latency edge regions.",
-    secondaryCopy:
-      "Built for product teams that need performance without adding ops drag.",
-    statLabel: "Median deploy time",
-    statValue: "42 sec",
-    statSub: "Across production rollouts last quarter",
-    cta: "See The Platform",
-    disclaimer: "Performance metrics based on internal customer benchmarks.",
-    href: "https://example.com/atlas-cloud",
-    image:
-      "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=300&h=180&fit=crop",
-    alt: "Cloud infrastructure advertisement",
-    tone: "tech",
-  },
-  {
-    brand: "Field Notes Travel",
-    headline: "Turn Weekends Into Better Getaways.",
-    copy: "Curated city guides, boutique stays, and member-only flight alerts in one travel app.",
-    secondaryCopy:
-      "Designed for quick planning when you want a trip to feel considered, not rushed.",
-    statLabel: "Average member savings",
-    statValue: "$186",
-    statSub: "Per roundtrip domestic booking",
-    cta: "Browse Escapes",
-    disclaimer: "Savings figures vary by market, season, and travel dates.",
-    href: "https://example.com/field-notes-travel",
-    image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=300&h=180&fit=crop",
-    alt: "Travel planning advertisement",
-    tone: "travel",
-  },
-];
+// The Compass is switched off on non-political categories, so don't advertise it there.
+const getRailPromos = (category = "") =>
+  isCompassHiddenForCategory(category)
+    ? SUMMARY_RAIL_PROMOS.filter((promo) => promo.id !== "compass")
+    : SUMMARY_RAIL_PROMOS;
 
 const getSummaryAdDensity = (height = 0) => {
   if (height >= 440) return "expanded";
@@ -175,7 +134,6 @@ function AISummary({
   const { topic, hasActiveTopic } = useSearch();
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [summaryData, setSummaryData] = useState(null);
-  const [activeAdIndex, setActiveAdIndex] = useState(0);
   const [adDensity, setAdDensity] = useState("balanced");
   const summaryCardRef = useRef(null);
   const historyPanelId = useId();
@@ -187,14 +145,6 @@ function AISummary({
 
   // Determine if we should use topic or category
   const useTopicFilter = !ignoreTopic && hasActiveTopic;
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveAdIndex((current) => (current + 1) % SUMMARY_ADS.length);
-    }, SUMMARY_AD_ROTATE_MS);
-
-    return () => clearInterval(interval);
-  }, []);
 
   useEffect(() => {
     const node = summaryCardRef.current;
@@ -444,7 +394,6 @@ function AISummary({
     : summaryData?.isFallback
       ? "Cached briefing"
       : "Updates every hour";
-  const activeAd = SUMMARY_ADS[activeAdIndex];
 
   return (
     <section
@@ -599,50 +548,12 @@ function AISummary({
         </article>
 
         <div className="summary-ad-rail">
-          <a
-            className={`summary-ad-card summary-ad-card--${activeAd.tone}`}
-            data-density={adDensity}
-            href={activeAd.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${activeAd.brand} advertisement`}
-          >
-            <div className="summary-ad-label-row">
-              <div className="summary-ad-label">Advertisement</div>
-              <div className="summary-ad-rotation">Rotating creative</div>
-            </div>
-            <div className="summary-ad-image">
-              <img
-                {...getImageProps(
-                  activeAd.image,
-                  activeAd.alt,
-                  "business-tech",
-                )}
-              />
-            </div>
-            <div className="summary-ad-body">
-              <div className="summary-ad-main">
-                <div className="summary-ad-brand">{activeAd.brand}</div>
-                <div className="summary-ad-headline">{activeAd.headline}</div>
-                <div className="summary-ad-rule"></div>
-                <div className="summary-ad-copy">{activeAd.copy}</div>
-                <div className="summary-ad-copy summary-ad-copy-secondary">
-                  {activeAd.secondaryCopy}
-                </div>
-              </div>
-              <div className="summary-ad-statbox">
-                <div className="summary-ad-statlabel">{activeAd.statLabel}</div>
-                <div className="summary-ad-statvalue">{activeAd.statValue}</div>
-                <div className="summary-ad-statsub">{activeAd.statSub}</div>
-              </div>
-              <div className="summary-ad-footer-wrap">
-                <span className="summary-ad-cta">{activeAd.cta} →</span>
-                <div className="summary-ad-disclaimer">
-                  {activeAd.disclaimer}
-                </div>
-              </div>
-            </div>
-          </a>
+          <SummaryRailAd
+            key={category || "home"}
+            density={adDensity}
+            startIndex={getRailStartIndex(category)}
+            promos={getRailPromos(category)}
+          />
         </div>
       </div>
     </section>

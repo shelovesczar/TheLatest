@@ -1,7 +1,7 @@
 import axios from 'axios'
 
 const SOCIAL_FEEDS_API = '/.netlify/functions/fetchSocialFeeds'
-const CACHE_PREFIX = 'social_rss_posts_'
+const CACHE_PREFIX = 'social_rss_posts_v2_' // v2: real accounts, one category each
 const FRESH_CACHE_DURATION = 15 * 60 * 1000
 const STALE_CACHE_DURATION = 24 * 60 * 60 * 1000
 let socialFeedsAvailable = true
@@ -27,7 +27,14 @@ const shouldDisableSocialFeeds = (error) => {
   return code === 'ERR_NETWORK' || code === 'ECONNABORTED' || status === 404 || status === 502 || status === 503 || status === 504
 }
 
-const shuffle = (items) => [...items].sort(() => Math.random() - 0.5)
+// The server already orders posts so outlets, platforms and (on the homepage)
+// categories take turns. Rotating the list keeps that mix while showing a
+// different starting post on each visit; a random shuffle would undo it.
+const rotateStart = (items = []) => {
+  if (items.length < 2) return [...items]
+  const start = Math.floor(Math.random() * items.length)
+  return [...items.slice(start), ...items.slice(0, start)]
+}
 
 const getCacheKey = (topic = '', limit = 12, category = '') =>
   `${CACHE_PREFIX}${(topic || 'all').toLowerCase()}_${(category || 'all').toLowerCase()}_${limit}`
@@ -101,9 +108,11 @@ export const fetchSocialFeedPosts = async (topic = '', limit = 12, category = ''
 }
 
 export const getRandomTrendingPosts = async (count = 6, topic = '', category = '') => {
-  const freshCached = getCachedSocialPosts(topic, count, false, category)
+  // Posts are cached under the size they were fetched at (at least 12).
+  const fetchSize = Math.max(count, 12)
+  const freshCached = getCachedSocialPosts(topic, fetchSize, false, category)
   if (freshCached && freshCached.length > 0) {
-    return shuffle(freshCached).slice(0, count)
+    return rotateStart(freshCached).slice(0, count)
   }
 
   try {
@@ -117,7 +126,7 @@ export const getRandomTrendingPosts = async (count = 6, topic = '', category = '
 
     if (posts.length > 0) {
       cacheSocialPosts(topic, Math.max(count, 12), posts, category)
-      return shuffle(posts).slice(0, count)
+      return rotateStart(posts).slice(0, count)
     }
   } catch (error) {
     console.warn(`[Social] Error getting social RSS posts: ${error?.message || 'Unknown error'}`)
@@ -125,13 +134,13 @@ export const getRandomTrendingPosts = async (count = 6, topic = '', category = '
 
   const staleCached = getCachedSocialPosts(topic, Math.max(count, 12), true, category)
   if (staleCached && staleCached.length > 0) {
-    return shuffle(staleCached).slice(0, count)
+    return rotateStart(staleCached).slice(0, count)
   }
 
   if (topic) {
     const staleBroad = getCachedSocialPosts('', Math.max(count, 12), true, category)
     if (staleBroad && staleBroad.length > 0) {
-      return shuffle(staleBroad).slice(0, count)
+      return rotateStart(staleBroad).slice(0, count)
     }
   }
 

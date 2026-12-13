@@ -2,6 +2,7 @@ const Parser = require("rss-parser");
 const axios = require("axios");
 const {
   socialFeeds: localSocialFeeds = [],
+  CATEGORY_FEEDS = {},
 } = require("./social-feed-config.cjs");
 const { buildFeedRequestHeaders } = require("./feedRequestHeaders");
 
@@ -22,7 +23,28 @@ const parser = new Parser({
 const CACHE_DURATION = 15 * 60 * 1000;
 const RSSHUB_BASE_URL = process.env.RSSHUB_BASE_URL || "https://rsshub.app";
 let socialCache = new Map();
-let currentCycleIndex = 0; // Track current rotation cycle
+// Parsed items per feed URL, shared by every request on this instance so the
+// homepage and category pages don't download the same feed twice.
+const FEED_CACHE_DURATION = 10 * 60 * 1000;
+const feedItemCache = new Map();
+const inFlightFeeds = new Map();
+// How many feeds one request downloads, and posts kept per feed.
+const MAX_FEEDS_PER_REQUEST = 16;
+const HOMEPAGE_FEEDS_PER_CATEGORY = 2;
+const POSTS_PER_FEED = 8;
+const MAX_POST_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+
+// A post is only shown under a platform's name when its link is on that
+// platform, so a publisher article can never appear labeled "Instagram".
+const PLATFORM_HOSTS = {
+  X: ["x.com", "twitter.com"],
+  Instagram: ["instagram.com"],
+  TikTok: ["tiktok.com"],
+  Facebook: ["facebook.com", "fb.watch"],
+  Bluesky: ["bsky.app"],
+  Threads: ["threads.net", "threads.com"],
+  Reddit: ["reddit.com"],
+};
 
 const TOPIC_EXPANSIONS = {
   politics: [
@@ -290,85 +312,154 @@ const getConfiguredFeeds = () => {
     .filter(Boolean);
 };
 
-/**
- * Get active feeds based on rotation cycle, the page's category, and any
- * search/topic query.
- * - High-priority feeds are always included (broad bundles).
- * - Feeds whose own `category` matches the requested category are always
- *   included too — e.g. every Sports-tagged feed shows up on a Sports page,
- *   not just whichever ones happen to score highest in tag search.
- * - Remaining feeds are ranked by tag relevance against the topic (falling
- *   back to the category name itself when no topic is given), so categories
- *   with no dedicated feeds (politics, tech, business) still surface the
- *   broad bundles' matching content.
- * - Any slots still unused fall back to the rotation-index filler so a
- *   generic, no-topic/no-category request still gets some variety.
- */
-const getActiveFeeds = (allFeeds, cycleIndex = 0, topic = "", category = "") => {
-  const feedConfig = require("./social-feed-config.cjs");
-  const priorityFeeds = allFeeds.filter((f) => f.priority === "high");
+const hostOf = (url = "") => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "").toLowerCase();
+  } catch {
+    return "";
+  }
+};
 
-  const normalizedCategory = String(category || "").trim().toLowerCase();
-  const categoryFeeds = normalizedCategory
-    ? allFeeds.filter(
-        (f) =>
-          f.priority === "standard" &&
-          String(f.category || "").toLowerCase() === normalizedCategory,
-      )
-    : [];
+const isOnPlatform = (post = {}) => {
+  const hosts = PLATFORM_HOSTS[post.platform];
+  if (!hosts) return true; // e.g. Hacker News from SOCIAL_RSS_FEEDS
+  const host = hostOf(post.url);
+  return hosts.some((allowed) => host === allowed || host.endsWith(`.${allowed}`));
+};
 
-  const relevanceQuery = String(topic || category || "").trim();
-  const topicalFeeds = allFeeds
-    .filter(
-      (feed) => feed.priority === "standard" && !categoryFeeds.includes(feed),
-    )
-    .map((feed) => ({ feed, score: scoreFeedRelevance(feed, relevanceQuery) }))
-    .filter((entry) => entry.score > 0)
-    .sort((left, right) => right.score - left.score)
-    .slice(0, MAX_TOPIC_MATCH_FEEDS)
-    .map((entry) => entry.feed);
+// Round-robin across groups so no platform, outlet or category takes over a
+// section. Groups are ordered by their newest post; each group is in the
+// order given.
+const interleaveBy = (items = [], keyFor) => {
+  const groups = new Map();
+  items.forEach((item) => {
+    const key = keyFor(item);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  });
+  const queues = [...groups.values()];
+  const result = [];
+  while (queues.some((queue) => queue.length > 0)) {
+    queues.forEach((queue) => {
+      if (queue.length > 0) result.push(queue.shift());
+    });
+  }
+  return result;
+};
 
-  const rotationCycleLength = feedConfig.fetchConfig.rotationCycleLength;
-  const activeRotationIndex = cycleIndex % rotationCycleLength;
-  const rotationalFeeds = allFeeds.filter(
-    (f) => f.priority === "standard" && f.rotationIndex === activeRotationIndex,
-  );
+const byNewest = (left, right) =>
+  (Number(right.publishedAtEpoch) || 0) - (Number(left.publishedAtEpoch) || 0);
 
-  const alreadyIncluded = new Set([...categoryFeeds, ...topicalFeeds]);
-  const fillerRotationalFeeds = rotationalFeeds.filter(
-    (feed) => !alreadyIncluded.has(feed),
-  );
+// Changes every hour, so the homepage's sample of feeds rotates over the day.
+const hourBucket = () => Math.floor(Date.now() / (60 * 60 * 1000));
 
-  const activeFeeds = uniqueFeeds([
-    ...priorityFeeds,
-    ...categoryFeeds,
-    ...topicalFeeds,
-    ...fillerRotationalFeeds,
-  ]);
+const rotate = (list = [], offset = 0) => {
+  if (list.length === 0) return list;
+  const start = ((offset % list.length) + list.length) % list.length;
+  return [...list.slice(start), ...list.slice(0, start)];
+};
 
-  console.log(
-    `[SocialFeeds] Cycle ${cycleIndex}, category "${normalizedCategory || "none"}": Active feeds =`,
-    activeFeeds.map((f) => f.source).join(", "),
-  );
-
-  return activeFeeds;
+const resolveFeedCategories = (category = "") => {
+  const normalized = String(category || "").trim().toLowerCase();
+  if (!normalized || normalized === "general" || normalized === "all") return null;
+  return CATEGORY_FEEDS[normalized] || [normalized];
 };
 
 /**
- * Get max items to fetch for a specific feed
+ * Which feeds a request downloads:
+ * - A category page: that category's feeds (Politics also gets general news,
+ *   Business & Tech gets both), alternating platforms so X, Instagram,
+ *   TikTok and Bluesky all appear.
+ * - A topic or search: the feeds whose category matches the topic.
+ * - The homepage (neither): a couple of feeds from every category, on
+ *   different platforms, rotating each hour.
  */
-const getMaxItemsForFeed = (feed) => {
-  const feedConfig = require("./social-feed-config.cjs");
-  return (
-    feed.maxItems ||
-    feedConfig.fetchConfig.defaultItemsPerFeed * (feed.weight || 1)
-  );
+const selectFeeds = (allFeeds = [], { topic = "", category = "" } = {}) => {
+  const offset = hourBucket();
+  const feedCategories = resolveFeedCategories(category);
+
+  if (feedCategories) {
+    const inCategory = allFeeds.filter((feed) =>
+      feedCategories.includes(String(feed.category || "").toLowerCase()),
+    );
+    if (inCategory.length > 0) {
+      // Alternate categories (Business & Tech), then platforms.
+      const mixed = interleaveBy(
+        interleaveBy(rotate(inCategory, offset), (feed) => feed.category),
+        (feed) => feed.platform,
+      );
+      return mixed.slice(0, MAX_FEEDS_PER_REQUEST);
+    }
+  }
+
+  const query = String(topic || "").trim();
+  if (query) {
+    const relevant = allFeeds
+      .map((feed) => ({ feed, score: scoreFeedRelevance(feed, query) }))
+      .filter((entry) => entry.score > 0)
+      .sort((left, right) => right.score - left.score)
+      .map((entry) => entry.feed);
+    if (relevant.length > 0) {
+      return interleaveBy(relevant, (feed) => feed.platform).slice(
+        0,
+        MAX_FEEDS_PER_REQUEST,
+      );
+    }
+  }
+
+  // Homepage: from each category, its feeds alternating platforms, rotated.
+  const byCategory = new Map();
+  allFeeds.forEach((feed) => {
+    const key = String(feed.category || "news").toLowerCase();
+    if (!byCategory.has(key)) byCategory.set(key, []);
+    byCategory.get(key).push(feed);
+  });
+  const sample = [];
+  byCategory.forEach((feeds) => {
+    const mixed = interleaveBy(rotate(feeds, offset), (feed) => feed.platform);
+    sample.push(...mixed.slice(0, HOMEPAGE_FEEDS_PER_CATEGORY));
+  });
+  return sample;
+};
+
+const loadFeedItems = async (feed) => {
+  const cached = feedItemCache.get(feed.url);
+  if (cached && Date.now() - cached.timestamp < FEED_CACHE_DURATION) {
+    return cached.items;
+  }
+  if (inFlightFeeds.has(feed.url)) return inFlightFeeds.get(feed.url);
+
+  const request = (async () => {
+    try {
+      const response = await axios.get(feed.url, {
+        timeout: 10000,
+        responseType: "text",
+        headers: buildFeedRequestHeaders(feed.url),
+      });
+      const parsed = await parser.parseString(response.data);
+      const items = (Array.isArray(parsed?.items) ? parsed.items : [])
+        .slice(0, POSTS_PER_FEED)
+        .map((item) => normalizeFeedItem(item, feed))
+        .filter(isOnPlatform);
+      feedItemCache.set(feed.url, { timestamp: Date.now(), items });
+      return items;
+    } catch (error) {
+      console.warn(`[SocialFeeds] Failed feed ${feed.platform} ${feed.source}: ${error.message}`);
+      return cached?.items || [];
+    } finally {
+      inFlightFeeds.delete(feed.url);
+    }
+  })();
+  inFlightFeeds.set(feed.url, request);
+  return request;
 };
 
 const getImageFromItem = (item) => {
-  const mediaContent = item?.mediaContent;
-  if (Array.isArray(mediaContent) && mediaContent[0]?.$?.url)
-    return mediaContent[0].$.url;
+  // rss-parser gives one <media:content> as an object and several as a list.
+  const mediaContent = Array.isArray(item?.mediaContent)
+    ? item.mediaContent[0]
+    : item?.mediaContent;
+  if (mediaContent?.$?.url) return mediaContent.$.url;
   if (item?.mediaThumbnail?.$?.url) return item.mediaThumbnail.$.url;
   if (typeof item?.itunesImage === "string") return item.itunesImage;
   if (item?.enclosure?.url) return item.enclosure.url;
@@ -376,12 +467,13 @@ const getImageFromItem = (item) => {
   return null;
 };
 
+// The outlet's name (e.g. "CNN"); RSS.app's creator field is just the handle.
 const getAuthorFromItem = (item, feed) =>
   stripHtml(
-    item?.creator ||
+    feed?.source ||
+      item?.creator ||
       item?.dcCreator ||
       item?.author ||
-      feed?.source ||
       feed?.platform ||
       "Social",
   );
@@ -523,6 +615,51 @@ const cacheKeyFor = (topic, limit, feedCount, category = "") =>
     .trim()
     .toLowerCase()}`;
 
+const jsonResponse = (statusCode, body) => ({
+  statusCode,
+  headers: {
+    "Content-Type": "application/json",
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Headers": "Content-Type",
+  },
+  body: JSON.stringify(body),
+});
+
+const buildPosts = async (feeds, { topic = "", category = "", maxItems = 12 } = {}) => {
+  const settled = await Promise.allSettled(feeds.map(loadFeedItems));
+  const now = Date.now();
+  const posts = uniqueByUrl(
+    settled
+      .filter((result) => result.status === "fulfilled")
+      .flatMap((result) => result.value || []),
+  )
+    .filter((post) => !post.publishedAtEpoch || now - post.publishedAtEpoch <= MAX_POST_AGE_MS)
+    .filter((post) => matchesTopic(post, topic))
+    .sort(byNewest);
+
+  // Every outlet gets one post before any outlet gets a second. Outlets take
+  // turns by platform, and on the homepage or a two-category page by
+  // category as well, so the section is a mix rather than one feed's run.
+  const outlets = new Map();
+  posts.forEach((post) => {
+    const key = `${post.platform}|${post.source}`;
+    if (!outlets.has(key)) outlets.set(key, []);
+    outlets.get(key).push(post);
+  });
+  let outletOrder = interleaveBy([...outlets.values()], (group) => group[0].platform);
+  const feedCategories = resolveFeedCategories(category);
+  if (!topic && (!feedCategories || feedCategories.length > 1)) {
+    outletOrder = interleaveBy(outletOrder, (group) => group[0].category);
+  }
+  const mixed = [];
+  while (outletOrder.some((group) => group.length > 0)) {
+    outletOrder.forEach((group) => {
+      if (group.length > 0) mixed.push(group.shift());
+    });
+  }
+  return mixed.slice(0, maxItems);
+};
+
 exports.handler = async (event) => {
   const {
     topic = "",
@@ -531,132 +668,60 @@ exports.handler = async (event) => {
   } = event.queryStringParameters || {};
   const maxItems = Math.max(1, Math.min(parseInt(limit, 10) || 12, 30));
   const allFeeds = getConfiguredFeeds();
-
-  // Get active feeds for current cycle
-  const activeFeeds = getActiveFeeds(allFeeds, currentCycleIndex, topic, category);
+  const activeFeeds = selectFeeds(allFeeds, { topic, category });
 
   const cacheKey = cacheKeyFor(topic, maxItems, activeFeeds.length, category);
   const cached = socialCache.get(cacheKey);
-
   if (
     cached &&
     Date.now() - cached.timestamp < CACHE_DURATION &&
     Array.isArray(cached.data) &&
     cached.data.length > 0
   ) {
-    return {
-      statusCode: 200,
-      headers: {
-        "Content-Type": "application/json",
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Headers": "Content-Type",
-      },
-      body: JSON.stringify({
-        data: cached.data,
-        cached: true,
-        configuredFeeds: allFeeds.length,
-        activeFeedsInCycle: activeFeeds.length,
-        cycle: currentCycleIndex,
-      }),
-    };
+    return jsonResponse(200, {
+      data: cached.data,
+      cached: true,
+      configuredFeeds: allFeeds.length,
+      activeFeeds: activeFeeds.length,
+    });
   }
 
   if (activeFeeds.length === 0) {
-    return {
-      statusCode: 200,
-      headers: {
-        "Content-Type": "application/json",
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Headers": "Content-Type",
-      },
-      body: JSON.stringify({
-        data: [],
-        configuredFeeds: allFeeds.length,
-        warning:
-          "No active feeds in current rotation cycle. Check social-feed-config.cjs for configuration.",
-      }),
-    };
+    return jsonResponse(200, {
+      data: [],
+      configuredFeeds: allFeeds.length,
+      warning: "No social feeds configured. Check social-feed-config.cjs.",
+    });
   }
 
   try {
-    const settled = await Promise.allSettled(
-      activeFeeds.map(async (feed) => {
-        const urlsToTry = [feed.url, feed.fallbackUrl].filter(Boolean);
-        let parsed = null;
+    let posts = await buildPosts(activeFeeds, { topic, category, maxItems });
 
-        for (const candidateUrl of urlsToTry) {
-          try {
-            const response = await axios.get(candidateUrl, {
-              timeout: 20000,
-              responseType: "text",
-              headers: buildFeedRequestHeaders(candidateUrl),
-            });
-            parsed = await parser.parseString(response.data);
-            if (Array.isArray(parsed?.items) && parsed.items.length > 0) break;
-          } catch (error) {
-            console.warn(
-              `[SocialFeeds] Failed feed ${feed.source} via ${candidateUrl}: ${error.message}`,
-            );
-          }
-        }
-
-        const items = Array.isArray(parsed?.items) ? parsed.items : [];
-        const maxItemsForFeed = getMaxItemsForFeed(feed);
-        return items
-          .slice(0, maxItemsForFeed)
-          .map((item) => normalizeFeedItem(item, feed));
-      }),
-    );
-
-    const allPosts = settled
-      .filter((result) => result.status === "fulfilled")
-      .flatMap((result) => result.value || []);
-
-    const filtered = uniqueByUrl(allPosts)
-      .filter((post) => matchesTopic(post, topic))
-      .sort(
-        (a, b) =>
-          (Number(b.publishedAtEpoch) || 0) - (Number(a.publishedAtEpoch) || 0),
-      )
-      .slice(0, maxItems);
-
-    if (filtered.length > 0) {
-      socialCache.set(cacheKey, {
-        timestamp: Date.now(),
-        data: filtered,
+    // A narrow topic with no matching posts falls back to its category mix.
+    if (posts.length === 0 && topic && category) {
+      posts = await buildPosts(selectFeeds(allFeeds, { category }), {
+        category,
+        maxItems,
       });
     }
 
-    // Increment cycle for next fetch
-    currentCycleIndex++;
+    if (posts.length > 0) {
+      socialCache.set(cacheKey, { timestamp: Date.now(), data: posts });
+    }
 
-    return {
-      statusCode: 200,
-      headers: {
-        "Content-Type": "application/json",
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Headers": "Content-Type",
-      },
-      body: JSON.stringify({
-        data: filtered,
-        configuredFeeds: allFeeds.length,
-        activeFeedsInCycle: activeFeeds.length,
-        cycle: currentCycleIndex - 1,
-      }),
-    };
+    return jsonResponse(200, {
+      data: posts,
+      configuredFeeds: allFeeds.length,
+      activeFeeds: activeFeeds.length,
+      platforms: [...new Set(posts.map((post) => post.platform))],
+    });
   } catch (error) {
     console.error("[SocialFeeds] Error:", error.message);
-    return {
-      statusCode: 500,
-      headers: {
-        "Content-Type": "application/json",
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Headers": "Content-Type",
-      },
-      body: JSON.stringify({
-        error: "Failed to fetch social feeds",
-        message: error.message,
-      }),
-    };
+    return jsonResponse(500, {
+      error: "Failed to fetch social feeds",
+      message: error.message,
+    });
   }
 };
+
+exports._test = { selectFeeds, interleaveBy, isOnPlatform, buildPosts };

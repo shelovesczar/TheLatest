@@ -48,8 +48,8 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 14.4px;
+  font-weight: 800;
   color: #ffffff;
   letter-spacing: 1px;
   white-space: nowrap;
@@ -113,8 +113,8 @@
 
 .ticker-item {
   flex-shrink: 0;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 700;
   color: #ffffff;
   padding: 0 17px;
   position: relative;

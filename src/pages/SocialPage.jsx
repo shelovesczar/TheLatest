@@ -5,12 +5,7 @@ import { getRandomCategoryPosts } from "../socialMediaPosts";
 import SocialMediaBundle from "../components/sections/SocialMediaBundle";
 import PageBackBar from "../components/common/PageBackBar";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faXTwitter,
-  faInstagram,
-  faTiktok,
-  faReddit,
-} from "@fortawesome/free-brands-svg-icons";
+import { getPlatformIcon } from "../utils/socialPlatforms";
 import { getImageProps } from "../utils/imageUtils";
 import { formatPublishedDate } from "../utils/dateUtils";
 import "./SocialPage.css";
@@ -49,20 +44,6 @@ function SocialPage() {
     loadSocialPosts();
   }, [topic, hasActiveTopic]);
 
-  const getIcon = (platform) => {
-    switch (platform) {
-      case "X":
-        return faXTwitter;
-      case "Instagram":
-        return faInstagram;
-      case "TikTok":
-        return faTiktok;
-      case "Reddit":
-        return faReddit;
-      default:
-        return faXTwitter;
-    }
-  };
 
   const platforms = [
     "ALL",
@@ -162,7 +143,7 @@ function SocialPage() {
                     <>
                       <div className="social-post-header">
                         <div className="platform-icon">
-                          <FontAwesomeIcon icon={getIcon(post.platform)} />
+                          <FontAwesomeIcon icon={getPlatformIcon(post.platform)} />
                         </div>
                         <div className="social-post-meta">
                           <span className="author">{post.author}</span>

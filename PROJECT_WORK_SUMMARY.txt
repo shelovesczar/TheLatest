@@ -608,7 +608,7 @@ OUTCOME (this pass)
 - Two follow-ups remain open, both flagged rather than left silent: the registry audit's "not applicable" vs "unclassified" heuristic (item 1 above), and confirming the live site has actually been redeployed to pick up the /account change -- it was pushed to GitHub, but this session never ran `netlify deploy` itself (see item 2 for why that command mattered this same session).
 
 WORK SINCE THE 08/27/2026 ENTRY (08/27/2026 -> 12/12/2026)
-Everything below happened after this file was last updated (commit d818c26). Sections A and B are committed. Section C is in the working tree but NOT committed yet. Section D is the 12/12/2026 mobile/ads/SEO pass. Section E is the consolidated list of what is still missing, and supersedes the older "WHAT IS STILL INCOMPLETE" and "RECOMMENDED NEXT STEPS" lists near the top of this file.
+Everything below happened after this file was last updated (commit d818c26). Sections A-D are committed (C and D in 5772b01). Section F is the social-feed and briefing-rail pass (the commit after 5772b01). Section E is the consolidated list of what is still missing, and supersedes the older "WHAT IS STILL INCOMPLETE" and "RECOMMENDED NEXT STEPS" lists near the top of this file.
 
 A. COMMITTED, 08/27/2026 (after the previous entry)
 1. Top Stories mobile CSS update (d3c7dab).
@@ -628,7 +628,7 @@ B. COMMITTED, 09/04/2026 -> 11/28/2026
 - New X-style Top Stories feed on Home (TopStoriesFeed.jsx/.css) with the Compass switch, lean filters and source filter.
 - First house-ad artwork (4 SVG banners) added.
 
-C. IN THE WORKING TREE, NOT YET COMMITTED (done before 12/12/2026)
+C. COMMITTED IN 5772b01 (done before 12/12/2026)
 1. House ads system: 8 first-party promos (src/components/common/HouseAd.jsx, HouseAd.ads.js, src/assets/ads/*.svg) pinned to placements on Home, Category, Topic and Search pages. Four Flow-style ads (follow, saved, social, sports) come from scripts/generate-house-ads.mjs (npm run ads:generate), which measures the text with Playwright (Playwright added to package.json).
 2. "Earlier briefings": every Claude summary is saved to a 7-day per-page history that readers can open under the AI Daily Briefing. The hourly warm job now writes a fresh Claude summary for every category, keeps a summary written in the last 20 minutes, falls back to a real summary up to 6 hours old if Claude fails, and fits inside the 30-second scheduled-function limit (26-second budget).
 3. Category summaries now use the same category filter as the page, so the Tech summary describes tech instead of the day's politics. Tech and Business get their own summaries.
@@ -667,11 +667,40 @@ VALIDATION COMPLETED (12/12/2026)
 - npm run build: clean, 245 route shells prerendered, sitemap regenerated with /compass, Montserrat bundled with a content hash.
 - Playwright screenshots at 360px and 390px confirmed the ad layout, the Top Stories layout and that the self-hosted Montserrat loads.
 
-E. STILL MISSING (as of 12/12/2026)
+F. SOCIAL FEEDS AND BRIEFING RAIL (12/12/2026, the commit after 5772b01)
+1. SOCIAL FEED OVERHAUL (netlify/functions/fetchSocialFeeds.js, social-feed-config.cjs)
+- Problem: every page showed the same 12 X posts from one RSS.app bundle, some mislabeled (Billboard and Rolling Stone posts tagged as the wrong platform), so category pages were not really category-specific.
+- Fix: the bundle and the fake-platform publisher fallbacks were replaced by 85 real accounts, each tagged with one category: X 9, Instagram 18, TikTok 6, Facebook 8, Bluesky 44 (Bluesky uses its free public RSS at bsky.app/profile/<handle>/rss).
+- Category pages pull that category's feeds (CATEGORY_FEEDS maps e.g. politics -> politics + news, business-tech -> business + tech) and mix them by platform. The homepage takes 2 feeds per category, rotated hourly, so it shows "a little bit of everything".
+- A post is dropped unless its link is on its own platform's domain, so a mislabeled post can no longer appear. Posts older than 7 days are dropped. Each outlet gets one post before any outlet gets a second.
+- Feed results are cached in the function for 10 minutes and shared between simultaneous requests. Local runs against real feeds answered in about 0.4-1.0s.
+- IMAGE BUG (pre-existing): social cards had never shown pictures, because the code expected a list of media items and the feeds supply a single one. Fixed; X, Instagram, TikTok and Facebook posts now show images (Bluesky feeds carry none).
+- Client (src/socialMediaService.js): new cache key (social_rss_posts_v2_) so readers don't keep the old mislabeled posts; the client no longer shuffles the server's mix, it only rotates which post is first.
+- Platform icons: new src/utils/socialPlatforms.js gives X, Instagram, TikTok, Facebook, Bluesky, Threads and Reddit their own icons (Instagram used to show the X logo). Used by SocialMedia.jsx and SocialPage.jsx.
+- Removed netlify/functions/FEED_ROTATION_GUIDE.js, which described the old rotation system.
+- Left out on purpose: Our National Conversation feeds (separate project) and clearly partisan outlets (The Bulwark, Mother Jones).
+- New tests: netlify/functions/__tests__/fetchSocialFeeds.test.js (8 tests).
+2. NEW RSS.APP FEEDS
+- 14 feeds were created in the RSS.app account (305 feeds in total now) and 13 added to the site: Facebook NBC News, CBS News, CNBC, TechCrunch, ESPN, Variety, Food Network, The New Yorker; TikTok NBC News, CNBC, The Verge, ESPN, Billboard.
+- Facebook Politico was created but its newest post is from July 2025, so it is not on the site.
+- Not created: 6 X feeds (Politico, The Hill, The Verge, TechCrunch, Bon Appetit, The New Yorker) because RSS.app no longer allows new X feeds (existing ones keep working), and TikTok Tasty (RSS.app found no posts).
+3. BRIEFING RAIL PROMOS (src/components/sections/SummaryRailAd.jsx/.css/.promos.jsx, AISummary.jsx)
+- The placeholder ads beside the AI Daily Briefing (made-up brands with example.com links) were replaced by first-party promos: The Compass, Following, Saved and Podcasts.
+- The rail rotates every 12 seconds, pauses on hover, focus or a hidden tab, never rotates for reduced-motion readers, and has dots to switch by hand. Each page starts on a different promo, and the Compass promo is left out on categories where the Compass is switched off.
+- Tests: SummaryRailAd.test.jsx plus two new AISummary tests.
+4. TICKER TEXT: the breaking-news ticker label and headlines are larger and bolder (DateTicker.css).
+
+VALIDATION COMPLETED (section F)
+- npm test: 181 tests passing across 24 files.
+- npm run lint on src and netlify/functions: clean.
+- npm run build: clean, 245 route shells prerendered.
+- Social handler run locally against the real feeds: homepage mixed 5 platforms and most categories; Sports showed all 5 platforms; Tech showed Bluesky, Facebook, Instagram and TikTok; images load (HTTP 200) for Instagram, Facebook, TikTok and X. A Playwright screenshot showed the icons and images rendering.
+
+E. STILL MISSING (as of 12/12/2026, updated after section F)
 Items marked "carried over" come from earlier entries and were not re-checked this pass.
-1. COMMIT AND DEPLOY: sections C and D are uncommitted (41 modified files plus new ones). Nothing from them is live until it is committed, pushed and deployed. After deploying, run: npm run smoke:netlify-preview -- <live URL>
+1. COMMIT AND DEPLOY: sections C, D and F need to be pushed and deployed before they are live. After deploying, run: npm run smoke:netlify-preview -- <live URL>
 2. DOMAIN MISMATCH: .env.example and the fallback in src/utils/seoMetadata.js use https://thelatest.com, while index.html, the sitemap, robots.txt and the prerender script use https://thelatest.news. The live site reads its address from the browser so it works today, but the real domain should be decided and used everywhere.
-3. NO REAL ADVERTISING YET: house ads promote our own features. The sidebar ad on the All News / Opinions / Videos / Podcasts pages (the article-sidebar slot) still shows a placeholder campaign with made-up brands (Northline, Aster Travel, Helio EV, Morrow Health are defined in AdBreak.jsx). The sidebar-rail and top-stories-inline presets exist but aren't used on any page. These must be replaced by a real ad network or removed before launch. A real network will also need its domains added to the Content-Security-Policy.
+3. NO REAL ADVERTISING YET: house ads and the briefing rail promote our own features (the briefing rail's placeholder ads were replaced in section F). The sidebar ad on the All News / Opinions / Videos / Podcasts pages (the article-sidebar slot) still shows a placeholder campaign with made-up brands (Northline, Aster Travel, Helio EV, Morrow Health are defined in AdBreak.jsx). The sidebar-rail and top-stories-inline presets exist but aren't used on any page. These must be replaced by a real ad network or removed before launch. A real network will also need its domains added to the Content-Security-Policy.
 4. UNUSED AD ASSETS: the "social" house ad is built but not placed on any page. the-latest-ad-2-all-in-one-place.svg and the four PNG versions of the original ads (committed in 45e2fb9) aren't used anywhere and can be deleted or put to use.
 5. STORY PAGES IN SEARCH RESULTS: /story/... pages are indexable but mostly repeat other outlets' headlines and summaries. Search engines may treat them as thin or duplicate content. Product decision: noindex them, or add enough original material (Compass rating, coverage comparison) to justify indexing.
 6. iOS HOME-SCREEN ICON: only an SVG logo exists; iPhones need a 180x180 PNG apple-touch-icon for "Add to Home Screen". There is also no web app manifest.
@@ -682,3 +711,7 @@ Items marked "carried over" come from earlier entries and were not re-checked th
 11. ADMIN_EMAILS (carried over): still a personal Gmail placeholder; swap to an organization address when one exists.
 12. RSS_APP_AUTH_TOKEN (carried over): only needed if the RSS.app bundle feed is private.
 13. BROWSER-LEVEL PRODUCTION SMOKE TEST (carried over): still needs to run against the live site, ideally right after item 1 is deployed.
+14. SOCIAL PLATFORM GAPS: Politics has only Bluesky plus The Washington Post on TikTok (its page also mixes in general news posts); Culture has only Bluesky plus Facebook; X has nothing for tech, politics, lifestyle or culture and cannot grow through RSS.app. Filling these needs another source for X posts or more Bluesky/Facebook accounts.
+15. FAKE SOCIAL FALLBACK: if the social feed fails, the Social page falls back to made-up posts with placeholder links (src/socialMediaPosts.js). It should show an empty state instead.
+16. UNUSED RSS.APP FEED: Facebook Politico (stale since July 2025) sits in the RSS.app account unused; delete it or revisit later.
+17. PRODUCTION BLOB WRITE FROM A LOCAL TEST: local runs with --env-file=.env use the live Netlify Blobs credentials. One test run wrote the current Tech summary and one Tech "Earlier briefings" entry to production. Both are real, on-topic summaries; delete the history entry if the history should start empty. Check for NETLIFY_BLOBS_* before running local tests against .env.

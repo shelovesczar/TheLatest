@@ -1,0 +1,469 @@
+/* AI Daily Briefing ad rail: first-party promos in the house-banner style
+   (src/assets/ads). 300px wide, stretched to the briefing card's height;
+   data-density (compact / balanced / expanded) comes from that height. */
+
+.sra {
+  --sra-bg: #f2f6fd;
+  --sra-frame: #1d2d50;
+  --sra-the-bg: #1d2d50;
+  --sra-the-fg: #ffffff;
+  --sra-line1: #1d2d50;
+  --sra-line2: #3d78bd;
+  --sra-copy: #3b4f72;
+  --sra-cta-bg: #1d2d50;
+  --sra-cta-fg: #ffffff;
+  --sra-label: rgba(29, 45, 80, 0.5);
+  --sra-dot: rgba(29, 45, 80, 0.22);
+  --sra-art-height: 112px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 300px;
+  width: 300px;
+  max-width: 300px;
+  height: 100%;
+  min-height: 250px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--border-color);
+  background: var(--sra-bg);
+  /* Left and bottom frame bars, as on the banners. */
+  box-shadow:
+    inset 6px 0 0 var(--sra-frame),
+    inset 0 -4px 0 var(--sra-frame),
+    var(--shadow-md);
+  font-family: Montserrat, Arial, sans-serif;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sra--dark {
+  --sra-bg: #1d2d50;
+  --sra-frame: #3d78bd;
+  --sra-the-bg: #f2f6fd;
+  --sra-the-fg: #1d2d50;
+  --sra-line1: #ffffff;
+  --sra-line2: #9fc3ec;
+  --sra-copy: rgba(255, 255, 255, 0.78);
+  --sra-cta-bg: #ffffff;
+  --sra-cta-fg: #1d2d50;
+  --sra-label: rgba(255, 255, 255, 0.45);
+  --sra-dot: rgba(255, 255, 255, 0.28);
+}
+
+.sra[data-density="compact"] {
+  --sra-art-height: 62px;
+}
+
+.sra[data-density="expanded"] {
+  --sra-art-height: 150px;
+}
+
+.sra:hover,
+.sra:focus-within {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 6px 0 0 var(--sra-frame),
+    inset 0 -4px 0 var(--sra-frame),
+    0 8px 22px rgba(26, 47, 80, 0.22);
+}
+
+/* ── Label row + rotation dots ── */
+.sra-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.85rem 0 1.25rem;
+}
+
+.sra-label {
+  font-family: inherit;
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sra-label);
+}
+
+.sra-dots {
+  display: flex;
+  gap: 2px;
+}
+
+/* 24px tap target around an 7px dot. */
+.sra-dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.sra-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sra-dot);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.sra-dot[aria-pressed="true"]::before {
+  background: var(--sra-line2);
+  transform: scale(1.25);
+}
+
+.sra-dot:hover {
+  border: 0;
+}
+
+/* The site's global button:focus outline would box the dot after a click. */
+.sra-dot:focus {
+  outline: none;
+}
+
+.sra-dot:focus-visible {
+  outline: 2px solid var(--sra-line2);
+  outline-offset: -2px;
+  border-radius: 50%;
+}
+
+/* ── Promo ── */
+.sra-link {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 1rem 1.05rem 1.35rem;
+  color: inherit;
+  text-decoration: none;
+  animation: sra-fade 0.45s ease-out;
+}
+
+.sra-link:hover {
+  color: inherit;
+}
+
+.sra-link:focus-visible {
+  outline: 3px solid var(--sra-line2);
+  outline-offset: -6px;
+  border-radius: 14px;
+}
+
+.sra-art {
+  display: block;
+  height: var(--sra-art-height);
+  margin: 0.2rem -0.4rem 0.35rem -0.55rem;
+  flex-shrink: 0;
+}
+
+.sra-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sra-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  min-height: 0;
+}
+
+.sra-wordmark {
+  display: inline-flex;
+  align-self: flex-start;
+  font-weight: 900;
+  font-size: 1.3rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.sra-wordmark-the,
+.sra-wordmark-latest {
+  padding: 0.28rem 0.32rem 0.24rem;
+}
+
+.sra-wordmark-the {
+  background: var(--sra-the-bg);
+  color: var(--sra-the-fg);
+}
+
+.sra-wordmark-latest {
+  background: #3d78bd;
+  color: #ffffff;
+}
+
+.sra-tagline {
+  display: flex;
+  flex-direction: column;
+  font-weight: 800;
+  font-size: 1.12rem;
+  line-height: 1.22;
+}
+
+.sra-line1 {
+  color: var(--sra-line1);
+}
+
+.sra-line2 {
+  color: var(--sra-line2);
+}
+
+.sra-copy {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--sra-copy);
+}
+
+.sra-cta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 42px;
+  padding: 0 1rem;
+  background: var(--sra-cta-bg);
+  color: var(--sra-cta-fg);
+  font-weight: 800;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: filter 0.2s ease;
+}
+
+.sra-cta-arrow {
+  transition: transform 0.2s ease;
+}
+
+.sra-link:hover .sra-cta,
+.sra-link:focus-visible .sra-cta {
+  filter: brightness(1.12);
+}
+
+.sra--dark .sra-link:hover .sra-cta,
+.sra--dark .sra-link:focus-visible .sra-cta {
+  filter: brightness(0.92);
+}
+
+.sra-link:hover .sra-cta-arrow,
+.sra-link:focus-visible .sra-cta-arrow {
+  transform: translateX(3px);
+}
+
+/* Compact cards are short: drop the body copy, keep tagline and CTA. */
+.sra[data-density="compact"] .sra-copy {
+  display: none;
+}
+
+.sra[data-density="compact"] .sra-body {
+  gap: 0.45rem;
+}
+
+.sra[data-density="compact"] .sra-link {
+  padding-bottom: 0.85rem;
+}
+
+.sra[data-density="compact"] .sra-art {
+  margin-bottom: 0.25rem;
+}
+
+.sra[data-density="compact"] .sra-wordmark {
+  font-size: 1.1rem;
+}
+
+.sra[data-density="compact"] .sra-tagline {
+  font-size: 1rem;
+}
+
+.sra[data-density="compact"] .sra-cta {
+  min-height: 38px;
+}
+
+.sra[data-density="expanded"] .sra-tagline {
+  font-size: 1.22rem;
+}
+
+.sra[data-density="expanded"] .sra-copy {
+  font-size: 0.82rem;
+}
+
+@keyframes sra-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Illustration motion ── */
+.sra-flow {
+  stroke-dasharray: 2 16;
+  animation: sra-flow 1.1s linear infinite;
+}
+
+@keyframes sra-flow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.sra-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sra-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes sra-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+.sra-check {
+  opacity: 0;
+  animation: sra-check 4.5s ease-in-out infinite;
+}
+
+.sra-check.b,
+.sra-line.b {
+  animation-delay: 0.6s;
+}
+
+.sra-check.c,
+.sra-line.c {
+  animation-delay: 1.2s;
+}
+
+@keyframes sra-check {
+  0%,
+  8% {
+    opacity: 0;
+  }
+  16%,
+  80% {
+    opacity: 1;
+  }
+  92%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.sra-line {
+  fill-opacity: 0.35;
+  animation: sra-line 4.5s ease-in-out infinite;
+}
+
+@keyframes sra-line {
+  0%,
+  20% {
+    fill-opacity: 0.35;
+  }
+  35%,
+  80% {
+    fill-opacity: 1;
+  }
+  95%,
+  100% {
+    fill-opacity: 0.35;
+  }
+}
+
+.sra-drop {
+  animation: sra-drop 3.6s cubic-bezier(0.3, 1.4, 0.5, 1) infinite;
+}
+
+@keyframes sra-drop {
+  0% {
+    transform: translateY(-24px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  30%,
+  85% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+.sra-glow {
+  animation: sra-glow 3.6s ease-in-out infinite;
+}
+
+@keyframes sra-glow {
+  0%,
+  25% {
+    stroke-opacity: 0;
+  }
+  35%,
+  85% {
+    stroke-opacity: 1;
+  }
+  100% {
+    stroke-opacity: 0;
+  }
+}
+
+.sra-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sra-bar 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes sra-bar {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sra,
+  .sra-link,
+  .sra-flow,
+  .sra-pulse,
+  .sra-check,
+  .sra-line,
+  .sra-drop,
+  .sra-glow,
+  .sra-bar,
+  .sra-cta-arrow {
+    animation: none;
+    transition: none;
+  }
+
+  .sra-check {
+    opacity: 1;
+  }
+
+  .sra-line {
+    fill-opacity: 1;
+  }
+
+  .sra:hover,
+  .sra:focus-within {
+    transform: none;
+  }
+}

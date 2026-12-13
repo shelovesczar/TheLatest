@@ -1,6 +1,5 @@
 import { getImageProps } from "../../utils/imageUtils";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faXTwitter, faTiktok } from "@fortawesome/free-brands-svg-icons";
 import {
   faChevronLeft,
   faChevronRight,
@@ -8,10 +7,8 @@ import {
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { formatPublishedDate } from "../../utils/dateUtils";
+import { getPlatformIcon } from "../../utils/socialPlatforms";
 import "./SocialMedia.css";
-
-// Placeholder for Truth Social icon (using a generic social icon)
-const faTruthSocial = faXTwitter;
 
 function SocialMedia({ socialPosts, loadingSocial }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -55,19 +52,6 @@ function SocialMedia({ socialPosts, loadingSocial }) {
   };
 
   const visiblePosts = safeSocialPosts.length > 0 ? getVisiblePosts() : [];
-  const getIcon = (platform) => {
-    switch (platform) {
-      case "X":
-        return faXTwitter;
-      case "Instagram":
-      case "Truth Social":
-        return faTruthSocial;
-      case "TikTok":
-        return faTiktok;
-      default:
-        return faXTwitter;
-    }
-  };
 
   return (
     <section id="social-media" className="section social-media">
@@ -102,7 +86,7 @@ function SocialMedia({ socialPosts, loadingSocial }) {
                 >
                   <div className="social-header">
                     <div className="social-logo">
-                      <FontAwesomeIcon icon={getIcon(post.platform)} />
+                      <FontAwesomeIcon icon={getPlatformIcon(post.platform)} />
                     </div>
                     <span className="social-platform">{post.platform}</span>
                     <div className="social-author">{post.author}</div>
