@@ -1,4 +1,4 @@
-import { getCategoryConfig } from "./categoryConfig.js";
+import { CATEGORY_CONFIG, getCategoryConfig } from "./categoryConfig.js";
 import {
   getTopicPageConfig,
   getTopicSectionLabel,
@@ -33,8 +33,13 @@ function ensureBaseUrl(origin = "") {
   return String(origin || SITE_URL).replace(/\/$/, "") || SITE_URL;
 }
 
+// Story pages carry their content in the query string, so it is part of their
+// identity. Everywhere else the query (utm_*, filters, ?q=) must not create
+// duplicate canonical URLs.
 function buildCanonicalUrl(baseUrl, pathname, search = "") {
-  return `${ensureBaseUrl(baseUrl)}${pathname || "/"}${search || ""}`;
+  const path = pathname || "/";
+  const keepSearch = path.startsWith("/story/");
+  return `${ensureBaseUrl(baseUrl)}${path}${keepSearch ? search || "" : ""}`;
 }
 
 function createBreadcrumbList(items) {
@@ -129,6 +134,18 @@ export function buildRouteMetadata(locationLike = {}, options = {}) {
     title = `${SITE_NAME}`;
     description = DEFAULT_DESCRIPTION;
     robots = "noindex,nofollow";
+  } else if (pathname === "/reset-password") {
+    title = `Reset Password | ${SITE_NAME}`;
+    description = "Reset the password for your The Latest account.";
+    robots = "noindex,nofollow";
+  } else if (pathname === "/compass") {
+    title = `The Compass: Media Bias Ratings | ${SITE_NAME}`;
+    description =
+      "The Compass compares how outlets across the political spectrum cover the same story, with a lean rating and the reasoning behind it.";
+  } else if (segments[0] === "sources" && segments[1] && segments.length === 2) {
+    const sourceName = toTitleCase(segments[1]);
+    title = `${sourceName}: Source Profile | ${SITE_NAME}`;
+    description = `How The Latest rates ${sourceName}: ownership, editorial lean, and the coverage we surface from this outlet.`;
   } else if (pathname === "/about") {
     title = `About | ${SITE_NAME}`;
     description =
@@ -164,48 +181,57 @@ export function buildRouteMetadata(locationLike = {}, options = {}) {
     const categoryName = segments[1];
     const config = getCategoryConfig(categoryName);
     image = config.image || image;
+    if (!Object.hasOwn(CATEGORY_CONFIG, categoryName.toLowerCase())) robots = "noindex,follow";
 
     if (segments[2] === "all-news") {
       title = `${config.title} News | ${SITE_NAME}`;
-      description = `More ${config.title.toLowerCase()} reporting, headlines, and developing coverage from The Latest.`;
+      description = `Every ${config.title.toLowerCase()} story in one stream: breaking headlines, developing reporting, and wire coverage from trusted outlets, updated all day on The Latest.`;
     } else if (segments[2] === "all-opinions") {
       title = `${config.title} Opinions | ${SITE_NAME}`;
-      description = `Opinion, commentary, and analysis in ${config.title.toLowerCase()} from across The Latest.`;
+      description = `Opinion, commentary, and analysis on ${config.title.toLowerCase()} from columnists across the political spectrum, collected in one place on The Latest.`;
     } else if (segments[2] === "all-videos") {
       title = `${config.title} Videos | ${SITE_NAME}`;
-      description = `Watch the latest ${config.title.toLowerCase()} video coverage and explainers from The Latest.`;
+      description = `Watch the latest ${config.title.toLowerCase()} video coverage: news clips, interviews, and explainers from leading outlets, curated on The Latest.`;
     } else if (segments[2] === "all-podcasts") {
       title = `${config.title} Podcasts | ${SITE_NAME}`;
-      description = `Listen to ${config.title.toLowerCase()} podcasts, interviews, and audio briefings from The Latest.`;
+      description = `Listen to ${config.title.toLowerCase()} podcasts, interviews, and daily audio briefings from top shows and newsrooms, curated on The Latest.`;
     } else {
       title = `${config.title} | ${SITE_NAME}`;
-      description = config.subtitle || DEFAULT_DESCRIPTION;
+      description = config.subtitle
+        ? `${config.subtitle.replace(/\.?\s*$/, ".")} Follow ${config.title.toLowerCase()} headlines, analysis, video, and podcasts on The Latest.`
+        : DEFAULT_DESCRIPTION;
     }
   } else if (segments[0] === "topic" && segments[1]) {
     const topicConfig = getTopicPageConfig(segments[1]);
     const topicLabel = topicConfig?.title || toTitleCase(segments[1]);
+    const topicPhrase = topicLabel.replace(/\.$/, "");
     const sectionLabel = topicConfig
       ? getTopicSectionLabel(segments[1])
       : "Topics";
     image = topicConfig?.image || image;
+    if (!topicConfig) robots = "noindex,follow";
 
     if (segments[2] === "all-news") {
       title = `${topicLabel} News | ${SITE_NAME}`;
-      description = `Expanded ${topicLabel} news coverage from The Latest across the ${sectionLabel.toLowerCase()} desk.`;
+      description = `All ${topicPhrase} news in one stream: breaking headlines, developing reporting, and coverage from trusted outlets across The Latest's ${sectionLabel.toLowerCase()} desk.`;
     } else if (segments[2] === "all-opinions") {
       title = `${topicLabel} Opinions | ${SITE_NAME}`;
-      description = `Commentary and analysis about ${topicLabel} from The Latest and partner sources.`;
+      description = `Opinion, commentary, and analysis about ${topicPhrase} from columnists and partner outlets across the political spectrum, on The Latest.`;
     } else if (segments[2] === "all-videos") {
       title = `${topicLabel} Videos | ${SITE_NAME}`;
-      description = `Video coverage, clips, and explainers focused on ${topicLabel}.`;
+      description = `Watch ${topicPhrase} video coverage: news clips, interviews, and explainers from leading outlets, curated on The Latest.`;
     } else if (segments[2] === "all-podcasts") {
       title = `${topicLabel} Podcasts | ${SITE_NAME}`;
-      description = `Podcast episodes and audio coverage focused on ${topicLabel}.`;
+      description = `Listen to ${topicPhrase} podcast episodes, interviews, and audio briefings from top shows and newsrooms, curated on The Latest.`;
     } else {
       title = `${topicLabel} Coverage | ${SITE_NAME}`;
+      const subtitle = topicConfig?.subtitle || "";
       description =
-        topicConfig?.subtitle ||
-        `${topicLabel} coverage, context, and the latest developments from The Latest.`;
+        subtitle.length >= 100
+          ? subtitle
+          : subtitle
+            ? `${subtitle.replace(/\.?\s*$/, ".")} Follow ${topicPhrase} news, opinion, video, and podcasts on The Latest.`
+            : `${topicPhrase} coverage, context, and the latest developments, with news, opinion, video, and podcasts from trusted outlets on The Latest.`;
     }
   } else {
     const routeMap = {
@@ -235,9 +261,9 @@ export function buildRouteMetadata(locationLike = {}, options = {}) {
           "Trending social posts and conversation snapshots connected to the biggest stories.",
       },
       sports: {
-        title: `Sports | ${SITE_NAME}`,
+        title: `Sports Scores, Highlights & Your Teams | ${SITE_NAME}`,
         description:
-          "Scores, highlights, and the top sports stories from around the globe.",
+          "Scores, highlights, and the top sports stories from around the globe, plus your teams front and center when you follow them on The Latest.",
       },
       "all-news": {
         title: `All News | ${SITE_NAME}`,
@@ -261,10 +287,16 @@ export function buildRouteMetadata(locationLike = {}, options = {}) {
       },
     };
 
-    const routeMeta = routeMap[segments[0]];
+    const routeMeta = segments.length === 1 ? routeMap[segments[0]] : null;
     if (routeMeta) {
       title = routeMeta.title;
       description = routeMeta.description;
+    } else {
+      // Anything else renders NotFoundPage (or redirects): a soft 404 must not
+      // be indexed under the homepage's title and description.
+      title = `Page Not Found | ${SITE_NAME}`;
+      description = "The page you were looking for could not be found on The Latest.";
+      robots = "noindex,follow";
     }
   }
 

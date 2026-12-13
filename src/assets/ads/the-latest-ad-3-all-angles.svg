@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="970" height="90" viewBox="0 0 970 90" role="img" aria-label="THE LATEST shows the same story from all angles.">
+  <style>
+    /* Same motion as the Flow banner: dashes stream along each viewpoint into the story, which pulses. */
+    .ad3-flow{stroke-dasharray:1.5 11;animation:ad3-flow 1.1s linear infinite}
+    @keyframes ad3-flow{to{stroke-dashoffset:-25}}
+    .ad3-pulse{transform-box:fill-box;transform-origin:center;animation:ad3-pulse 2.2s ease-in-out infinite}
+    @keyframes ad3-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+    @media (prefers-reduced-motion: reduce){.ad3-flow,.ad3-pulse{animation:none}.ad3-flow{display:none}}
+  </style>
   <rect width="970" height="90" fill="#f2f6fc"/>
   <rect width="8" height="90" fill="#2d4b83"/>
   <rect y="86" width="970" height="4" fill="#2d4b83"/>
@@ -20,16 +28,23 @@
       <line x1="-110" y1="0" x2="-15" y2="0" stroke="#8fa8cf"/>
       <line x1="-110" y1="24" x2="-14" y2="2" stroke="#c0504d"/>
     </g>
+    <g stroke="#ffffff" stroke-width="1.6" stroke-linecap="round">
+      <line class="ad3-flow" x1="-110" y1="-24" x2="-14" y2="-2"/>
+      <line class="ad3-flow" x1="-110" y1="0" x2="-15" y2="0"/>
+      <line class="ad3-flow" x1="-110" y1="24" x2="-14" y2="2"/>
+    </g>
     <circle cx="-110" cy="-24" r="4.5" fill="#3f78b6"/>
     <circle cx="-110" cy="0" r="4.5" fill="#8fa8cf"/>
     <circle cx="-110" cy="24" r="4.5" fill="#c0504d"/>
-    <rect x="-11" y="-11" width="22" height="22" fill="#1a2f50" transform="rotate(45)"/>
+    <g class="ad3-pulse">
+      <rect x="-11" y="-11" width="22" height="22" fill="#1a2f50" transform="rotate(45)"/>
+    </g>
     <g font-family="Arial, sans-serif" font-weight="700" font-size="9" letter-spacing="1.2" fill="#5f7ea9" text-anchor="end">
       <text x="-120" y="-21">LEFT</text><text x="-120" y="3">CENTER</text><text x="-120" y="27">RIGHT</text>
     </g>
     <text x="24" y="4" font-family="Arial, sans-serif" font-weight="700" font-size="9" letter-spacing="1.2" fill="#1a2f50">ONE STORY</text>
   </g>
   <!-- CTA -->
-  <rect x="808" y="28" width="142" height="34" fill="#1a2f50"/>
+  <rect class="ad-cta-bg" x="808" y="28" width="142" height="34" fill="#1a2f50"/>
   <text x="879" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" letter-spacing="0.8" fill="#ffffff">COMPARE NOW →</text>
 </svg>

@@ -1494,6 +1494,24 @@ const getFallbackNewsPool = (category = null, topic = "") => {
 };
 
 // Fetch top news stories
+// A category page only shows items that pass its own category filter, and its
+// own feed usually has plenty. Callers can pass options.isEnough(items) to say
+// when the category's items already fill the section; the general
+// (all-categories) feed is then not downloaded. Without isEnough, the general
+// feed is fetched alongside the scoped one, as before.
+const loadGeneralWhenShort = async ({
+  wanted,
+  generalPromise,
+  scopedItems,
+  isEnough,
+  load,
+}) => {
+  if (!wanted) return [];
+  if (generalPromise) return generalPromise;
+  if (isEnough(scopedItems)) return [];
+  return load();
+};
+
 export const fetchTopNews = async (category = null, topic = "") => {
   try {
     console.log(
@@ -1552,7 +1570,11 @@ export const fetchNewsByCategory = async (category, topic = "") => {
 };
 
 // Fetch opinions/editorials
-export const fetchOpinions = async (category = null, topic = "") => {
+export const fetchOpinions = async (
+  category = null,
+  topic = "",
+  { isEnough } = {},
+) => {
   try {
     console.log(
       `Fetching opinions from RSS feeds${category ? ` (${category})` : ""}...`,
@@ -1588,14 +1610,22 @@ export const fetchOpinions = async (category = null, topic = "") => {
         groups.flat().filter(Boolean).map(normalizeOpinionItem),
       );
 
-    const [scopedOpinionSource, generalOpinionSource] = await Promise.all([
-      getRSSOpinions(hasScopedCategory ? category : null),
-      hasScopedCategory ? getRSSOpinions(null) : Promise.resolve([]),
-    ]);
+    const generalOpinionPromise =
+      hasScopedCategory && !isEnough ? getRSSOpinions(null) : null;
+    const scopedOpinionSource = await getRSSOpinions(
+      hasScopedCategory ? category : null,
+    );
 
     const scopedOpinions = dedupeContentItems(
       applyTopicFilter(scopedOpinionSource, topic),
     );
+    const generalOpinionSource = await loadGeneralWhenShort({
+      wanted: hasScopedCategory,
+      generalPromise: generalOpinionPromise,
+      scopedItems: scopedOpinions,
+      isEnough,
+      load: () => getRSSOpinions(null),
+    });
     const generalOpinions = dedupeContentItems(
       applyTopicFilter(generalOpinionSource, topic),
     );
@@ -1665,7 +1695,11 @@ export const fetchOpinions = async (category = null, topic = "") => {
 };
 
 // Fetch video content
-export const fetchVideos = async (category = null, topic = "") => {
+export const fetchVideos = async (
+  category = null,
+  topic = "",
+  { isEnough } = {},
+) => {
   try {
     console.log(
       `Fetching videos from RSS feeds${category ? ` (${category})` : ""}...`,
@@ -1684,6 +1718,10 @@ export const fetchVideos = async (category = null, topic = "") => {
       duration: item?.duration || "5:30",
     });
 
+    // Independent requests run together (they used to run one after another).
+    const generalVideoPromise = !isEnough ? getRSSVideos(null) : null;
+    const topicNewsPromise = fetchTopNews(category, topic);
+
     const scopedVideos = dedupeByMediaKey(
       applyTopicFilter(await getRSSVideos(category), topic).filter(
         (item) => !isPodcastItem(item),
@@ -1691,12 +1729,19 @@ export const fetchVideos = async (category = null, topic = "") => {
     );
 
     const generalVideos = dedupeByMediaKey(
-      applyTopicFilter(await getRSSVideos(null), topic).filter(
-        (item) => !isPodcastItem(item),
-      ),
+      applyTopicFilter(
+        await loadGeneralWhenShort({
+          wanted: true,
+          generalPromise: generalVideoPromise,
+          scopedItems: scopedVideos,
+          isEnough,
+          load: () => getRSSVideos(null),
+        }),
+        topic,
+      ).filter((item) => !isPodcastItem(item)),
     );
 
-    const topicNewsPool = await fetchTopNews(category, topic);
+    const topicNewsPool = await topicNewsPromise;
     const topicDerivedVideos = dedupeByMediaKey(
       (topicNewsPool || []).filter(isVideoItem).map(normalizeVideoItem),
     );
@@ -1762,7 +1807,11 @@ export const fetchVideos = async (category = null, topic = "") => {
 };
 
 // Fetch trending informative content (podcasts/interviews)
-export const fetchTrendingContent = async (category = null, topic = "") => {
+export const fetchTrendingContent = async (
+  category = null,
+  topic = "",
+  { isEnough } = {},
+) => {
   try {
     console.log(
       `Fetching podcasts from RSS feeds${category ? ` (${category})` : ""}...`,
@@ -1787,16 +1836,25 @@ export const fetchTrendingContent = async (category = null, topic = "") => {
       );
 
     // Independent requests — run them together instead of one after another.
-    const [scopedPodcastSource, generalPodcastSource, newsPool] =
-      await Promise.all([
-        getRSSPodcasts(category),
-        category ? getRSSPodcasts(null) : null,
-        fetchTopNews(category, topic),
-      ]);
+    const generalPodcastPromise =
+      category && !isEnough ? getRSSPodcasts(null) : null;
+    const [scopedPodcastSource, newsPool] = await Promise.all([
+      getRSSPodcasts(category),
+      fetchTopNews(category, topic),
+    ]);
 
     const scopedPodcasts = dedupeByMediaKey(
       applyTopicFilter(scopedPodcastSource, topic).filter(isPodcastItem),
     );
+    const generalPodcastSource = category
+      ? await loadGeneralWhenShort({
+          wanted: true,
+          generalPromise: generalPodcastPromise,
+          scopedItems: scopedPodcasts.map(normalizePodcastItem),
+          isEnough,
+          load: () => getRSSPodcasts(null),
+        })
+      : null;
     const generalPodcasts = generalPodcastSource
       ? dedupeByMediaKey(
           applyTopicFilter(generalPodcastSource, topic).filter(isPodcastItem),

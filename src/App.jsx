@@ -173,16 +173,22 @@ function App() {
   const handleBreakingNewsChange = useCallback((nextBreakingNews = []) => {
     setBreakingNews((currentBreakingNews) => {
       const normalizedNext = Array.isArray(nextBreakingNews)
-        ? nextBreakingNews.filter(
-            (headline) =>
-              typeof headline === "string" && headline.trim().length > 0,
-          )
+        ? nextBreakingNews.filter((headline) => {
+            const title =
+              typeof headline === "string" ? headline : headline?.title;
+            return typeof title === "string" && title.trim().length > 0;
+          })
         : [];
+
+      const keyOf = (headline) =>
+        typeof headline === "string"
+          ? headline
+          : `${headline?.title}|${headline?.url || headline?.link || ""}`;
 
       if (
         currentBreakingNews.length === normalizedNext.length &&
         currentBreakingNews.every(
-          (headline, index) => headline === normalizedNext[index],
+          (headline, index) => keyOf(headline) === keyOf(normalizedNext[index]),
         )
       ) {
         return currentBreakingNews;

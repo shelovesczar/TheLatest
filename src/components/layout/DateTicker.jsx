@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef, useLayoutEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { buildStoryHref } from '../../utils/storyRouting';
 import './DateTicker.css';
 
 /**
@@ -84,11 +86,33 @@ const DateTicker = ({ breakingNews = [], sticky = true, label = 'BREAKING', show
               style={{ animationDuration: `${tickerDuration}s` }}
             >
               {/* Quadruplicate for seamless loop — ensures content fills full viewport width */}
-              {[...newsItems, ...newsItems, ...newsItems, ...newsItems].map((item, index) => (
-                <span key={index} className="ticker-item">
-                  {item}
-                </span>
-              ))}
+              {[0, 1, 2, 3].flatMap((copy) =>
+                newsItems.map((item, index) => {
+                  const title = typeof item === 'string' ? item : item?.title;
+                  const article = typeof item === 'string' ? null : item;
+                  const isDuplicate = copy > 0;
+                  return (
+                    <span
+                      key={`${copy}-${index}`}
+                      className="ticker-item"
+                      aria-hidden={isDuplicate || undefined}
+                    >
+                      {article?.title ? (
+                        <Link
+                          to={buildStoryHref(article)}
+                          state={{ article }}
+                          className="ticker-link"
+                          tabIndex={isDuplicate ? -1 : undefined}
+                        >
+                          {title}
+                        </Link>
+                      ) : (
+                        title
+                      )}
+                    </span>
+                  );
+                }),
+              )}
             </div>
           </div>
         </div>

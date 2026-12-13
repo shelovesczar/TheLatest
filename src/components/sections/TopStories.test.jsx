@@ -127,3 +127,30 @@ describe("TopStories perspective guardrails", () => {
     );
   });
 });
+
+describe("TopStories Compass ratings", () => {
+  const leaningStories = [
+    { ...sampleStory, perspectiveKey: "center", perspectiveLabel: "Center" },
+    {
+      ...sampleStory,
+      title: "Markets react to late-night budget talks",
+      url: "https://www.reuters.com/example-two",
+      source: "Reuters",
+      perspectiveKey: "left",
+      perspectiveLabel: "Left",
+    },
+  ];
+
+  it("shows lean pills by default", () => {
+    const { container } = renderTopStories({ topStories: leaningStories });
+    expect(container.querySelectorAll(".card-perspective-pill").length).toBeGreaterThan(0);
+  });
+
+  it("hides lean pills when showCompassRatings is false", () => {
+    const { container } = renderTopStories({
+      topStories: leaningStories,
+      showCompassRatings: false,
+    });
+    expect(container.querySelectorAll(".card-perspective-pill")).toHaveLength(0);
+  });
+});

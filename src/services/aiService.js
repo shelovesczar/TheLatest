@@ -105,8 +105,11 @@ const normalizeTopic = (topic = "") => cleanText(topic).toLowerCase();
 
 const KNOWN_CATEGORY_SLUGS = new Set([
   "top-stories",
+  "politics",
   "entertainment",
   "sports",
+  "tech",
+  "business",
   "business-tech",
   "lifestyle",
   "culture",
@@ -118,13 +121,9 @@ const normalizeCategorySlug = (value = "") => {
     .replace(/_/g, "-")
     .replace(/\s+/g, "-");
   if (!normalized) return "";
-  if (
-    normalized === "business" ||
-    normalized === "tech" ||
-    normalized === "technology"
-  ) {
-    return "business-tech";
-  }
+  // Tech and Business each get their own summary (the hourly warmContent job
+  // writes "tech" and "business"); only the combined page uses business-tech.
+  if (normalized === "technology") return "tech";
   return normalized;
 };
 
@@ -243,6 +242,9 @@ const CATEGORY_THEME_DEFAULTS = {
   entertainment: ["streaming", "celebrity", "awards"],
   sports: ["playoffs", "highlights", "teams"],
   "business-tech": ["innovation", "markets", "technology"],
+  tech: ["innovation", "ai", "devices"],
+  business: ["markets", "earnings", "economy"],
+  politics: ["policy", "elections", "congress"],
   lifestyle: ["wellness", "travel", "health"],
   culture: ["arts", "society", "ideas"],
   "top-stories": ["breaking", "global", "analysis"],
@@ -738,6 +740,26 @@ export async function getSharedSummary(requestOrTopic = "", options = {}) {
   } catch (error) {
     console.warn("Shared summary unavailable:", error);
     return null;
+  }
+}
+
+// Earlier Claude summaries for a page, newest first (kept for 7 days).
+export async function getSummaryHistory(requestOrTopic = "", options = {}) {
+  const request = resolveSummaryRequest(requestOrTopic, options);
+  const params = new URLSearchParams({ history: "1" });
+  if (request.topic) params.set("topic", request.topic);
+  if (request.category) params.set("category", request.category);
+
+  try {
+    const response = await fetch(
+      `${SHARED_SUMMARY_ENDPOINT}?${params.toString()}`,
+    );
+    if (!response.ok) return [];
+    const payload = await response.json();
+    return Array.isArray(payload?.entries) ? payload.entries : [];
+  } catch (error) {
+    console.warn("Summary history unavailable:", error);
+    return [];
   }
 }
 

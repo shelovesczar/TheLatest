@@ -30,6 +30,7 @@ import {
   TRUTH_SCORE_ENABLED,
 } from "../utils/sourceProfiles";
 import PageBackBar from "../components/common/PageBackBar";
+import { isCompassHiddenForCategory } from "../utils/compassVisibility";
 import "./AllNewsPage.css";
 
 function toTextValue(value) {
@@ -107,6 +108,7 @@ function AllVideosPage({ category = null }) {
   const topicConfig = getTopicPageConfig(topicSlug);
   const activeTopicQuery =
     topicConfig?.query || (hasActiveTopic ? topic : null);
+  const showCompass = !isCompassHiddenForCategory(categoryName || category);
   const filterContext =
     categoryName || category || topicConfig?.slug || activeTopicQuery;
   const categoryConfig = topicConfig
@@ -388,7 +390,7 @@ function AllVideosPage({ category = null }) {
                       <span className="story-context-source">
                         {leadStory.sourceDisplayName}
                       </span>
-                      {leadStory.perspective ? (
+                      {showCompass && leadStory.perspective ? (
                         <span
                           className={`story-perspective-pill story-perspective-pill--${leadStory.perspective.key}`}
                           title={
@@ -485,7 +487,7 @@ function AllVideosPage({ category = null }) {
                         <span className="story-context-source">
                           {item.sourceDisplayName}
                         </span>
-                        {item.perspective ? (
+                        {showCompass && item.perspective ? (
                           <span
                             className={`story-perspective-pill story-perspective-pill--${item.perspective.key}`}
                             title={
@@ -578,7 +580,7 @@ function AllVideosPage({ category = null }) {
                             <span className="story-context-source">
                               {item.sourceDisplayName}
                             </span>
-                            {item.perspective ? (
+                            {showCompass && item.perspective ? (
                               <span
                                 className={`story-perspective-pill story-perspective-pill--${item.perspective.key}`}
                                 title={
@@ -662,7 +664,7 @@ function AllVideosPage({ category = null }) {
                         {item.sourceDisplayName}
                       </span>
                       <div className="quick-update-context">
-                        {item.perspective ? (
+                        {showCompass && item.perspective ? (
                           <span
                             className={`story-perspective-pill story-perspective-pill--${item.perspective.key}`}
                             title={

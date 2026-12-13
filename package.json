@@ -10,6 +10,7 @@
     "dev": "vite",
     "dev:netlify": "node scripts/dev-netlify.mjs",
     "build": "node scripts/generate-sitemap.mjs && vite build && node scripts/prerender-routes.mjs",
+    "ads:generate": "node scripts/generate-house-ads.mjs",
     "audit:bundle": "node scripts/audit-bundle.mjs",
     "audit:latency": "node scripts/audit-latency.mjs",
     "audit:sources": "node scripts/audit-source-governance.mjs",
@@ -45,6 +46,7 @@
     "eslint-plugin-react-refresh": "^0.4.24",
     "globals": "^16.5.0",
     "jsdom": "^26.1.0",
+    "playwright": "^1.62.1",
     "vite": "^7.3.1",
     "vitest": "^3.2.4"
   }

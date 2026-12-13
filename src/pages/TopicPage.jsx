@@ -234,7 +234,7 @@ function TopicPage() {
           seeMoreLabel={`See all ${config.title} stories →`}
         />
 
-        <AdBreak slot="home-feed-inline" />
+        <AdBreak slot="home-feed-inline" houseAd="saves-time" />
 
         <Opinions
           opinions={opinions}
@@ -242,14 +242,14 @@ function TopicPage() {
           categoryPath={`${topicBasePath}/all-opinions`}
         />
 
-        <AdBreak slot="section-break" />
+        <AdBreak slot="section-break" houseAd="flow" />
 
         <SocialMedia
           socialPosts={socialPosts}
           loadingSocial={loadingSocial}
         />
 
-        <AdBreak slot="section-break" />
+        <AdBreak slot="section-break" houseAd="all-angles" />
 
         <Videos
           videos={videos}
@@ -257,7 +257,7 @@ function TopicPage() {
           categoryPath={`${topicBasePath}/all-videos`}
         />
 
-        <AdBreak slot="section-break" />
+        <AdBreak slot="section-break" houseAd="heard" />
 
         <Podcasts
           podcasts={podcasts}
@@ -265,7 +265,7 @@ function TopicPage() {
           categoryPath={`${topicBasePath}/all-podcasts`}
         />
 
-        <AdBreak slot="section-break" />
+        <AdBreak slot="section-break" houseAd="follow" />
       </div>
     </main>
   )

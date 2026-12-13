@@ -239,6 +239,20 @@ img {
   font-display: swap;
 }
 
+/* Montserrat (SIL OFL) for the house ads and their mobile CTA bars. Self-hosted:
+   the production CSP (font-src/style-src 'self') blocks Google Fonts. One latin
+   variable file covers weights 700-900. */
+@font-face {
+  font-family: "Montserrat";
+  src: url("../public/fonts/Montserrat-latin-variable.woff2") format("woff2");
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ============== Global HTML/Body ============== */
 html {
   font-size: 17px; /* Apple typically uses 17px base */
@@ -1008,4 +1022,41 @@ body {
     letter-spacing: 0.06em;
     box-shadow: none;
   }
+}
+
+/* ============== Touch targets (phones/tablets) ==============
+   A few controls are drawn small on purpose (header theme icon, hero search
+   icon, briefing text buttons, "See all" links). Grow their hit area with an
+   invisible pseudo-element instead of resizing them, so the layout is
+   unchanged but each target is at least ~44px (icons) / ~36px (text links). */
+@media (max-width: 768px) {
+  .mobile-theme-toggle,
+  .hero-mobile-search__icon-button,
+  .summary-refresh,
+  .section-hdr .see-more,
+  .section-see-more-row .see-more {
+    position: relative;
+  }
+
+  .mobile-theme-toggle::after,
+  .hero-mobile-search__icon-button::after {
+    content: "";
+    position: absolute;
+    inset: -12px;
+  }
+
+  .summary-refresh::after,
+  .section-hdr .see-more::after,
+  .section-see-more-row .see-more::after {
+    content: "";
+    position: absolute;
+    inset: -10px -4px;
+  }
+}
+
+/* viewport-fit=cover (index.html) lets the bottom dock pad for the iPhone home
+   indicator; keep page content clear of the notch in landscape. */
+body {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }

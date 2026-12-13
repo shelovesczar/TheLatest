@@ -1,16 +1,43 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useSearch } from "../../context/SearchContext";
 import {
   generateAISummary,
   getCachedSummary,
   cacheSummary,
   getSharedSummary,
+  getSummaryHistory,
   persistSharedSummary,
 } from "../../services/aiService";
 import { getImageProps } from "../../utils/imageUtils";
 import "./AISummary.css";
 
 const SUMMARY_CACHE_VERSION = "v6";
+const HISTORY_PAGE_SIZE = 12;
+
+// "Today, 3:00 PM", "Yesterday, 9:00 AM" or "Mon, Dec 8, 3:00 PM".
+const formatBriefingTime = (timestamp, now = new Date()) => {
+  const date = new Date(timestamp);
+  if (Number.isNaN(date.getTime())) return "";
+  const time = date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  const startOfDay = (value) =>
+    new Date(value.getFullYear(), value.getMonth(), value.getDate()).getTime();
+  const daysAgo = Math.round((startOfDay(now) - startOfDay(date)) / 86400000);
+  if (daysAgo === 0) return `Today, ${time}`;
+  if (daysAgo === 1) return `Yesterday, ${time}`;
+  const day = date.toLocaleDateString([], {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+  });
+  return `${day}, ${time}`;
+};
 const SUMMARY_AD_ROTATE_MS = 12000;
 
 const SUMMARY_ADS = [
@@ -151,6 +178,12 @@ function AISummary({
   const [activeAdIndex, setActiveAdIndex] = useState(0);
   const [adDensity, setAdDensity] = useState("balanced");
   const summaryCardRef = useRef(null);
+  const historyPanelId = useId();
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historyEntries, setHistoryEntries] = useState(null);
+  const [historyLoading, setHistoryLoading] = useState(false);
+  const [historyVisibleCount, setHistoryVisibleCount] = useState(HISTORY_PAGE_SIZE);
+  const [expandedBriefing, setExpandedBriefing] = useState(null);
 
   // Determine if we should use topic or category
   const useTopicFilter = !ignoreTopic && hasActiveTopic;
@@ -317,6 +350,39 @@ function AISummary({
     refreshSummary({ force: true });
   };
 
+  // Earlier briefings load only when the reader opens them, so they add
+  // nothing to page load. A new page or topic starts closed again.
+  useEffect(() => {
+    setHistoryOpen(false);
+    setHistoryEntries(null);
+    setExpandedBriefing(null);
+    setHistoryVisibleCount(HISTORY_PAGE_SIZE);
+  }, [category, topic, useTopicFilter]);
+
+  const toggleHistory = async () => {
+    const opening = !historyOpen;
+    setHistoryOpen(opening);
+    if (!opening || historyEntries !== null || historyLoading) return;
+
+    setHistoryLoading(true);
+    const contextCategory = category && category !== "general" ? category : null;
+    const entries = await getSummaryHistory({
+      topic: useTopicFilter ? topic : "",
+      category: contextCategory,
+    });
+    setHistoryEntries(entries);
+    setHistoryLoading(false);
+  };
+
+  // The briefing on screen is usually the newest saved one; list the rest.
+  const earlierBriefings = (historyEntries || []).filter(
+    (entry) =>
+      !(
+        entry.headline === summaryData?.headline &&
+        entry.summary === summaryData?.summary
+      ),
+  );
+
   const formatCategoryLabel = () => {
     const label = categoryTitle || category || "general";
     return String(label).replace(/-/g, " ").trim();
@@ -377,7 +443,7 @@ function AISummary({
     ? "Refreshing briefing..."
     : summaryData?.isFallback
       ? "Cached briefing"
-      : "Updates every 30 min";
+      : "Updates every hour";
   const activeAd = SUMMARY_ADS[activeAdIndex];
 
   return (
@@ -441,6 +507,15 @@ function AISummary({
               <div className="summary-footer-actions">
                 <span className="summary-update-label">{updateLabel}</span>
                 <button
+                  type="button"
+                  className="summary-refresh summary-history-button"
+                  onClick={toggleHistory}
+                  aria-expanded={historyOpen}
+                  aria-controls={historyPanelId}
+                >
+                  {historyOpen ? "Hide earlier briefings" : "Earlier briefings"}
+                </button>
+                <button
                   className="summary-refresh"
                   onClick={handleRefresh}
                   disabled={isRefreshing}
@@ -459,6 +534,67 @@ function AISummary({
                 </button>
               </div>
             </div>
+
+            {historyOpen && (
+              <div className="summary-history" id={historyPanelId}>
+                {historyLoading ? (
+                  <p className="summary-history-empty" role="status">
+                    Loading earlier briefings…
+                  </p>
+                ) : earlierBriefings.length === 0 ? (
+                  <p className="summary-history-empty">
+                    No earlier briefings yet. A new one is saved every hour and
+                    kept for 7 days.
+                  </p>
+                ) : (
+                  <>
+                    <ol className="summary-history-list">
+                      {earlierBriefings
+                        .slice(0, historyVisibleCount)
+                        .map((entry) => {
+                          const isExpanded = expandedBriefing === entry.timestamp;
+                          return (
+                            <li key={entry.timestamp} className="summary-history-item">
+                              <button
+                                type="button"
+                                className="summary-history-toggle"
+                                aria-expanded={isExpanded}
+                                onClick={() =>
+                                  setExpandedBriefing(isExpanded ? null : entry.timestamp)
+                                }
+                              >
+                                <time
+                                  className="summary-history-time"
+                                  dateTime={entry.timestamp}
+                                >
+                                  {formatBriefingTime(entry.timestamp)}
+                                </time>
+                                <span className="summary-history-headline">
+                                  {entry.headline}
+                                </span>
+                              </button>
+                              {isExpanded && (
+                                <p className="summary-history-copy">{entry.summary}</p>
+                              )}
+                            </li>
+                          );
+                        })}
+                    </ol>
+                    {earlierBriefings.length > historyVisibleCount && (
+                      <button
+                        type="button"
+                        className="summary-refresh summary-history-more"
+                        onClick={() =>
+                          setHistoryVisibleCount((count) => count + HISTORY_PAGE_SIZE * 2)
+                        }
+                      >
+                        Show older briefings
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
+            )}
           </div>
         </article>
 

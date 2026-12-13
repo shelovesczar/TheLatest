@@ -51,7 +51,7 @@ function CompassPage() {
   }, []);
 
   return (
-    <div className="compass-page">
+    <main className="compass-page">
       <section className="compass-hero">
         <div className="compass-hero-inner">
           <div className="compass-eyebrow">The Compass</div>
@@ -60,23 +60,26 @@ function CompassPage() {
           </h1>
           <p className="compass-hero-description">
             Every story below is tagged Left, Center, or Right based on the
-            outlet's editorial history — not the story itself. Filter by lean
-            or cycle through sources to see how coverage differs.
+            outlet's editorial history — not the story itself. Filter by lean or
+            cycle through sources to see how coverage differs.
           </p>
         </div>
       </section>
 
-      <TopStories
-        topStories={topStories}
-        loading={loading}
-        activeStory={activeStory}
-        setActiveStory={setActiveStory}
-        defaultPerspectiveView={true}
-        showPerspectiveToggle={true}
-        sideBySideClusters={storyClusters}
-        sideBySideTitle="The Compass"
-      />
-    </div>
+      {/* Same gutters (and bottom-dock clearance) as every other page. */}
+      <div className="main-content">
+        <TopStories
+          topStories={topStories}
+          loading={loading}
+          activeStory={activeStory}
+          setActiveStory={setActiveStory}
+          defaultPerspectiveView={true}
+          showPerspectiveToggle={true}
+          sideBySideClusters={storyClusters}
+          sideBySideTitle="The Compass"
+        />
+      </div>
+    </main>
   );
 }
 

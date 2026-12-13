@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/thelatest.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a2f50" />
+    <meta name="format-detection" content="telephone=no" />
     <meta name="description" content="Breaking news, politics, tech, business, culture, video, and podcast coverage curated for fast, high-signal reading." />
     <meta name="robots" content="index,follow" />
     <meta property="og:title" content="The Latest | Breaking News, Politics, Tech, Business & Culture" />
@@ -21,7 +23,8 @@
     <!-- Performance Optimizations: Resource Hints -->
     <!-- Preconnect to external domains to reduce DNS lookup + TLS negotiation time -->
     <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <!-- Montserrat (house ads) is self-hosted via @font-face in src/App.css:
+         the CSP only allows fonts and stylesheets from 'self'. -->
     <link rel="preconnect" href="https://images.weserv.nl" crossorigin>
     
     <!-- DNS prefetch for other external resources -->

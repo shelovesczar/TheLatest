@@ -20,7 +20,8 @@ export const INDEXABLE_STATIC_ROUTES = [
   '/all-news',
   '/all-opinions',
   '/all-videos',
-  '/all-podcasts'
+  '/all-podcasts',
+  '/compass'
 ]
 
 export function getIndexableRoutes() {

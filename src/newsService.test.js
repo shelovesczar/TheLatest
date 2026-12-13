@@ -120,3 +120,60 @@ describe("newsService provider backfill", () => {
     expect(results).toHaveLength(2);
   });
 });
+
+const rss = await import("./rssService");
+const { fetchOpinions, fetchVideos, fetchTrendingContent } = await import(
+  "./newsService"
+);
+
+describe("general feed is skipped when the category fills the section", () => {
+  const items = (kind, n) =>
+    Array.from({ length: n }, (_, index) => ({
+      title: `${kind} item ${index}`,
+      description: "Podcast episode with video highlights and opinion",
+      source: `Outlet ${index}`,
+      url: `https://example.com/${kind}/${index}`,
+      link: `https://example.com/${kind}/${index}`,
+    }));
+
+  const setup = () => {
+    vi.clearAllMocks();
+    rss.fetchRSSNews.mockResolvedValue(items("news", 4));
+    rss.fetchRSSOpinions.mockResolvedValue(items("opinion", 8));
+    rss.fetchRSSVideos.mockResolvedValue(items("video", 8));
+    rss.fetchRSSPodcasts.mockResolvedValue(items("podcast", 8));
+  };
+  const calledWithGeneral = (fn) => fn.mock.calls.some(([category]) => category == null);
+
+  it("skips the general feeds when isEnough says the category has enough", async () => {
+    setup();
+    const isEnough = () => true;
+    await fetchOpinions("sports", "", { isEnough });
+    await fetchVideos("sports", "", { isEnough });
+    await fetchTrendingContent("sports", "", { isEnough });
+    expect(calledWithGeneral(rss.fetchRSSOpinions)).toBe(false);
+    expect(calledWithGeneral(rss.fetchRSSVideos)).toBe(false);
+    expect(calledWithGeneral(rss.fetchRSSPodcasts)).toBe(false);
+  });
+
+  it("loads the general feeds when the category falls short", async () => {
+    setup();
+    const isEnough = () => false;
+    await fetchOpinions("sports", "", { isEnough });
+    await fetchVideos("sports", "", { isEnough });
+    await fetchTrendingContent("sports", "", { isEnough });
+    expect(calledWithGeneral(rss.fetchRSSOpinions)).toBe(true);
+    expect(calledWithGeneral(rss.fetchRSSVideos)).toBe(true);
+    expect(calledWithGeneral(rss.fetchRSSPodcasts)).toBe(true);
+  });
+
+  it("still loads the general feeds when no isEnough is given", async () => {
+    setup();
+    await fetchOpinions("sports");
+    await fetchVideos("sports");
+    await fetchTrendingContent("sports");
+    expect(calledWithGeneral(rss.fetchRSSOpinions)).toBe(true);
+    expect(calledWithGeneral(rss.fetchRSSVideos)).toBe(true);
+    expect(calledWithGeneral(rss.fetchRSSPodcasts)).toBe(true);
+  });
+});

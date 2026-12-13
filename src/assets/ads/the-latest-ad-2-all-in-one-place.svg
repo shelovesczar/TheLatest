@@ -4,7 +4,34 @@
       <stop offset="0" stop-color="#2d4b83"/>
       <stop offset="1" stop-color="#1a2f50"/>
     </linearGradient>
+    <linearGradient id="ad2-shine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9fc3ec" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#9fc3ec" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#9fc3ec" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="ad2-cta-clip"><rect x="808" y="28" width="142" height="34"/></clipPath>
   </defs>
+  <style>
+    /* Chips light up one after another, then "pour" through the chevrons into the CTA. */
+    .ad2-chip{fill:#9fc3ec;fill-opacity:0;animation:ad2-chip 4.2s ease-in-out infinite}
+    .ad2-chip:nth-child(2){animation-delay:.25s}
+    .ad2-chip:nth-child(3){animation-delay:.5s}
+    .ad2-chip:nth-child(4){animation-delay:.75s}
+    .ad2-chip:nth-child(5){animation-delay:1s}
+    .ad2-chip:nth-child(6){animation-delay:1.25s}
+    @keyframes ad2-chip{0%,100%{fill-opacity:0}12%{fill-opacity:.38}30%{fill-opacity:0}}
+    .ad2-chev{opacity:0;animation:ad2-chev 1.4s ease-in-out infinite}
+    .ad2-chev.b{animation-delay:.47s}
+    .ad2-chev.c{animation-delay:.94s}
+    @keyframes ad2-chev{0%{opacity:0;transform:translateX(-8px)}45%{opacity:1}100%{opacity:0;transform:translateX(6px)}}
+    .ad2-shine{animation:ad2-shine 4.2s ease-in-out infinite;animation-delay:1.6s}
+    @keyframes ad2-shine{0%{transform:translateX(-80px)}35%,100%{transform:translateX(230px)}}
+    @media (prefers-reduced-motion: reduce){
+      .ad2-chip,.ad2-chev,.ad2-shine{animation:none}
+      .ad2-chev{opacity:1}
+      .ad2-shine{display:none}
+    }
+  </style>
   <rect width="970" height="90" fill="url(#bg2)"/>
   <rect width="8" height="90" fill="#f2edf8"/>
   <!-- wordmark (matches header logo) -->
@@ -19,6 +46,10 @@
     <text x="252" y="66" fill="#9fc3ec">all in one place.</text>
   </g>
   <!-- category chips funneling into one place -->
+  <g>
+    <rect class="ad2-chip" x="580" y="16" width="62" height="22"/><rect class="ad2-chip" x="648" y="16" width="62" height="22"/><rect class="ad2-chip" x="716" y="16" width="62" height="22"/>
+    <rect class="ad2-chip" x="580" y="52" width="62" height="22"/><rect class="ad2-chip" x="648" y="52" width="62" height="22"/><rect class="ad2-chip" x="716" y="52" width="62" height="22"/>
+  </g>
   <g fill="none" stroke="#9fc3ec" stroke-width="1.5">
     <rect x="580" y="16" width="62" height="22"/><rect x="648" y="16" width="62" height="22"/><rect x="716" y="16" width="62" height="22"/>
     <rect x="580" y="52" width="62" height="22"/><rect x="648" y="52" width="62" height="22"/><rect x="716" y="52" width="62" height="22"/>
@@ -27,8 +58,15 @@
     <text x="611" y="31">NEWS</text><text x="679" y="31">SPORTS</text><text x="747" y="31">TECH</text>
     <text x="611" y="67">VIDEOS</text><text x="679" y="67">PODCASTS</text><text x="747" y="67">OPINION</text>
   </g>
-  <path d="M790 25 L800 45 L790 65" fill="none" stroke="#9fc3ec" stroke-width="3"/>
+  <g fill="none" stroke="#9fc3ec" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path class="ad2-chev" d="M790 25 L800 45 L790 65"/>
+    <path class="ad2-chev b" d="M790 25 L800 45 L790 65"/>
+    <path class="ad2-chev c" d="M790 25 L800 45 L790 65"/>
+  </g>
   <!-- CTA -->
-  <rect x="808" y="28" width="142" height="34" fill="#ffffff"/>
+  <rect class="ad-cta-bg" x="808" y="28" width="142" height="34" fill="#ffffff"/>
+  <g clip-path="url(#ad2-cta-clip)">
+    <rect class="ad2-shine" x="780" y="28" width="60" height="34" fill="url(#ad2-shine)"/>
+  </g>
   <text x="879" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" letter-spacing="0.8" fill="#1a2f50">SEE IT ALL →</text>
 </svg>

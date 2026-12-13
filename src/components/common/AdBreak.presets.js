@@ -28,6 +28,7 @@ export const AD_SLOT_PRESETS = {
   },
   "home-feed-inline": {
     type: "standard",
+    houseAds: true,
     label: "Advertisement",
     sizes: {
       desktop: { width: 970, height: 90 },
@@ -37,6 +38,7 @@ export const AD_SLOT_PRESETS = {
   },
   "section-break": {
     type: "standard",
+    houseAds: true,
     label: "Advertisement",
     sizes: {
       desktop: { width: 970, height: 90 },

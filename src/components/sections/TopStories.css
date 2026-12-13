@@ -974,3 +974,28 @@
     border-width: 3px;
   }
 }
+
+/* Headline match (100% = same key words as the lead story, 50% = some). */
+.sbs-cluster-badge-match.sbs-match-100,
+.sbs-story-match.sbs-match-100 {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.sbs-cluster-badge-match.sbs-match-50,
+.sbs-story-match.sbs-match-50 {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.sbs-story-match {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}

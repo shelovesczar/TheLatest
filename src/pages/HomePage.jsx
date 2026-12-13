@@ -215,10 +215,7 @@ function HomePage({ onBreakingNewsChange }) {
     if (!onBreakingNewsChange) return;
 
     onBreakingNewsChange(
-      topStories
-        .slice(0, 10)
-        .map((story) => story?.title)
-        .filter(Boolean),
+      topStories.slice(0, 10).filter((story) => story?.title),
     );
   }, [onBreakingNewsChange, topStories]);
 
@@ -594,7 +591,7 @@ function HomePage({ onBreakingNewsChange }) {
         </div>
 
         {/* ── Single strategic ad placement ── */}
-        <AdBreak slot="home-feed-inline" />
+        <AdBreak slot="home-feed-inline" houseAd="saves-time" />
 
         {/* ── 6. Opinions ── */}
         <div ref={opinionsRef} data-section="opinions">
@@ -606,7 +603,7 @@ function HomePage({ onBreakingNewsChange }) {
         </div>
 
         {shouldRenderOpinionsSection && shouldShowOpinionsSection ? (
-          <AdBreak slot="section-break" />
+          <AdBreak slot="section-break" houseAd="flow" />
         ) : null}
 
         {/* ── 7. Videos ── */}
@@ -619,7 +616,7 @@ function HomePage({ onBreakingNewsChange }) {
         </div>
 
         {shouldRenderVideosSection && shouldShowVideosSection ? (
-          <AdBreak slot="section-break" />
+          <AdBreak slot="section-break" houseAd="heard" />
         ) : null}
 
         {/* ── 8. Podcasts ── */}
@@ -632,7 +629,7 @@ function HomePage({ onBreakingNewsChange }) {
         </div>
 
         {shouldRenderPodcastsSection && shouldShowPodcastsSection ? (
-          <AdBreak slot="section-break" />
+          <AdBreak slot="section-break" houseAd="all-angles" />
         ) : null}
 
         {/* ── 9. Social Media ── */}

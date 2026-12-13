@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { AD_SIZE_PRESETS, AD_SLOT_PRESETS } from "./AdBreak.presets";
+import HouseAd from "./HouseAd";
+import { getHouseAd } from "./HouseAd.ads";
 import "./AdBreak.css";
-
-const AD_ROTATE_MS = 12000;
 
 const AD_CAMPAIGNS = [
   {
@@ -108,6 +108,7 @@ const resolveAdConfig = ({ type = "standard", slot, sizes, label }) => {
 
   return {
     type: resolvedType,
+    houseAds: Boolean(slotPreset?.houseAds),
     label: label || slotPreset?.label || "Advertisement",
     sizes: mergeResponsiveSizes(resolvedType, {
       desktop: { ...(slotSizes.desktop || {}), ...(sizes?.desktop || {}) },
@@ -124,7 +125,6 @@ const getCreativeVariant = ({
   variationKey,
   sizeLabel,
   campaignIndex,
-  rotationIndex = 0,
 }) => {
   if (Number.isInteger(campaignIndex)) {
     return AD_CAMPAIGNS[
@@ -146,10 +146,9 @@ const getCreativeVariant = ({
     };
   }
 
-  const dayKey = new Date().toISOString().slice(0, 10);
-  const seed = `${slot || type}-${variationKey || ""}-${dayKey}`;
-  const baseIndex = hashValue(seed) % AD_CAMPAIGNS.length;
-  return AD_CAMPAIGNS[(baseIndex + rotationIndex) % AD_CAMPAIGNS.length];
+  // Static per placement: the same slot always shows the same creative.
+  const seed = `${slot || type}-${variationKey || ""}`;
+  return AD_CAMPAIGNS[hashValue(seed) % AD_CAMPAIGNS.length];
 };
 
 const AdCreative = ({ creative, type, sizeLabel }) => (
@@ -189,25 +188,13 @@ const AdBreak = ({
   label = "Advertisement",
   variationKey = "",
   campaignIndex,
+  houseAd,
 }) => {
-  const [rotationIndex, setRotationIndex] = useState(0);
   const adConfig = resolveAdConfig({ type, slot, sizes, label });
   const responsiveSizes = adConfig.sizes;
   const desktopSizeLabel = formatSize(responsiveSizes.desktop);
   const useStaticCreative =
     Number.isInteger(campaignIndex) || sponsor || children;
-
-  useEffect(() => {
-    if (useStaticCreative) {
-      return undefined;
-    }
-
-    const interval = setInterval(() => {
-      setRotationIndex((current) => (current + 1) % AD_CAMPAIGNS.length);
-    }, AD_ROTATE_MS);
-
-    return () => clearInterval(interval);
-  }, [useStaticCreative]);
 
   const creative = useMemo(
     () =>
@@ -218,16 +205,13 @@ const AdBreak = ({
         variationKey,
         sizeLabel: desktopSizeLabel,
         campaignIndex,
-        rotationIndex: useStaticCreative ? 0 : rotationIndex,
       }),
     [
       adConfig.type,
       campaignIndex,
       desktopSizeLabel,
-      rotationIndex,
       slot,
       sponsor,
-      useStaticCreative,
       variationKey,
     ],
   );
@@ -247,6 +231,23 @@ const AdBreak = ({
     "--ad-creative-accent-soft": creative.theme.accentSoft,
     "--ad-creative-text": creative.theme.text,
   };
+
+  if (adConfig.houseAds && !useStaticCreative) {
+    // No rotation: each placement names its promo (houseAd prop) so it stays in its section.
+    const ad = getHouseAd(houseAd);
+
+    return (
+      <div
+        className={`ad-break ${adConfig.type} house`}
+        data-slot={slot || adConfig.type}
+      >
+        <div className="ad-label">{adConfig.label}</div>
+        <div className="ad-container ad-container-house">
+          <HouseAd ad={ad} />
+        </div>
+      </div>
+    );
+  }
 
   const content = children ? (
     <div className="ad-live-slot">{children}</div>

@@ -1,5 +1,5 @@
 THE LATEST PROJECT WORK SUMMARY
-Updated: 2026-08-27
+Updated: 2026-12-12
 
 PROJECT OVERVIEW
 The Latest has been built into a multi-surface news aggregation product focused on live news, opinions, podcasts, videos, social signals, source trust context, and side-by-side perspective comparison. The project has evolved from a basic RSS-driven frontend into a broader editorial product with source governance, server-side enrichment, search UX improvements, analytics, and deployment-readiness tooling.
@@ -169,6 +169,7 @@ CURRENT ENV / CONFIG STATUS
   - ANTHROPIC_CONTENT_FALLBACK_MODEL falling back to summary model/default
 
 WHAT IS STILL INCOMPLETE
+(Superseded: see "E. STILL MISSING (as of 12/12/2026)" at the end of this file for the current list.)
 1. Browser-level production smoke verification still needs to be rerun against the current live site.
   Reason: endpoint-level validation is current, but a full hydrated-browser pass across homepage and browse surfaces has not yet been rerun after the final RSS packaging deploy.
    Commands:
@@ -191,6 +192,7 @@ WHAT IS STILL INCOMPLETE
    Action: create a Resend account, verify a sending domain, and set RESEND_API_KEY + EMAIL_FROM in Netlify (see SECRETS_SETUP.md).
 
 RECOMMENDED NEXT STEPS
+(Superseded: see "E. STILL MISSING (as of 12/12/2026)" at the end of this file.)
 1. Run deployed smoke testing against the real production URL now that the RSS endpoint is returning live data again.
 2. Run the deployed source-governance audit again so the live numbers can be compared against the current local 159-of-189 curated state.
 3. Curate the remaining long-tail outlet backlog, starting with lifestyle, culture, podcasts, and secondary trade brands.
@@ -604,3 +606,79 @@ VALIDATION COMPLETED (this pass)
 OUTCOME (this pass)
 - 6 independently-verified fixes shipped: closed 39 of 45 source-registry classification gaps ahead of Jeff's AllSides meeting; unblocked `netlify deploy`, which was fully broken with a 422 before this pass; fixed a Windows-specific local `netlify dev` crash; fixed a real mobile card-layout bug; replaced a genuinely broken mobile "Profile" experience (dead-end admin page, no real sign-out reachable by regular users) with a working sign-in/account flow; fixed two visible mobile layout bugs and root-caused (rather than just patched) a forced-zoom UX issue that had no actual content-overflow cause.
 - Two follow-ups remain open, both flagged rather than left silent: the registry audit's "not applicable" vs "unclassified" heuristic (item 1 above), and confirming the live site has actually been redeployed to pick up the /account change -- it was pushed to GitHub, but this session never ran `netlify deploy` itself (see item 2 for why that command mattered this same session).
+
+WORK SINCE THE 08/27/2026 ENTRY (08/27/2026 -> 12/12/2026)
+Everything below happened after this file was last updated (commit d818c26). Sections A and B are committed. Section C is in the working tree but NOT committed yet. Section D is the 12/12/2026 mobile/ads/SEO pass. Section E is the consolidated list of what is still missing, and supersedes the older "WHAT IS STILL INCOMPLETE" and "RECOMMENDED NEXT STEPS" lists near the top of this file.
+
+A. COMMITTED, 08/27/2026 (after the previous entry)
+1. Top Stories mobile CSS update (d3c7dab).
+2. AI Daily Briefing: larger desktop text, loading spinner, and more balanced sources (950719a). Fox News, NY Post, Daily Wire, National Review, WSJ Opinion and The American Conservative became guaranteed core sources, because the summary's citations were almost entirely left/center.
+3. Source rotation and social feeds (b5584d0): raised per-category feed caps so rotation stops returning the same fixed source list on every request; social feeds now always include feeds tagged with the page's category; TopicPage social goes through the real bundle-backed service; CategoryPage gained a category-scoped Social Media section.
+4. PRODUCTION 502 FIX (9a7f13d): 10 functions (sharedSummary, searchAssist, clusters, generatedContent, perspective, sources, storyDossier, storyTake, admin, warmContent) crashed in production with "module is not defined in ES module scope". Renamed to .cjs so they always load as CommonJS. This had silently broken AI Summary, search assist, clusters/perspective, source governance, story takes and the admin panel.
+5. AI summary refresh (861b969): on a failed regeneration the endpoint returned valid cached data behind an HTTP 404, which the client threw away, so readers saw the hardcoded static paragraph. Now returns the last real briefing.
+
+B. COMMITTED, 09/04/2026 -> 11/28/2026
+1. Hot Topics paging and one shared arrow-button style; AI summary cold-start fix; 8s timeout on the Anthropic call in sharedSummary.cjs (f070c9e).
+2. Image fallbacks vary by category instead of one hardcoded photo; the hourly warm job scrapes real og:image photos to replace screenshot placeholders (1aad3e7).
+3. Every category has dedicated opinions and videos feeds (each verified live before adding), and the soft-timeout stale-snapshot fallback covers every category, not just four (c5bb507).
+4. Hero tagline and lockfile update; sitemap lastmod refresh (9e35e9d, 660bc24).
+5. COMPASS RATINGS AND NEW HOME FEED (45e2fb9, 11/28/2026):
+- New netlify/functions/compass.cjs: Claude rates a story's political lean once, and the result is cached in Netlify Blobs, so repeat readers never trigger another AI call. Ratings run only when a reader turns the Compass on.
+- Safeguards live in src/utils/compassRating.js (with tests): the "How we rated this" tag comes only from the recorded method, low-confidence estimates are never shown on the meter, and an estimate that disagrees with the outlet's curated lean by two or more steps is held for review (the outlet-level rating is shown instead). Wording rule per Jeff Hall: describe how a rating was made, never call it "verified" or "fact-checked".
+- New X-style Top Stories feed on Home (TopStoriesFeed.jsx/.css) with the Compass switch, lean filters and source filter.
+- First house-ad artwork (4 SVG banners) added.
+
+C. IN THE WORKING TREE, NOT YET COMMITTED (done before 12/12/2026)
+1. House ads system: 8 first-party promos (src/components/common/HouseAd.jsx, HouseAd.ads.js, src/assets/ads/*.svg) pinned to placements on Home, Category, Topic and Search pages. Four Flow-style ads (follow, saved, social, sports) come from scripts/generate-house-ads.mjs (npm run ads:generate), which measures the text with Playwright (Playwright added to package.json).
+2. "Earlier briefings": every Claude summary is saved to a 7-day per-page history that readers can open under the AI Daily Briefing. The hourly warm job now writes a fresh Claude summary for every category, keeps a summary written in the last 20 minutes, falls back to a real summary up to 6 hours old if Claude fails, and fits inside the 30-second scheduled-function limit (26-second budget).
+3. Category summaries now use the same category filter as the page, so the Tech summary describes tech instead of the day's politics. Tech and Business get their own summaries.
+4. Compass side-by-side "headline match" (clusters.cjs): each story is compared with its group's lead headline word for word (100% / 50% / 0%), and weak one-word matches are no longer grouped.
+5. Compass pills and side-by-side turned off on non-political categories (sports, tech, business, business-tech, entertainment, lifestyle) via src/utils/compassVisibility.js.
+6. Faster category pages: each section renders as soon as its own data arrives; the general feed is skipped when the category's own feed already fills a section; duplicate in-flight feed requests are shared (rssService.js).
+7. Breaking-news ticker headlines are now links to the story.
+
+D. MOBILE, ADS AND SEO PASS (12/12/2026)
+Every change was checked by running the app and screenshotting it at 360px and 390px phone widths with Playwright.
+1. MOBILE-FRIENDLY HOUSE ADS
+- Problem: on phones the banner was cut down to just the logo and tagline, so there was no call to action; one ad also showed clipped artwork at its right edge. The phone layout depended on a JavaScript screen-size check.
+- Fix: on screens up to 640px, each ad shows a readable crop of the banner plus a full-width, thumb-sized button underneath ("GET CAUGHT UP", "COMPARE NOW", "TUNE IN" and so on), in the banner's own button colours. CSS only, no JavaScript check. Files: HouseAd.jsx, HouseAd.ads.js (new cta / mobileCta fields), AdBreak.css.
+- Tightened the crop on saves-time and all-angles so no clipped artwork shows. All 8 ads checked at 360px.
+- FONT FIX: the production Content-Security-Policy (netlify.toml) only allows fonts and stylesheets from our own domain, so the Google Fonts link for Montserrat was blocked on the live site and the ads fell back to Arial. Montserrat is now self-hosted (public/fonts/Montserrat-latin-variable.woff2, SIL Open Font License, declared in src/App.css) and the Google Fonts link was removed from index.html.
+2. TOP STORIES ON PHONES
+- Problem: the headline column was only 106px wide on a 390px phone (outlet badge + gap + 125px thumbnail), so words broke mid-word ("Breakthroug-h").
+- Fix (TopStoriesFeed.css): on phones the round outlet badge is hidden (the outlet name is already above the headline), the outlet line spans the card, and the thumbnail is 96px (80px under 360px). Headlines now get about 200px.
+- Headlines are bold again (a site-wide link style was overriding them); outlet names are left-aligned; Read / Save / Share buttons are 36px tall.
+3. SITE-WIDE MOBILE AUDIT
+- 15 routes checked at 360px (Home, News, a category, a topic, Videos, Podcasts, Opinions, Social, Sports, Compass, All News, About, Search, Saved, a 404). Results: no sideways scrolling, exactly one H1 per page, alt text on every image, no JavaScript errors.
+- The Compass page had no side margins (content touched the screen edge) and no <main> element; both fixed (CompassPage.jsx).
+- Small tap targets (header theme toggle 20x20, hero search icon, Refresh / Earlier briefings, "See all" links) got a larger invisible tap area without changing their look (App.css).
+- iPhone home bar: the bottom dock already used env(safe-area-inset-bottom), but iOS only reports that inset when the page sets viewport-fit=cover, which it didn't, so the dock sat on the home indicator. Added viewport-fit=cover plus side insets for landscape notches, and a theme-color meta tag (index.html, App.css).
+4. SEO FIXES (src/utils/seoMetadata.js, new src/utils/seoMetadata.test.js)
+- Canonical URLs no longer include query strings (utm_*, filters, ?q=), which created duplicate URLs. Story pages keep theirs because the story is encoded there.
+- Unknown URLs showed the homepage title and could be indexed. They now get "Page Not Found" and noindex; unknown category and topic slugs are noindex too.
+- /compass and /sources/* got their own titles and descriptions; /compass is now in the sitemap (245 routes); /reset-password is noindex.
+- About 40 category/topic pages had descriptions under 70 characters (search engines prefer about 120-160); all are expanded, and a "U.S.." double-period bug is fixed.
+- /sports and /category/sports had the same title; /sports is now "Sports Scores, Highlights & Your Teams".
+- The new test checks that every sitemap route is indexable, has a description of at least 70 characters and a unique title, so these regressions get caught.
+
+VALIDATION COMPLETED (12/12/2026)
+- npm test: 162 tests passing across 22 files (8 new house-ad tests, 7 new SEO tests).
+- npm run lint on every changed file: clean.
+- npm run build: clean, 245 route shells prerendered, sitemap regenerated with /compass, Montserrat bundled with a content hash.
+- Playwright screenshots at 360px and 390px confirmed the ad layout, the Top Stories layout and that the self-hosted Montserrat loads.
+
+E. STILL MISSING (as of 12/12/2026)
+Items marked "carried over" come from earlier entries and were not re-checked this pass.
+1. COMMIT AND DEPLOY: sections C and D are uncommitted (41 modified files plus new ones). Nothing from them is live until it is committed, pushed and deployed. After deploying, run: npm run smoke:netlify-preview -- <live URL>
+2. DOMAIN MISMATCH: .env.example and the fallback in src/utils/seoMetadata.js use https://thelatest.com, while index.html, the sitemap, robots.txt and the prerender script use https://thelatest.news. The live site reads its address from the browser so it works today, but the real domain should be decided and used everywhere.
+3. NO REAL ADVERTISING YET: house ads promote our own features. The sidebar ad on the All News / Opinions / Videos / Podcasts pages (the article-sidebar slot) still shows a placeholder campaign with made-up brands (Northline, Aster Travel, Helio EV, Morrow Health are defined in AdBreak.jsx). The sidebar-rail and top-stories-inline presets exist but aren't used on any page. These must be replaced by a real ad network or removed before launch. A real network will also need its domains added to the Content-Security-Policy.
+4. UNUSED AD ASSETS: the "social" house ad is built but not placed on any page. the-latest-ad-2-all-in-one-place.svg and the four PNG versions of the original ads (committed in 45e2fb9) aren't used anywhere and can be deleted or put to use.
+5. STORY PAGES IN SEARCH RESULTS: /story/... pages are indexable but mostly repeat other outlets' headlines and summaries. Search engines may treat them as thin or duplicate content. Product decision: noindex them, or add enough original material (Compass rating, coverage comparison) to justify indexing.
+6. iOS HOME-SCREEN ICON: only an SVG logo exists; iPhones need a 180x180 PNG apple-touch-icon for "Add to Home Screen". There is also no web app manifest.
+7. TABLET AD SIZE: from 641px to 768px the full 970x90 banner is shown scaled down, so its button text is only about 7-9px. It is still tappable as a whole, but a tablet-specific layout would be cleaner.
+8. COMPASS REVIEW QUEUE: flagged Compass ratings are written to a review queue, but no admin screen exists yet to review or approve them.
+9. RESEND_API_KEY / EMAIL_FROM (carried over): password-reset emails are only logged, not sent.
+10. SOURCE CURATION BACKLOG (carried over): long-tail lifestyle, culture, podcast and trade outlets still lack curated profiles; the registry audit still counts "Not applicable" outlets as gaps until a separate "not applicable" bucket is added.
+11. ADMIN_EMAILS (carried over): still a personal Gmail placeholder; swap to an organization address when one exists.
+12. RSS_APP_AUTH_TOKEN (carried over): only needed if the RSS.app bundle feed is private.
+13. BROWSER-LEVEL PRODUCTION SMOKE TEST (carried over): still needs to run against the live site, ideally right after item 1 is deployed.

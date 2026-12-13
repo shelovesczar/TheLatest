@@ -1,10 +1,17 @@
 const { getJson, setJson, STORE_NAMES } = require("./blobStore");
 const { jsonHeaders, requireAdminAccess } = require("./adminAccess");
 const rssAggregator = require("./rss-aggregator.cjs");
+// Same category-filtered story list the live summary uses, so the hourly
+// placeholder is about the category, not the general headlines its feed
+// carries at the top.
+const {
+  getLiveSummaryItems,
+  writeSummaryAhead,
+} = require("./sharedSummary.cjs");
 
 const SUMMARY_TARGETS = [
   { category: "", label: "Top Stories", sourceCategory: null },
-  { category: "politics", label: "Politics", sourceCategory: null },
+  { category: "politics", label: "Politics", sourceCategory: "politics" },
   { category: "tech", label: "Tech", sourceCategory: "tech" },
   { category: "business", label: "Business", sourceCategory: "business" },
   { category: "sports", label: "Sports", sourceCategory: "sports" },
@@ -73,9 +80,18 @@ function buildSummaryKey(topic = "", category = "") {
 // clobber a still-fresh real summary, or the AI Daily Briefing can get stuck
 // showing this fallback text indefinitely (each overwrite resets the
 // freshness window sharedSummary.js checks before deciding to call Claude).
-const SUMMARY_FRESHNESS_MS = 55 * 60 * 1000; // just under sharedSummary's 60-min TTL
+// A real summary written in the last 20 minutes (someone pressed Refresh, or
+// a visitor's page wrote one) is kept; anything older is rewritten each hour.
+const SUMMARY_FRESHNESS_MS = 20 * 60 * 1000;
+// Scheduled functions are stopped at 30 seconds. Claude calls get whatever is
+// left of a 26-second budget (at least 5s), so the run always finishes.
+const WARM_BUDGET_MS = 26 * 1000;
+const MIN_CLAUDE_TIMEOUT_MS = 5 * 1000;
+const MAX_CLAUDE_TIMEOUT_MS = 20 * 1000;
+// If Claude fails, a real summary up to 6 hours old beats the placeholder.
+const KEEP_REAL_SUMMARY_MS = 6 * 60 * 60 * 1000;
 
-function isRealSummaryStillFresh(existing) {
+function isRealSummaryStillFresh(existing, maxAgeMs = SUMMARY_FRESHNESS_MS) {
   if (!existing || !existing.timestamp) return false;
   if (existing.isFallback === true) return false;
   if (String(existing.provider || "").toLowerCase().includes("editorial")) {
@@ -84,7 +100,7 @@ function isRealSummaryStillFresh(existing) {
 
   const parsed = Date.parse(existing.timestamp);
   if (Number.isNaN(parsed)) return false;
-  return Date.now() - parsed < SUMMARY_FRESHNESS_MS;
+  return Date.now() - parsed < maxAgeMs;
 }
 
 function extractTopItems(items = [], limit = 4) {
@@ -108,33 +124,44 @@ function buildSummaryText(items = [], label = "Top Stories") {
   return `${paragraphOne}\n\n${paragraphTwo}`;
 }
 
-async function invokeAggregator(type, category) {
-  const response = await rssAggregator.handler(
-    {
-      httpMethod: "GET",
-      queryStringParameters: {
-        type,
-        ...(category ? { category } : {}),
-      },
-    },
-    {},
-  );
-
-  const body = JSON.parse(response.body || "{}");
-  return Array.isArray(body.data) ? body.data : [];
-}
-
 async function warmSummaries() {
+  const deadline = Date.now() + WARM_BUDGET_MS;
   await mapWithConcurrency(
     SUMMARY_TARGETS,
     async (target) => {
       const key = buildSummaryKey("", target.category);
       const existing = await getJson("shared-ai-summaries", key);
       if (isRealSummaryStillFresh(existing)) {
-        return; // don't stomp a still-fresh, real (non-fallback) summary
+        return; // don't stomp a summary that was just written
       }
 
-      const items = await invokeAggregator("news", target.sourceCategory);
+      // Claude writes the summary now, so visitors never wait on it. This also
+      // saves it to the page's "Earlier briefings" history.
+      const timeoutMs = Math.min(
+        MAX_CLAUDE_TIMEOUT_MS,
+        Math.max(MIN_CLAUDE_TIMEOUT_MS, deadline - Date.now()),
+      );
+      const written = await writeSummaryAhead(
+        { category: target.category },
+        { timeoutMs },
+      ).catch((error) => {
+        console.warn(
+          `[warmContent] Claude summary failed for ${target.label}:`,
+          error?.message || error,
+        );
+        return null;
+      });
+      if (written) return;
+
+      // Claude unavailable: keep a recent real summary rather than replacing it
+      // with the placeholder below.
+      if (isRealSummaryStillFresh(existing, KEEP_REAL_SUMMARY_MS)) {
+        return;
+      }
+
+      const items = await getLiveSummaryItems({
+        category: target.sourceCategory || "",
+      });
       const timestamp = new Date().toISOString();
       const summaryData = {
         summary: buildSummaryText(items, target.label),
@@ -159,7 +186,7 @@ async function warmSummaries() {
         },
       );
     },
-    4,
+    SUMMARY_TARGETS.length,
   );
 }
 

@@ -164,6 +164,11 @@ const getStaleOrEmpty = async (cacheKey, label) => {
   return [];
 };
 
+// Feed requests currently on the network, by cache key. A page often asks for
+// the same feed from two places at once (the category page's news list and the
+// podcasts loader's news pool); both share one request instead of racing.
+const inFlightFeedRequests = new Map();
+
 const fetchFeedWithCacheFallback = async ({
   cacheKey,
   label,
@@ -186,7 +191,7 @@ const fetchFeedWithCacheFallback = async ({
     );
   }
 
-  const fetchFresh = async () => {
+  const requestFresh = async () => {
     const response = await requestWithRetry(url);
     markFunctionsAvailable();
 
@@ -198,6 +203,16 @@ const fetchFeedWithCacheFallback = async ({
 
     await setBucketCache(cacheKey, nextData);
     return nextData;
+  };
+
+  const fetchFresh = () => {
+    const pending = inFlightFeedRequests.get(cacheKey);
+    if (pending) return pending;
+    const request = requestFresh().finally(() => {
+      inFlightFeedRequests.delete(cacheKey);
+    });
+    inFlightFeedRequests.set(cacheKey, request);
+    return request;
   };
 
   if (staleData.length > 0 && timeoutMs > 0) {

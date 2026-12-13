@@ -16,6 +16,7 @@
     "src/utils/package.json",
     "src/utils/sourceProfiles.js",
     "src/utils/sourceUtils.js",
+    "src/utils/categoryFiltering.js",
   ]
 
 [functions."warmContent"]

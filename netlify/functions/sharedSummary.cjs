@@ -9,8 +9,15 @@ const rssAggregator = require("./rss-aggregator.cjs");
 const { enforceRateLimit } = require("./rateLimit");
 const fs = require("fs");
 const path = require("path");
+const { pathToFileURL } = require("url");
 
-const SUMMARY_TTL_MS = 60 * 60 * 1000;
+// warmContent writes a fresh Claude summary for every category each hour; the
+// extra 15 minutes covers scheduler jitter so a summary never lapses between
+// runs and sends a visitor down the slow on-demand path.
+const SUMMARY_TTL_MS = 75 * 60 * 1000;
+// Every Claude summary is also kept in a per-page history ("Earlier briefings").
+const HISTORY_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+const HISTORY_MAX_ENTRIES = 7 * 24;
 const STALE_TTL_MS = 24 * 60 * 60 * 1000;
 const MAX_SUMMARY_CHARACTERS = 850;
 const ANTHROPIC_REQUEST_TIMEOUT_MS = 8000;
@@ -39,6 +46,63 @@ function buildSummaryKey(topic = "", category = "") {
   const normalizedTopic = normalizePart(topic) || "general";
   const normalizedCategory = normalizePart(category) || "general";
   return `summary/${normalizedCategory}/${normalizedTopic}`;
+}
+
+function buildHistoryKey(topic = "", category = "") {
+  return buildSummaryKey(topic, category).replace(/^summary\//, "summary-history/");
+}
+
+function toHistoryEntry(payload = {}) {
+  return {
+    headline: cleanText(payload.headline || ""),
+    summary: cleanText(payload.summary || ""),
+    timestamp: payload.timestamp || new Date().toISOString(),
+    provider: cleanText(payload.provider || ""),
+    sources: Array.isArray(payload.sources) ? payload.sources.slice(0, 6) : [],
+    url: cleanText(payload.url || ""),
+  };
+}
+
+// Newest first; drops entries older than 7 days, and skips an entry that
+// repeats the newest one word for word.
+function mergeHistoryEntries(entries = [], next = null, now = Date.now()) {
+  const kept = (Array.isArray(entries) ? entries : []).filter((entry) => {
+    const time = Date.parse(entry?.timestamp || "");
+    return entry?.summary && !Number.isNaN(time) && now - time <= HISTORY_MAX_AGE_MS;
+  });
+  if (!next?.summary) return kept.slice(0, HISTORY_MAX_ENTRIES);
+  const newest = kept[0];
+  if (newest && newest.summary === next.summary && newest.headline === next.headline) {
+    return kept.slice(0, HISTORY_MAX_ENTRIES);
+  }
+  return [next, ...kept].slice(0, HISTORY_MAX_ENTRIES);
+}
+
+async function readSummaryHistory(topic = "", category = "") {
+  try {
+    const stored = await getJsonWithMetadata(
+      STORE_NAMES.summaries,
+      buildHistoryKey(topic, category),
+    );
+    return mergeHistoryEntries(stored?.data?.entries || []);
+  } catch (error) {
+    if (isBlobConfigurationError(error)) return [];
+    throw error;
+  }
+}
+
+async function appendSummaryHistory(payload = {}) {
+  try {
+    const entries = await readSummaryHistory(payload.topic, payload.category);
+    await setJson(
+      STORE_NAMES.summaries,
+      buildHistoryKey(payload.topic, payload.category),
+      { entries: mergeHistoryEntries(entries, toHistoryEntry(payload)) },
+    );
+  } catch (error) {
+    // History is a nice-to-have; never fail a summary because of it.
+    logSummaryIssue("could not save summary history", error?.message || error);
+  }
 }
 
 function isFresh(timestamp, ttlMs = SUMMARY_TTL_MS) {
@@ -195,6 +259,48 @@ function buildNormalizedCachedSummary(payload = {}) {
   });
 }
 
+// Category feeds put general headlines at the top (on Tech, 49 of 107 items
+// were general news), so summarizing the first 8 items described the day's
+// politics instead of the category. The page runs filterContentByCategory
+// before showing stories; the summary uses the same filter so both agree.
+// Loaded from src/utils at runtime, like sourceProfiles.js in perspective.cjs.
+const MIN_CATEGORY_SUMMARY_ITEMS = 3;
+let categoryFilterModulePromise = null;
+
+function loadCategoryFilter() {
+  if (!categoryFilterModulePromise) {
+    const moduleUrl = pathToFileURL(
+      path.resolve(__dirname, "../../src/utils/categoryFiltering.js"),
+    ).href;
+    categoryFilterModulePromise = import(moduleUrl).catch((error) => {
+      logSummaryIssue("category filter unavailable", error.message);
+      categoryFilterModulePromise = null;
+      return null;
+    });
+  }
+  return categoryFilterModulePromise;
+}
+
+async function keepCategoryItems(items = [], category = "") {
+  if (!category || items.length === 0) return items;
+  const filterModule = await loadCategoryFilter();
+  if (!filterModule?.filterContentByCategory) return items;
+  const matched = filterModule.filterContentByCategory(items, category, 1, {
+    strict: true,
+  });
+  // Too few matches to summarize: fall back to the feed rather than nothing.
+  return matched.length >= MIN_CATEGORY_SUMMARY_ITEMS ? matched : items;
+}
+
+// The Top Stories page shows the same general feed as the homepage, so it
+// shares the homepage summary (the one warmContent writes every hour).
+function resolveSummaryCategory(category = "") {
+  const normalized = cleanText(category).toLowerCase();
+  return normalized === "top-stories" || normalized === "general"
+    ? ""
+    : normalized;
+}
+
 async function getLiveSummaryItems({ topic = "", category = "" } = {}) {
   const normalizedTopic = cleanText(topic);
   const normalizedCategory = cleanText(category);
@@ -231,7 +337,10 @@ async function getLiveSummaryItems({ topic = "", category = "" } = {}) {
 
     const payload = JSON.parse(response.body || "{}");
     const items = Array.isArray(payload?.data) ? payload.data : [];
-    const filtered = items.filter(
+    const inCategory = params.category
+      ? await keepCategoryItems(items.filter(Boolean), normalizedCategory)
+      : items;
+    const filtered = inCategory.filter(
       (item) => item && itemMatchesTopic(item, normalizedTopic),
     );
 
@@ -430,7 +539,10 @@ function buildEditorialSummaryFromItems(
   };
 }
 
-async function generateAnthropicSummary({ topic = "", category = "" } = {}) {
+async function generateAnthropicSummary(
+  { topic = "", category = "" } = {},
+  { timeoutMs = ANTHROPIC_REQUEST_TIMEOUT_MS } = {},
+) {
   const apiKey = getConfigValue("ANTHROPIC_API_KEY");
   if (!apiKey) {
     logSummaryIssue("ANTHROPIC_API_KEY is missing");
@@ -448,10 +560,7 @@ async function generateAnthropicSummary({ topic = "", category = "" } = {}) {
   const leadItem = items[0] || {};
 
   const abortController = new AbortController();
-  const abortTimeout = setTimeout(
-    () => abortController.abort(),
-    ANTHROPIC_REQUEST_TIMEOUT_MS,
-  );
+  const abortTimeout = setTimeout(() => abortController.abort(), timeoutMs);
 
   try {
     const response = await fetch("https://api.anthropic.com/v1/messages", {
@@ -528,7 +637,7 @@ async function generateAnthropicSummary({ topic = "", category = "" } = {}) {
   } catch (error) {
     if (error?.name === "AbortError") {
       logSummaryIssue(
-        `Anthropic request timed out after ${ANTHROPIC_REQUEST_TIMEOUT_MS}ms`,
+        `Anthropic request timed out after ${timeoutMs}ms`,
       );
     } else {
       logSummaryIssue(
@@ -561,8 +670,9 @@ async function tryPersistGeneratedSummary(key, payload) {
 async function generateAndPersistSummary(
   key,
   { topic = "", category = "" } = {},
+  options = {},
 ) {
-  const generated = await generateAnthropicSummary({ topic, category });
+  const generated = await generateAnthropicSummary({ topic, category }, options);
   if (!generated) {
     return null;
   }
@@ -573,8 +683,20 @@ async function generateAndPersistSummary(
     ...normalizedGenerated,
     persistedAt: new Date().toISOString(),
   });
+  await appendSummaryHistory(normalizedGenerated);
 
   return normalizedGenerated;
+}
+
+// Used by the hourly warmContent job: writes a fresh Claude summary for a page
+// ahead of time, so visitors read it instead of waiting on Claude.
+async function writeSummaryAhead({ topic = "", category = "" } = {}, options = {}) {
+  const resolvedCategory = resolveSummaryCategory(category);
+  return generateAndPersistSummary(
+    buildSummaryKey(topic, resolvedCategory),
+    { topic, category: resolvedCategory },
+    options,
+  );
 }
 
 function scheduleSummaryRefresh(key, request = {}) {
@@ -597,6 +719,15 @@ function scheduleSummaryRefresh(key, request = {}) {
   inFlightSummaryRefreshes.set(key, refreshPromise);
   return refreshPromise;
 }
+
+exports.getLiveSummaryItems = getLiveSummaryItems;
+exports.writeSummaryAhead = writeSummaryAhead;
+exports._test = {
+  getLiveSummaryItems,
+  resolveSummaryCategory,
+  mergeHistoryEntries,
+  buildHistoryKey,
+};
 
 exports.handler = async (event) => {
   const headers = jsonHeaders();
@@ -625,11 +756,22 @@ exports.handler = async (event) => {
     if (event.httpMethod === "GET") {
       const {
         topic = "",
-        category = "",
+        category: requestedCategory = "",
         allowStale = "0",
         refresh = "0",
+        history = "0",
       } = event.queryStringParameters || {};
+      const category = resolveSummaryCategory(requestedCategory);
       const key = buildSummaryKey(topic, category);
+
+      if (String(history) === "1") {
+        const entries = await readSummaryHistory(topic, category);
+        return {
+          statusCode: 200,
+          headers,
+          body: JSON.stringify({ key: buildHistoryKey(topic, category), entries }),
+        };
+      }
       const shouldRefresh = String(refresh) === "1";
       let cached = null;
       let cacheUnavailable = false;

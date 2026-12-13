@@ -31,6 +31,6 @@
   </g>
   <text x="636" y="50" font-family="Arial, sans-serif" font-weight="700" font-size="11" letter-spacing="1.2" fill="#dbe7f6">READ · WATCH · LISTEN</text>
   <!-- CTA -->
-  <rect x="808" y="28" width="142" height="34" fill="#ffffff"/>
+  <rect class="ad-cta-bg" x="808" y="28" width="142" height="34" fill="#ffffff"/>
   <text x="879" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" letter-spacing="0.8" fill="#1a2f50">TUNE IN →</text>
 </svg>

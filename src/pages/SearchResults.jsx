@@ -1057,10 +1057,7 @@ function SearchResults() {
   const featuredStories = displayFeed.slice(1, 4);
   const latestStories = displayFeed.slice(4);
   const quickUpdates = displayFeed.slice(0, 8);
-  const tickers = displayFeed
-    .slice(0, 10)
-    .map((i) => i.title)
-    .filter(Boolean);
+  const tickers = displayFeed.slice(0, 10).filter((i) => i?.title);
   const hasQuery = !!query.trim();
   const isSearching = hasQuery && loading;
   const hasLiveResults = results.length > 0;
@@ -1537,7 +1534,7 @@ function SearchResults() {
 
               {(showAllSections ||
                 showTopStoriesSection ||
-                showToolsSection) && <AdBreak slot="home-feed-inline" />}
+                showToolsSection) && <AdBreak slot="home-feed-inline" houseAd="saves-time" />}
 
               {showOpinionSection && (
                 <div ref={opinionsRef}>
@@ -1555,7 +1552,7 @@ function SearchResults() {
                 </div>
               )}
 
-              {showOpinionSection && <AdBreak slot="section-break" />}
+              {showOpinionSection && <AdBreak slot="section-break" houseAd="flow" />}
 
               {showSocialSection && (
                 <div ref={socialRef}>
@@ -1572,7 +1569,7 @@ function SearchResults() {
                 </div>
               )}
 
-              {showSocialSection && <AdBreak slot="section-break" />}
+              {showSocialSection && <AdBreak slot="section-break" houseAd="all-angles" />}
 
               {showVideoSection && (
                 <div ref={videosRef}>
@@ -1590,7 +1587,7 @@ function SearchResults() {
                 </div>
               )}
 
-              {showVideoSection && <AdBreak slot="section-break" />}
+              {showVideoSection && <AdBreak slot="section-break" houseAd="heard" />}
 
               {showPodcastSection && (
                 <div ref={podcastsRef}>
@@ -1608,7 +1605,7 @@ function SearchResults() {
                 </div>
               )}
 
-              {showPodcastSection && <AdBreak slot="section-break" />}
+              {showPodcastSection && <AdBreak slot="section-break" houseAd="saved" />}
 
               {showNewsSection &&
                 showRawArticleList &&

@@ -936,41 +936,6 @@
   flex-shrink: 0;
 }
 
-.ticker {
-  flex: 1;
-  overflow: hidden;
-  position: relative;
-  white-space: nowrap;
-}
-
-.ticker-content {
-  display: flex;
-  white-space: nowrap;
-  animation: scroll 45s linear infinite;
-}
-
-.ticker-item {
-  color: white;
-  font-weight: 600;
-  font-size: clamp(0.9rem, 1.5vw, 1.1rem);
-  padding-right: 3rem;
-  display: inline-block;
-}
-
-.ticker-separator {
-  margin-left: 3rem;
-  opacity: 0.5;
-}
-
-@keyframes scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
 /* Responsive adjustments */
 @media (max-width: 1200px) {
   .logo-accent,

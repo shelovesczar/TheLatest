@@ -32,6 +32,6 @@
     <line x1="0" y1="0" x2="10" y2="-10" stroke="#7fb0e6"/>
   </g>
   <!-- CTA -->
-  <rect x="808" y="28" width="142" height="34" fill="#ffffff"/>
+  <rect class="ad-cta-bg" x="808" y="28" width="142" height="34" fill="#ffffff"/>
   <text x="879" y="50" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="12" letter-spacing="0.8" fill="#1a2f50">GET CAUGHT UP →</text>
 </svg>

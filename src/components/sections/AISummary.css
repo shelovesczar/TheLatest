@@ -104,7 +104,13 @@
   color: var(--text-secondary);
   line-height: var(--summary-line-height, 1.58);
   margin: 0;
-  max-width: 81ch;
+  max-width: none;
+  /* Two newspaper-style columns; each needs at least 18rem, so narrow cards
+     (phones, the home hero split) fall back to one column automatically. */
+  columns: 2 18rem;
+  column-gap: 2rem;
+  column-rule: 1px solid
+    color-mix(in srgb, var(--border-color) 85%, var(--accent-color) 15%);
   transition: line-height 0.18s ease;
 }
 
@@ -507,5 +513,88 @@
   .summary-footer-actions {
     width: 100%;
     justify-content: space-between;
+  }
+}
+
+/* Earlier briefings: past hourly summaries, newest first. */
+.summary-history {
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid color-mix(in srgb, var(--border-color) 88%, #756bf0 12%);
+}
+
+.summary-history-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+.summary-history-item + .summary-history-item {
+  border-top: 1px dashed color-mix(in srgb, var(--border-color) 90%, transparent);
+}
+
+.summary-history-toggle {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.55rem 0;
+  background: transparent;
+  border: none;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+
+.summary-history-toggle:hover .summary-history-headline {
+  color: #2d4b83;
+}
+
+.summary-history-time {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--text-secondary) 74%, white 26%);
+  white-space: nowrap;
+}
+
+.summary-history-headline {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.summary-history-copy {
+  margin: 0 0 0.7rem 9.25rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.summary-history-empty {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.summary-history-more {
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 768px) {
+  .summary-history-toggle {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .summary-history-copy {
+    margin-left: 0;
+  }
+
+  .summary-footer-actions {
+    flex-wrap: wrap;
   }
 }

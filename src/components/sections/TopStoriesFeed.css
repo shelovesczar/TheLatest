@@ -275,6 +275,7 @@
   color: var(--text-primary);
   font: inherit;
   font-weight: 800;
+  text-align: start;
 }
 
 .tsf-outlet:hover {
@@ -292,6 +293,8 @@
 
 .tsf-headline a {
   color: var(--text-primary);
+  /* The global `a` rule sets weight 500; keep the headline's own 800. */
+  font-weight: inherit;
 }
 
 .tsf-headline a:hover {
@@ -330,7 +333,7 @@
    so several stories fit in the feed window at once. */
 .tsf-story-body.has-media {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 168px;
+  grid-template-columns: minmax(0, 1fr) 218px; /* 168px + 30% */
   column-gap: 14px;
   align-items: start;
 }
@@ -734,17 +737,67 @@
     padding-left: 16px;
   }
 
+  /* Phones: the avatar column and a wide thumbnail left the headline ~100px
+     wide, breaking words mid-way. Drop the avatar (the outlet name is in the
+     meta line), let the meta line span the card, and keep a small thumbnail
+     beside the headline. */
+  .tsf-story {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 16px;
+  }
+
+  .tsf-avatar {
+    display: none;
+  }
+
+  .tsf-headline {
+    font-size: 1.02rem;
+    line-height: 1.32;
+  }
+
+  .tsf-excerpt {
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
   .tsf-story-body.has-media {
     grid-template-columns: minmax(0, 1fr) 96px;
-    column-gap: 10px;
+    column-gap: 12px;
+  }
+
+  .tsf-story-body.has-media > .tsf-meta {
+    grid-column: 1 / -1;
   }
 
   .tsf-story-body.has-media > .tsf-media {
+    grid-row: 2 / span 2;
+    margin-top: 4px;
     aspect-ratio: 1 / 1;
   }
 
   .tsf-story-body.has-media .tsf-excerpt {
     -webkit-line-clamp: 2;
+  }
+
+  /* Comfortable touch targets for the card actions. */
+  .tsf-actions {
+    margin-top: 6px;
+  }
+
+  .tsf-action {
+    min-height: 36px;
+    padding: 6px 12px;
+  }
+
+  .tsf-outlet {
+    min-height: 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  .tsf-story-body.has-media {
+    grid-template-columns: minmax(0, 1fr) 80px;
+    column-gap: 10px;
   }
 }
 

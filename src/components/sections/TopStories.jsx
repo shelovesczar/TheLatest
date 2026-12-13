@@ -71,6 +71,8 @@ function TopStories({
   categoryPath,
   defaultPerspectiveView = false,
   showPerspectiveToggle = true,
+  // false hides the Compass lean pills (Left / Center / Right) on the cards.
+  showCompassRatings = true,
   sectionTitle,
   seeMoreLabel,
   sideBySideTitle,
@@ -510,6 +512,12 @@ function TopStories({
       )
     : "Latest coverage";
 
+  // Headline match from the clusters function: 100 when every key word in the
+  // headlines matches the lead story verbatim, 50 when only some do.
+  const activeClusterMatch = useClusteredSideBySide
+    ? clusterItems[perspectiveGroupIndex]?.matchPercent
+    : undefined;
+
   const coverageLabel = categoryTitle
     ? `${categoryTitle} coverage`
     : "Coverage cluster";
@@ -610,7 +618,8 @@ function TopStories({
                                 <span className="card-source">
                                   {getMediaOutlet(story)}
                                 </span>
-                                {storyPerspective.key !== "unknown" ? (
+                                {showCompassRatings &&
+                                storyPerspective.key !== "unknown" ? (
                                   <span
                                     className={`card-perspective-pill card-perspective-pill--${storyPerspective.key}`}
                                     title={
@@ -751,6 +760,14 @@ function TopStories({
                     <span className="sbs-cluster-badge sbs-cluster-badge-sources">
                       {visiblePerspectiveStories.length} sources
                     </span>
+                    {typeof activeClusterMatch === "number" && (
+                      <span
+                        className={`sbs-cluster-badge sbs-cluster-badge-match sbs-match-${activeClusterMatch}`}
+                        title="How closely these headlines match the lead story, word for word"
+                      >
+                        {activeClusterMatch}% match
+                      </span>
+                    )}
                     <span className="sbs-cluster-badge sbs-cluster-badge-mode">
                       {perspectiveFilter === "all"
                         ? "Compass estimates"
@@ -866,6 +883,16 @@ function TopStories({
                                     >
                                       Source profile
                                     </Link>
+                                    {typeof item.story.matchPercent ===
+                                      "number" && (
+                                      <span
+                                        className={`sbs-story-match sbs-match-${item.story.matchPercent}`}
+                                      >
+                                        {item.story.matchAnchor
+                                          ? "Lead story"
+                                          : `${item.story.matchPercent}% match`}
+                                      </span>
+                                    )}
                                     {getGeneratedContentLabel(item.story) && (
                                       <span className="sbs-persp-meta">
                                         {getGeneratedContentLabel(item.story)}

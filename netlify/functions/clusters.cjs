@@ -55,6 +55,42 @@ const STOP_WORDS = new Set([
 
 const MIN_PERSPECTIVE_CLUSTER_SOURCES = 2;
 
+// ── Headline match (Compass side-by-side) ───────────────────────────────────
+// Every story is compared with its group's lead headline, word for word:
+//   100% — both headlines use exactly the same key words
+//    50% — some key words match, but not all
+//     0% — no key words match
+// Key words are the headline's words, lowercased, without punctuation and
+// without filler words ("the", "says", …). Words must match verbatim: no
+// stemming, so "vote" and "votes" are different words.
+const MATCH_FULL = 100;
+const MATCH_PARTIAL = 50;
+const MATCH_NONE = 0;
+// Short words that say nothing about which story a headline is about. Headline
+// matching keeps 3-letter words (so "Fed", "NBA" and "war" count), so these
+// are dropped on top of STOP_WORDS.
+const HEADLINE_FILLER_WORDS = new Set([
+  "how", "why", "who", "whom", "whose", "here", "heres", "now", "new", "not",
+  "but", "can", "may", "all", "any", "out", "off", "its", "our", "you",
+  "yours", "she", "her", "hers", "his", "him", "himself", "herself", "are",
+  "been", "being", "did", "does", "doing", "get", "gets", "got", "one",
+  "two", "too", "very", "some", "most", "much", "many", "other", "only",
+  "first", "last", "next", "back", "make", "makes", "made", "take", "takes",
+  "know", "need", "want", "watch", "live", "updates", "update", "breaking",
+  "exclusive", "report", "reports", "according", "year", "years", "week",
+  "today", "tonight", "day", "days", "people", "man", "woman", "moment",
+  "time", "way", "like", "big", "top", "these", "those", "then", "because",
+  "per", "via", "vs", "against", "says", "told", "tells", "calls", "call",
+]);
+// A 50% match on a word or two ("Trump", "deal") is not enough to put two
+// stories side by side. Shared headline words must cover at least a quarter
+// of the shorter headline, and there must be three of them, or two plus
+// overlapping words in the two stories' summaries.
+const MIN_SHARED_HEADLINE_WORDS = 3;
+const MIN_SHARED_HEADLINE_WORDS_WITH_BODY = 2;
+const MIN_SHARED_BODY_WORDS = 2;
+const MIN_SHARED_HEADLINE_RATIO = 0.25;
+
 function jsonHeaders() {
   return {
     "Access-Control-Allow-Origin": "*",
@@ -76,6 +112,63 @@ function tokenize(value = "") {
   return normalizeText(value)
     .split(" ")
     .filter((token) => token.length >= 4 && !STOP_WORDS.has(token));
+}
+
+function headlineWords(title = "") {
+  return new Set(
+    normalizeText(title)
+      .split(" ")
+      .filter(
+        (word) =>
+          word.length >= 3 &&
+          !STOP_WORDS.has(word) &&
+          !HEADLINE_FILLER_WORDS.has(word),
+      ),
+  );
+}
+
+function countShared(left = new Set(), right = new Set()) {
+  let shared = 0;
+  left.forEach((word) => {
+    if (right.has(word)) shared += 1;
+  });
+  return shared;
+}
+
+// The 100 / 50 / 0 tier for two headlines' key-word sets.
+function headlineMatchPercent(left = new Set(), right = new Set()) {
+  if (left.size === 0 || right.size === 0) return MATCH_NONE;
+  const shared = countShared(left, right);
+  if (shared === 0) return MATCH_NONE;
+  if (shared === left.size && shared === right.size) return MATCH_FULL;
+  return MATCH_PARTIAL;
+}
+
+// How well a story fits a group, measured against the group's lead story
+// only, so a group's word pool can't grow until unrelated stories match it.
+// bodyWords are summary words that are not already in the story's headline.
+function scoreAgainstSeed(cluster = {}, words = new Set(), bodyWords = new Set()) {
+  const sharedHeadline = countShared(words, cluster.seedWords);
+  const sharedBody = countShared(bodyWords, cluster.seedBodyWords);
+  const matchPercent = headlineMatchPercent(words, cluster.seedWords);
+  const shorter = Math.min(words.size, cluster.seedWords.size) || 1;
+  const coversEnough = sharedHeadline / shorter >= MIN_SHARED_HEADLINE_RATIO;
+  const eligible =
+    matchPercent === MATCH_FULL ||
+    (coversEnough &&
+      (sharedHeadline >= MIN_SHARED_HEADLINE_WORDS ||
+        (sharedHeadline >= MIN_SHARED_HEADLINE_WORDS_WITH_BODY &&
+          sharedBody >= MIN_SHARED_BODY_WORDS)));
+  return { eligible, matchPercent, sharedHeadline, sharedBody };
+}
+
+function isBetterScore(next, current) {
+  if (!current) return true;
+  if (next.matchPercent !== current.matchPercent)
+    return next.matchPercent > current.matchPercent;
+  if (next.sharedHeadline !== current.sharedHeadline)
+    return next.sharedHeadline > current.sharedHeadline;
+  return next.sharedBody > current.sharedBody;
 }
 
 function normalizeKeyPart(value = "") {
@@ -121,16 +214,6 @@ function getMinutesAgo(item = {}) {
   const parsed = Date.parse(stamp);
   if (Number.isNaN(parsed)) return 9999;
   return Math.max(0, Math.round((Date.now() - parsed) / 60000));
-}
-
-function clusterScore(cluster = {}, tokens = []) {
-  if (!cluster.tokens || cluster.tokens.size === 0 || tokens.length === 0)
-    return 0;
-  let overlap = 0;
-  tokens.forEach((token) => {
-    if (cluster.tokens.has(token)) overlap += 1;
-  });
-  return overlap;
 }
 
 function upsertTokenCounts(counts = new Map(), tokens = []) {
@@ -184,6 +267,16 @@ function summarizePerspectiveSources(sources = []) {
   return summary;
 }
 
+// A group is a 100% match only when every story's headline matches the lead
+// headline word for word; otherwise it is a 50% match.
+function clusterMatchPercent(stories = []) {
+  const others = stories.filter((story) => !story.matchAnchor);
+  if (others.length === 0) return MATCH_NONE;
+  return others.every((story) => story.matchPercent === MATCH_FULL)
+    ? MATCH_FULL
+    : MATCH_PARTIAL;
+}
+
 async function clusterStories(items = [], limit = 8) {
   const stories = Array.isArray(items) ? items.filter(Boolean) : [];
   const clusters = [];
@@ -198,11 +291,16 @@ async function clusterStories(items = [], limit = 8) {
     ).slice(0, 12);
     if (combinedTokens.length === 0) return;
 
+    const words = headlineWords(story.title || "");
+    const bodyWords = new Set(
+      bodyTokens.filter((token) => !words.has(token)),
+    );
+
     let bestCluster = null;
-    let bestScore = 0;
+    let bestScore = null;
     clusters.forEach((cluster) => {
-      const score = clusterScore(cluster, combinedTokens);
-      if (score > bestScore) {
+      const score = scoreAgainstSeed(cluster, words, bodyWords);
+      if (score.eligible && isBetterScore(score, bestScore)) {
         bestScore = score;
         bestCluster = cluster;
       }
@@ -214,15 +312,18 @@ async function clusterStories(items = [], limit = 8) {
       .trim()
       .toLowerCase();
 
-    if (!bestCluster || bestScore < 2) {
+    if (!bestCluster) {
       const identity = buildClusterIdentity(story, combinedTokens);
       clusters.push({
         id: identity.clusterId,
         key: identity.clusterKey,
         seed: story,
-        tokens: new Set(combinedTokens),
+        seedWords: words,
+        seedBodyWords: bodyWords,
         tokenCounts: upsertTokenCounts(new Map(), combinedTokens),
-        stories: [story],
+        // The lead story is the reference every other story is scored
+        // against, so it is a 100% match with itself.
+        stories: [{ ...story, matchPercent: MATCH_FULL, matchAnchor: true }],
         sourceKeys: new Set([sourceKey]),
         latestMinutesAgo: getMinutesAgo(story),
       });
@@ -230,11 +331,14 @@ async function clusterStories(items = [], limit = 8) {
     }
 
     if (!bestCluster.sourceKeys.has(sourceKey)) {
-      bestCluster.stories.push(story);
+      bestCluster.stories.push({
+        ...story,
+        matchPercent: bestScore.matchPercent,
+        matchAnchor: false,
+      });
       bestCluster.sourceKeys.add(sourceKey);
     }
 
-    combinedTokens.forEach((token) => bestCluster.tokens.add(token));
     upsertTokenCounts(bestCluster.tokenCounts, combinedTokens);
     bestCluster.latestMinutesAgo = Math.min(
       bestCluster.latestMinutesAgo,
@@ -250,6 +354,7 @@ async function clusterStories(items = [], limit = 8) {
       minutesAgo: cluster.latestMinutesAgo,
       sourceCount: cluster.sourceKeys.size,
       articleCount: cluster.stories.length,
+      matchPercent: clusterMatchPercent(cluster.stories),
       sources: cluster.stories
         .sort((left, right) => getMinutesAgo(left) - getMinutesAgo(right))
         .slice(0, 6),
@@ -258,6 +363,8 @@ async function clusterStories(items = [], limit = 8) {
     .sort((left, right) => {
       if (right.sourceCount !== left.sourceCount)
         return right.sourceCount - left.sourceCount;
+      if (right.matchPercent !== left.matchPercent)
+        return right.matchPercent - left.matchPercent;
       return left.minutesAgo - right.minutesAgo;
     })
     .slice(0, limit);
@@ -302,6 +409,12 @@ async function clusterStories(items = [], limit = 8) {
 
   return annotatedClusters.filter((cluster) => cluster.comparisonEligible);
 }
+
+exports._test = {
+  headlineWords,
+  headlineMatchPercent,
+  clusterStories,
+};
 
 exports.handler = async (event) => {
   const headers = jsonHeaders();

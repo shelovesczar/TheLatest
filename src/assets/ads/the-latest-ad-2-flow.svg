@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="90" viewBox="0 0 970 90" role="img" aria-label="THE LATEST shows the same story from all angles.">
+  <!-- 1:1 port of the "B — Animated flow into one story" design (Flow.dc.html, 1940x180),
+       drawn in design pixels and scaled by 0.5 into the 970x90 slot. Positions and text
+       baselines were measured from the rendered HTML. -->
+  <style>
+    .adf-flow{stroke-dasharray:2 22;animation:adf-flow 1.1s linear infinite}
+    @keyframes adf-flow{to{stroke-dashoffset:-48}}
+    .adf-pulse{transform-box:fill-box;transform-origin:center;animation:adf-pulse 2.2s ease-in-out infinite}
+    @keyframes adf-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+    @media (prefers-reduced-motion: reduce){.adf-flow,.adf-pulse{animation:none}}
+  </style>
+  <g transform="scale(0.5)" font-family="Montserrat, Arial, sans-serif">
+    <!-- frame -->
+    <rect width="1940" height="180" fill="#f2f6fd"/>
+    <rect width="16" height="180" fill="#1d2d50"/>
+    <rect y="172" width="1940" height="8" fill="#1d2d50"/>
+
+    <!-- wordmark -->
+    <g font-weight="900" font-size="54" letter-spacing="-1" fill="#ffffff">
+      <rect x="60" y="48" width="140.08" height="76" fill="#1d2d50"/>
+      <rect x="200.08" y="48" width="239.41" height="76" fill="#3d78bd"/>
+      <text x="74" y="105">THE</text>
+      <text x="214.08" y="105">LATEST</text>
+    </g>
+
+    <!-- tagline -->
+    <g font-weight="800" font-size="34">
+      <text x="469.48" y="76" fill="#1d2d50">shows the same story</text>
+      <text x="469.48" y="120" fill="#3d78bd">from all angles.</text>
+    </g>
+
+    <!-- flow diagram -->
+    <g transform="translate(941.11 0)">
+      <g fill="none" stroke-width="9" stroke-linecap="round">
+        <path d="M116 34 C 230 34, 250 86, 356 86" stroke="#2563b8"/>
+        <path d="M116 86 L 356 86" stroke="#6b4fa0"/>
+        <path d="M116 138 C 230 138, 250 86, 356 86" stroke="#c8413a"/>
+      </g>
+      <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round">
+        <path class="adf-flow" d="M116 34 C 230 34, 250 86, 356 86"/>
+        <path class="adf-flow" d="M116 86 L 356 86"/>
+        <path class="adf-flow" d="M116 138 C 230 138, 250 86, 356 86"/>
+      </g>
+      <path d="M392 86 L 500 86" fill="none" stroke="#1d2d50" stroke-width="14"/>
+      <path class="adf-flow" d="M392 86 L 500 86" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M496 68 L 526 86 L 496 104 Z" fill="#1d2d50"/>
+
+      <!-- viewpoint pills -->
+      <rect x="0" y="16" width="104" height="36" rx="18" fill="#2563b8"/>
+      <rect x="0" y="68" width="104" height="36" rx="18" fill="#6b4fa0"/>
+      <rect x="0" y="120" width="104" height="36" rx="18" fill="#c8413a"/>
+      <g font-weight="800" font-size="16" letter-spacing="2.5" fill="#ffffff">
+        <text x="26.48" y="39.5">LEFT</text>
+        <text x="10.45" y="91.5">CENTER</text>
+        <text x="19.42" y="143.5">RIGHT</text>
+      </g>
+
+      <!-- pulsing story node: conic ring (blue / red / purple) with a navy core -->
+      <g class="adf-pulse">
+        <circle cx="376" cy="86" r="37" fill="#f2f6fd"/>
+        <circle cx="376" cy="86" r="32" fill="#6b4fa0"/>
+        <path d="M376 86 L376 54 A32 32 0 0 1 403.713 102 Z" fill="#2563b8"/>
+        <path d="M376 86 L403.713 102 A32 32 0 0 1 348.287 102 Z" fill="#c8413a"/>
+        <circle cx="376" cy="86" r="17" fill="#1d2d50"/>
+      </g>
+
+      <g fill="#1d2d50">
+        <text x="534" y="69" font-weight="700" font-size="13" letter-spacing="3">ONE</text>
+        <text x="534" y="95" font-weight="900" font-size="28" letter-spacing="1">STORY</text>
+      </g>
+    </g>
+
+    <!-- CTA -->
+    <rect x="1601.11" y="51" width="298.89" height="70" fill="#1d2d50"/>
+    <text x="1627.11" y="93.5" font-weight="800" font-size="22" letter-spacing="2" fill="#ffffff">COMPARE NOW</text>
+    <path d="M1850 86 H1870 M1863 79 L1871 86 L1863 93" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

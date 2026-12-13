@@ -309,3 +309,126 @@
 .ad-break {
   animation: adFadeIn 0.4s ease-out;
 }
+/* First-party house ads (inline SVG banners in src/assets/ads) */
+.ad-container.ad-container-house {
+  width: min(100%, 970px);
+  aspect-ratio: auto;
+  border-radius: 6px;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.ad-container-house:hover,
+.ad-container-house:focus-within {
+  box-shadow: 0 6px 18px rgba(26, 47, 80, 0.18);
+  transform: translateY(-1px);
+}
+
+.house-ad {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  line-height: 0;
+  text-decoration: none;
+  cursor: pointer;
+  animation: adFadeIn 0.4s ease-out;
+}
+
+.house-ad:focus-visible {
+  outline: 3px solid #3f78b6;
+  outline-offset: 2px;
+}
+
+.house-ad-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 970 / 90;
+  overflow: hidden;
+}
+
+.house-ad-art-inner,
+.house-ad-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Only the stacked phone layout shows the HTML CTA bar; the banner has its own. */
+.house-ad-cta {
+  display: none;
+}
+
+/* Phones: a banner scaled to ~350px wide shrinks its text to ~6px. Crop the art
+   to the wordmark + tagline (mobileWidth units, left-aligned) and put the call to
+   action in a full-width, thumb-sized bar underneath. */
+@media (max-width: 640px) {
+  .ad-container.ad-container-house {
+    width: min(100%, 480px);
+  }
+
+  .house-ad-art {
+    aspect-ratio: var(--house-ad-mobile-ratio, 970 / 90);
+  }
+
+  .house-ad-art-inner {
+    width: calc(100% * var(--house-ad-mobile-scale, 1));
+    max-width: none;
+  }
+
+  .house-ad-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    min-height: 40px;
+    padding: 0 1rem;
+    background: var(--house-ad-cta-bg);
+    color: var(--house-ad-cta-fg);
+    font-family: Montserrat, Arial, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    line-height: 1;
+    transition: filter 0.2s ease;
+  }
+
+  .house-ad:hover .house-ad-cta,
+  .house-ad:focus-visible .house-ad-cta {
+    filter: brightness(0.92);
+  }
+
+  .house-ad-cta-arrow {
+    transition: transform 0.2s ease;
+  }
+
+  .house-ad:hover .house-ad-cta-arrow,
+  .house-ad:focus-visible .house-ad-cta-arrow {
+    transform: translateX(3px);
+  }
+}
+
+.house-ad .ad-cta-bg {
+  transition: fill 0.2s ease;
+}
+
+.house-ad:hover .ad-cta-bg,
+.house-ad:focus-visible .ad-cta-bg {
+  fill: #dbe7f6;
+}
+
+.house-ad[data-house-ad="all-angles"]:hover .ad-cta-bg,
+.house-ad[data-house-ad="all-angles"]:focus-visible .ad-cta-bg {
+  fill: #3f78b6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-container-house,
+  .house-ad {
+    transition: none;
+    animation: none;
+  }
+
+  .ad-container-house:hover,
+  .ad-container-house:focus-within {
+    transform: none;
+  }
+}

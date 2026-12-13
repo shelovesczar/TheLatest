@@ -12,10 +12,14 @@ import PageBackBar from '../components/common/PageBackBar'
 import { fetchRSSNews, fetchOpinions, fetchVideos, fetchTrendingContent } from '../newsService'
 import { getRandomTrendingPosts } from '../socialMediaService'
 import { fetchStoryClusters } from '../services/clusterService'
+import { isCompassHiddenForCategory } from '../utils/compassVisibility'
 import { filterContentByCategory } from '../utils/categoryFiltering'
 import { dedupeContentItems } from '../utils/contentDeduplication'
 import { NAV_ITEMS } from '../utils/navigationConfig'
 import './CategoryPage.css'
+
+// Opinions, videos and podcasts each show this many items.
+const SECTION_ITEM_COUNT = 6
 
 function resolveCategoryFeed(category) {
   if (category === 'sports') return 'sports'
@@ -42,6 +46,7 @@ function CategoryPage({ category }) {
   const [loadingPodcasts, setLoadingPodcasts] = useState(true)
   const [loadingSocial, setLoadingSocial] = useState(true)
   const isPoliticalCategory = category === 'politics'
+  const showCompass = !isCompassHiddenForCategory(category)
 
   const categoryConfig = {
     'politics': {
@@ -230,7 +235,11 @@ function CategoryPage({ category }) {
   useEffect(() => {
     let ignore = false
 
-    const loadCategoryContent = async () => {
+    // Each section shows as soon as its own data arrives, instead of every
+    // section waiting for the slowest request (often podcasts, which sit at the
+    // bottom of the page). Politics top stories still wait for the Compass
+    // clusters, so the side-by-side view doesn't swap in after cards appear.
+    const loadCategoryContent = () => {
       setLoading(true)
       setLoadingOpinions(true)
       setLoadingVideos(true)
@@ -239,125 +248,81 @@ function CategoryPage({ category }) {
       setStoryClusters([])
       setActiveStory(0)
 
-      try {
-        const rssCategory = resolveCategoryFeed(category)
+      const rssCategory = resolveCategoryFeed(category)
+      const isScopedCategory = Boolean(category && category !== 'top-stories')
+      const keepInCategory = (items) => (
+        isScopedCategory
+          ? filterContentByCategory(items, category, 1, { strict: true })
+          : items
+      )
+      // The category's own feed already fills a section of 6 in most cases;
+      // only then is the general feed skipped (see newsService isEnough).
+      const fetchOptions = isScopedCategory
+        ? { isEnough: (items) => keepInCategory(items).length >= SECTION_ITEM_COUNT }
+        : {}
 
-        console.log(`[CategoryPage] Loading ${category} → RSS category: ${rssCategory}`)
+      console.log(`[CategoryPage] Loading ${category} → RSS category: ${rssCategory}`)
 
-        const [newsResult, opinionResult, videoResult, podcastResult, socialResult, clusterResult] = await Promise.allSettled([
-          fetchRSSNews(rssCategory),
-          fetchOpinions(rssCategory),
-          fetchVideos(rssCategory),
-          fetchTrendingContent(rssCategory),
-          getRandomTrendingPosts(6, '', category),
-          isPoliticalCategory
-            ? fetchStoryClusters({ type: 'news', category: 'politics', limit: 8 })
-            : Promise.resolve([])
-        ])
+      const settle = (promise, label, onDone) =>
+        Promise.resolve(promise).then(
+          (value) => {
+            if (!ignore) onDone(value)
+          },
+          (error) => {
+            if (ignore) return
+            console.error(`[CategoryPage] ${label} fetch failed:`, error?.message || error)
+            onDone(null)
+          }
+        )
 
-        if (ignore) return
-        
-        let allNews = []
-        if (newsResult.status === 'fulfilled') {
-          allNews = Array.isArray(newsResult.value) ? newsResult.value : []
-          console.log(`[CategoryPage] Fetched ${allNews.length} total articles`)
-        } else {
-          console.error('[CategoryPage] RSS fetch failed:', newsResult.reason?.message || newsResult.reason)
+      const toSection = (value, count) =>
+        dedupeContentItems(keepInCategory(Array.isArray(value) ? value : [])).slice(0, count)
+
+      const newsPromise = fetchRSSNews(rssCategory)
+      const clusterPromise = isPoliticalCategory
+        ? fetchStoryClusters({ type: 'news', category: 'politics', limit: 8 })
+        : Promise.resolve([])
+
+      settle(
+        Promise.allSettled([newsPromise, clusterPromise]),
+        'News',
+        ([newsResult, clusterResult]) => {
+          if (newsResult.status === 'rejected') {
+            console.error('[CategoryPage] RSS fetch failed:', newsResult.reason?.message || newsResult.reason)
+          }
+          if (clusterResult.status === 'rejected') {
+            console.error('[CategoryPage] Cluster fetch failed:', clusterResult.reason?.message || clusterResult.reason)
+          }
+          const allNews = newsResult.status === 'fulfilled' ? newsResult.value : []
+          setCategoryNews(toSection(allNews, 15))
+          setStoryClusters(
+            clusterResult.status === 'fulfilled' && Array.isArray(clusterResult.value)
+              ? clusterResult.value
+              : []
+          )
+          setLoading(false)
         }
-        
-        let finalNews
-        
-        if (category && category !== 'top-stories') {
-          const filtered = filterContentByCategory(allNews, category, 1, { strict: true })
-          console.log(`[CategoryPage] Filtered to ${filtered.length} ${category} articles`)
-          finalNews = dedupeContentItems(filtered).slice(0, 15)
-        } else {
-          finalNews = dedupeContentItems(allNews).slice(0, 15)
-        }
-        
-        setCategoryNews(finalNews)
-        setLoading(false)
+      )
 
-        if (clusterResult.status === 'fulfilled') {
-          setStoryClusters(Array.isArray(clusterResult.value) ? clusterResult.value : [])
-        } else if (isPoliticalCategory) {
-          console.error('[CategoryPage] Cluster fetch failed:', clusterResult.reason?.message || clusterResult.reason)
-          setStoryClusters([])
-        }
-
-        const opinionData = opinionResult.status === 'fulfilled' && Array.isArray(opinionResult.value)
-          ? opinionResult.value
-          : []
-
-        if (category && category !== 'top-stories') {
-          const filteredOpinions = filterContentByCategory(opinionData, category, 1, { strict: true })
-          console.log(`[CategoryPage] Filtered ${filteredOpinions.length} opinions for ${category} from ${opinionData.length} total`)
-          setOpinions(dedupeContentItems(filteredOpinions).slice(0, 6))
-        } else {
-          setOpinions(dedupeContentItems(opinionData).slice(0, 6))
-        }
+      settle(fetchOpinions(rssCategory, '', fetchOptions), 'Opinion', (value) => {
+        setOpinions(toSection(value, SECTION_ITEM_COUNT))
         setLoadingOpinions(false)
+      })
 
-        if (opinionResult.status === 'rejected') {
-          console.error('[CategoryPage] Opinion fetch failed:', opinionResult.reason?.message || opinionResult.reason)
-        }
-
-        const videoData = videoResult.status === 'fulfilled' && Array.isArray(videoResult.value)
-          ? videoResult.value
-          : []
-
-        if (category && category !== 'top-stories') {
-          const filteredVideos = filterContentByCategory(videoData, category, 1, { strict: true })
-          console.log(`[CategoryPage] Filtered ${filteredVideos.length} videos for ${category} from ${videoData.length} total`)
-          setVideos(dedupeContentItems(filteredVideos).slice(0, 6))
-        } else {
-          setVideos(dedupeContentItems(videoData).slice(0, 6))
-        }
+      settle(fetchVideos(rssCategory, '', fetchOptions), 'Video', (value) => {
+        setVideos(toSection(value, SECTION_ITEM_COUNT))
         setLoadingVideos(false)
+      })
 
-        if (videoResult.status === 'rejected') {
-          console.error('[CategoryPage] Video fetch failed:', videoResult.reason?.message || videoResult.reason)
-        }
-
-        const podcastData = podcastResult.status === 'fulfilled' && Array.isArray(podcastResult.value)
-          ? podcastResult.value
-          : []
-
-        if (category && category !== 'top-stories') {
-          const filteredPodcasts = filterContentByCategory(podcastData, category, 1, { strict: true })
-          console.log(`[CategoryPage] Filtered ${filteredPodcasts.length} podcasts for ${category} from ${podcastData.length} total`)
-          setPodcasts(dedupeContentItems(filteredPodcasts).slice(0, 6))
-        } else {
-          setPodcasts(dedupeContentItems(podcastData).slice(0, 6))
-        }
+      settle(fetchTrendingContent(rssCategory, '', fetchOptions), 'Podcast', (value) => {
+        setPodcasts(toSection(value, SECTION_ITEM_COUNT))
         setLoadingPodcasts(false)
+      })
 
-        if (podcastResult.status === 'rejected') {
-          console.error('[CategoryPage] Podcast fetch failed:', podcastResult.reason?.message || podcastResult.reason)
-        }
-
-        setSocialPosts(socialResult.status === 'fulfilled' && Array.isArray(socialResult.value) ? socialResult.value : [])
+      settle(getRandomTrendingPosts(6, '', category), 'Social', (value) => {
+        setSocialPosts(Array.isArray(value) ? value : [])
         setLoadingSocial(false)
-
-        if (socialResult.status === 'rejected') {
-          console.error('[CategoryPage] Social fetch failed:', socialResult.reason?.message || socialResult.reason)
-        }
-
-      } catch (error) {
-        if (ignore) return
-        console.error('Failed to load category content:', error)
-        setCategoryNews([])
-        setOpinions([])
-        setVideos([])
-        setPodcasts([])
-        setSocialPosts([])
-        setStoryClusters([])
-        setLoading(false)
-        setLoadingOpinions(false)
-        setLoadingVideos(false)
-        setLoadingPodcasts(false)
-        setLoadingSocial(false)
-      }
+      })
     }
 
     loadCategoryContent()
@@ -421,9 +386,10 @@ function CategoryPage({ category }) {
           defaultPerspectiveView={isPoliticalCategory}
           showPerspectiveToggle={isPoliticalCategory}
           sideBySideClusters={isPoliticalCategory ? storyClusters : []}
+          showCompassRatings={showCompass}
         />
 
-        <AdBreak slot="home-feed-inline" />
+        <AdBreak slot="home-feed-inline" houseAd="saves-time" />
 
         <Opinions
           opinions={opinions}
@@ -431,14 +397,14 @@ function CategoryPage({ category }) {
           categoryPath={`/category/${category}/all-opinions`}
         />
 
-        <AdBreak slot="section-break" />
+        <AdBreak slot="section-break" houseAd="flow" />
 
         <SocialMedia
           socialPosts={socialPosts}
           loadingSocial={loadingSocial}
         />
 
-        <AdBreak slot="section-break" />
+        <AdBreak slot="section-break" houseAd="all-angles" />
 
         <Videos
           videos={videos}
@@ -446,7 +412,7 @@ function CategoryPage({ category }) {
           categoryPath={`/category/${category}/all-videos`}
         />
 
-        <AdBreak slot="section-break" />
+        <AdBreak slot="section-break" houseAd="heard" />
 
         <Podcasts 
           podcasts={podcasts}
@@ -454,7 +420,7 @@ function CategoryPage({ category }) {
           categoryPath={`/category/${category}/all-podcasts`}
         />
 
-        <AdBreak slot="section-break" />
+        <AdBreak slot="section-break" houseAd={category === 'sports' ? 'sports' : 'follow'} />
       </div>
     </main>
   )
