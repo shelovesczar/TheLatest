@@ -60,7 +60,7 @@ export default defineConfig([
     },
   },
   {
-    files: ["netlify/functions/**/*.js"],
+    files: ["netlify/functions/**/*.{js,cjs}"],
     extends: [js.configs.recommended],
     languageOptions: {
       ecmaVersion: 2022,

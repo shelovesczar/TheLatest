@@ -867,7 +867,45 @@ VALIDATION COMPLETED (section H, 12/17/2026)
 - eslint on the changed files: clean.
 - npm run build: clean, 245 route shells prerendered.
 
-E. STILL MISSING (as of 12/17/2026, updated after section H)
+I. LIVE-SITE CHECK AFTER DEPLOYING e99aac0 (12/17/2026, 19:00 - 19:25 Pacific, not yet committed)
+Commit e99aac0 (sections G and H) went live. A Playwright audit loaded all 44 menu pages plus the home page on https://the-latest-demo.netlify.app, three at a time like Jeff's test (results/pass3.json and pass3-report.txt, 12/17 19:21).
+
+1. WHAT THE LIVE AUDIT CONFIRMED
+- No section shows "No ... right now" and there were no function errors. The home page order is fixed (Opinions, Social, Videos, Podcasts).
+- No headline over 3 days old, except one 4-day item on Books (a slow topic, allowed 7). The 1,338-day CNN story is gone.
+- 4 of 615 images failed to load, and no image had empty alt text.
+- 43 of 44 pages loaded. Cybersecurity timed out once at 45 seconds while the site was busy; it loads in under half a second on its own.
+
+2. BUGS FOUND AND FIXED
+- AI SUMMARIES BROKEN ON EVERY PAGE EXCEPT HOME: sharedSummary.cjs called sectionLabel(), which was never defined, so every category and topic summary returned {"error":"sectionLabel is not defined"}.
+  - Fix: sectionLabel() now uses the menu label ("food-drink" -> "Food & Drink").
+  - New tests build the prompt and the fallback for a sub-page.
+  - Lint had missed it because eslint only checked netlify/functions/**/*.js, not .cjs. eslint.config.js now covers .cjs too, and every server file passes no-undef.
+- OLD PAGE FILES AFTER A DEPLOY: a tab opened before the deploy asked for the old build's CategoryPage-<hash>.js, got index.html back, and failed with "disallowed MIME type".
+  - netlify.toml: missing /assets/* files now return 404 instead of index.html.
+  - src/main.jsx: on vite:preloadError the page reloads once (at most once a minute) to pick up the new build.
+  - Checked in a browser (scripts/chunk-test.mjs): the page file failed once, the page reloaded once, and Sports loaded.
+- THIN SUB-PAGES: Books (2 headlines) and Football (3) were serving builds where 13 of 15 and 24 of 28 feeds had timed out. Those builds replaced the good saved copy because the old rule only needed 3 items.
+  - section-feed-core.cjs: a build is now "degraded" if over half its feeds timed out, or it has under 60% of the saved copy's items. A degraded build never replaces a good saved copy. Without one, it is served but kept in memory only 2 minutes and treated as due for a rebuild.
+  - Family and Congress were fine: they show 15 headlines (scripts/topic-count.mjs). The audit's carousel count undercounted them.
+- ONE OUTLET TAKING OVER CATEGORY PAGES: Axios had 9 of 10 Politics headlines and Fast Company 10 of 10 Business. The server's mix was fine; the page's strict client keyword filter (keepInCategory) kept mostly those outlets.
+  - CategoryPage.jsx now takes headlines from the category's curated section feed (3-per-outlet cap, filtered on the server). The old feed and filter are only a fallback below 6 headlines.
+- YOUTUBE COOKIE WARNING: embeds now use www.youtube-nocookie.com (YouTube's privacy-enhanced player), and the Content-Security-Policy frame-src allows it.
+
+ARTIFACTS (docs/audits/2026-12-16-site-audit/, times Pacific)
+- results/pass3.json 12/17 19:21:28 and results/pass3-report.txt 12/17 19:21:41: the live audit.
+- scripts/prod-audit.mjs: now also reads sectionFeed responses and saves after every page.
+- scripts/chunk-test.mjs 12/17 19:21:18: browser test of the reload after a missing page file.
+- scripts/topic-count.mjs 12/17 19:22:07: counts headlines on live topic pages.
+- Repository files changed (last written): sharedSummary.cjs 19:01:08; eslint.config.js 19:04:02; main.jsx 19:12:44; Videos.jsx 19:15:03; netlify.toml 19:15:07; section-feed-core.cjs 19:23:32; CategoryPage.jsx 19:24:07; tests sharedSummary.test.js and sectionFeed.test.js.
+
+VALIDATION COMPLETED (section I, 12/17/2026)
+- npm test: 211 tests passing across 26 files (new: 2 summary tests, 3 degraded-build tests).
+- npm run lint: clean apart from the earlier TopicPage.jsx warning; now includes .cjs server files.
+- npm run build: clean, 245 route shells prerendered.
+- After deploying, re-run scripts/prod-audit.mjs and check a sub-page summary, e.g. /.netlify/functions/sharedSummary?category=congress.
+
+E. STILL MISSING (as of 12/17/2026, updated after section I)
 Items marked "carried over" come from earlier entries and were not re-checked this pass.
 1. COMMIT AND DEPLOY: sections C, D and F need to be pushed and deployed before they are live. After deploying, run: npm run smoke:netlify-preview -- <live URL>
 2. DOMAIN MISMATCH: .env.example and the fallback in src/utils/seoMetadata.js use https://thelatest.com, while index.html, the sitemap, robots.txt and the prerender script use https://thelatest.news. The live site reads its address from the browser so it works today, but the real domain should be decided and used everywhere.
@@ -886,7 +924,7 @@ Items marked "carried over" come from earlier entries and were not re-checked th
 15. FAKE SOCIAL FALLBACK: if the social feed fails, the Social page falls back to made-up posts with placeholder links (src/socialMediaPosts.js). It should show an empty state instead.
 16. UNUSED RSS.APP FEED: Facebook Politico (stale since July 2025) sits in the RSS.app account unused; delete it or revisit later.
 17. PRODUCTION BLOB WRITE FROM A LOCAL TEST: local runs with --env-file=.env use the live Netlify Blobs credentials. One test run wrote the current Tech summary and one Tech "Earlier briefings" entry to production. Both are real, on-topic summaries; delete the history entry if the history should start empty. Check for NETLIFY_BLOBS_* before running local tests against .env.
-18. SECTION G NOT DEPLOYED: the fix-list work (section G) is local only. Commit it, deploy a preview, and re-run docs/audits/2026-12-16-site-audit/scripts/prod-audit.mjs against it to confirm the results on the live site.
+18. DEPLOY SECTION I: sections G and H are live (commit e99aac0). Section I (summary fix, degraded-build rule, category headlines, deploy reload) still needs committing and deploying; then re-run scripts/prod-audit.mjs.
 19. THIN SECTIONS: done in section H. Smallest left (12/17 18:32 run): Opinions on Companies and Food & Drink (4), Videos on Deals (4), Podcasts on Elections and TV (4), all from 3+ outlets. Golf social is still only 4 small Bluesky accounts; golf X or Instagram accounts through RSS.app would help.
 20. SOURCES TO RETRY OR ADD BY HAND: done in section H. Still blocked: the Guardian (403) and ESPN (bot challenge). Good Authority returned 403 to the site's feed reader after passing the check, and Remodelista sometimes times out; watch both.
 21. OLD FEEDS IN RSS_FEEDS: done in section H (17 replaced, 38 removed, 249 of 255 working). Re-check Newsmax, CBC and Public Books, which timed out; if they keep failing, remove them.

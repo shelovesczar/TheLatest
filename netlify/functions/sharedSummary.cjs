@@ -203,6 +203,13 @@ function toTitleCase(value = "") {
     .join(" ");
 }
 
+// The menu's own name for a page ("food-drink" -> "Food & Drink"), falling
+// back to title case for categories the menu doesn't list.
+function sectionLabel(value = "") {
+  const section = getSection(cleanText(value));
+  return section?.label || toTitleCase(value);
+}
+
 function extractAnthropicTextBlocks(payload) {
   const blocks = Array.isArray(payload?.content) ? payload.content : [];
   return blocks
@@ -760,6 +767,9 @@ exports.getLiveSummaryItems = getLiveSummaryItems;
 exports.readSectionSummaryStatus = readSectionSummaryStatus;
 exports.writeSummaryAhead = writeSummaryAhead;
 exports._test = {
+  buildSummaryPrompt,
+  buildEditorialSummaryFromItems,
+  sectionLabel,
   getLiveSummaryItems,
   resolveSummaryCategory,
   mergeHistoryEntries,

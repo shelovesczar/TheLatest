@@ -31,7 +31,7 @@ async function auditPage(browser, [label, path]) {
     if (!url.includes("/.netlify/functions/")) return;
     const fn = url.split("/.netlify/functions/")[1].split("?")[0];
     if (res.status() >= 400) failures.push(`${res.status()} ${fn}`);
-    if (!/rss-aggregator|fetchNews|generatedContent/.test(fn)) return;
+    if (!/rss-aggregator|fetchNews|generatedContent|sectionFeed/.test(fn)) return;
     try {
       const body = await res.json();
       const arr = Array.isArray(body) ? body : body.data || body.items || body.articles || [];

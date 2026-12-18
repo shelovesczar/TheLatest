@@ -168,3 +168,16 @@ describe('building a section', () => {
     expect(result.data.map((i) => i.title)).toEqual(['fresh']);
   });
 });
+
+describe('degraded builds', () => {
+  const { isDegraded } = _test;
+  it('flags a build where most feeds timed out', () => {
+    expect(isDegraded({ count: 3, stats: { feeds: 28, timedOut: 24 } }, null)).toBe(true);
+  });
+  it('flags a build much thinner than the saved copy', () => {
+    expect(isDegraded({ count: 5, stats: { feeds: 20, timedOut: 0 } }, { count: 20 })).toBe(true);
+  });
+  it('accepts a normal build', () => {
+    expect(isDegraded({ count: 18, stats: { feeds: 20, timedOut: 2 } }, { count: 20 })).toBe(false);
+  });
+});

@@ -77,7 +77,7 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://www.reddit.com https://api.openai.com https://api.perplexity.ai; frame-src https://www.youtube.com; media-src 'self' https:"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://www.reddit.com https://api.openai.com https://api.perplexity.ai; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self' https:"
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
@@ -92,7 +92,7 @@
 [[headers]]
   for = "/index.html"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://www.reddit.com https://api.openai.com https://api.perplexity.ai; frame-src https://www.youtube.com; media-src 'self' https:"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://www.reddit.com https://api.openai.com https://api.perplexity.ai; frame-src https://www.youtube-nocookie.com https://www.youtube.com; media-src 'self' https:"
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
@@ -134,6 +134,15 @@
 [[redirects]]
   from = "/@fs/*"
   to = "/@fs/:splat"
+  status = 200
+
+# Build files that don't exist (an old build's hashed page files, asked for
+# by a tab opened before a deploy) must 404, not fall through to index.html:
+# a browser can't run HTML as a script, and the app reloads on that failure
+# (vite:preloadError in src/main.jsx).
+[[redirects]]
+  from = "/assets/*"
+  to = "/assets/:splat"
   status = 200
 
 [[redirects]]

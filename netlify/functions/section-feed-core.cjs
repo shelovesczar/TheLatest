@@ -40,6 +40,10 @@ const PERSISTED_FRESH_MS = 75 * 60 * 1000;
 const PERSISTED_STALE_MS = 48 * 60 * 60 * 1000;
 const FEED_CACHE_TTL_MS = 15 * 60 * 1000;
 const DEFAULT_DEADLINE_MS = 8000;
+// A degraded build (see isDegraded) is only kept in memory this long.
+const DEGRADED_TTL_MS = 2 * 60 * 1000;
+// A new build with less than this share of the saved copy's items is degraded.
+const KEEP_SAVED_SHARE = 0.6;
 const ITEMS_PER_FEED = 15;
 
 const LIMITS = { news: 20, opinions: 12, videos: 12, podcasts: 12 };
@@ -364,6 +368,13 @@ const ageMs = (payload) => Date.now() - (Date.parse(payload?.timestamp || "") ||
  * The served payload for one section and content type.
  * options.forceRefresh: rebuild even if a saved copy is fresh (warm job).
  */
+function isDegraded(built, saved) {
+  const { feeds = 0, timedOut = 0 } = built.stats || {};
+  if (feeds > 0 && timedOut > feeds / 2) return true;
+  if (saved && saved.count > 0 && built.count < Math.ceil(saved.count * KEEP_SAVED_SHARE)) return true;
+  return false;
+}
+
 async function getSectionFeed(slug, type, options = {}) {
   const section = getSection(slug);
   if (!section) return { section: slug, type, data: [], count: 0, error: "unknown-section" };
@@ -374,7 +385,8 @@ async function getSectionFeed(slug, type, options = {}) {
 
   if (!forceRefresh) {
     const memory = memoryCache.get(key);
-    if (memory && Date.now() - memory.timestamp < MEMORY_TTL_MS) {
+    const memoryTtl = memory?.payload?.degraded ? DEGRADED_TTL_MS : MEMORY_TTL_MS;
+    if (memory && Date.now() - memory.timestamp < memoryTtl) {
       return { ...refreshSaved(memory.payload, section), cached: true };
     }
   }
@@ -383,7 +395,15 @@ async function getSectionFeed(slug, type, options = {}) {
 
   const work = (async () => {
     const saved = await readPersisted(section.slug, type);
-    if (!forceRefresh && saved && ageMs(saved) < PERSISTED_FRESH_MS && (saved.data || []).length > 0) {
+    // A degraded copy (most feeds timed out) is served but never counts as
+    // fresh, so the next request or warm-up rebuilds it.
+    if (
+      !forceRefresh &&
+      saved &&
+      !saved.degraded &&
+      ageMs(saved) < PERSISTED_FRESH_MS &&
+      (saved.data || []).length > 0
+    ) {
       memoryCache.set(key, { timestamp: Date.now(), payload: saved });
       return { ...refreshSaved(saved, section), cached: true, persisted: true };
     }
@@ -397,12 +417,17 @@ async function getSectionFeed(slug, type, options = {}) {
 
     const savedUsable = saved && ageMs(saved) < PERSISTED_STALE_MS ? refreshSaved(saved, section) : null;
 
-    // Keep the saved copy if the new build came back thinner (feeds timed
-    // out or failed) — the last good copy beats a half-empty section.
-    if (built && built.count > 0 && (!savedUsable || built.count >= Math.min(savedUsable.count, 3))) {
-      memoryCache.set(key, { timestamp: Date.now(), payload: built });
-      await writePersisted(section.slug, type, built);
-      return built;
+    // Keep the saved copy if the new build is degraded: most of its feeds
+    // timed out, or it has much less than the saved copy. The last good copy
+    // beats a half-empty section (12/17/2026: Books and Football were
+    // replaced by 2-3 item builds when 13 of 15 and 24 of 28 feeds timed out).
+    if (built && built.count > 0) {
+      built.degraded = isDegraded(built, savedUsable);
+      if (!built.degraded || !savedUsable || savedUsable.count === 0) {
+        memoryCache.set(key, { timestamp: Date.now(), payload: built });
+        await writePersisted(section.slug, type, built);
+        return built;
+      }
     }
     if (savedUsable && savedUsable.count > 0) {
       memoryCache.set(key, { timestamp: Date.now(), payload: saved });
@@ -420,5 +445,5 @@ module.exports = {
   getSectionFeed,
   buildKeywordMatcher,
   planFeeds,
-  _test: { buildSection, refreshSaved, baseCatalogs, memoryCache, feedCache },
+  _test: { buildSection, refreshSaved, baseCatalogs, memoryCache, feedCache, isDegraded },
 };

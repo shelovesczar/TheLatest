@@ -1,0 +1,66 @@
+
+######## pass3.json
+page            hl out topOutlet(of10)          maxAge  badImg thum audio  op so vi po  order  issues
+home             8   5 New York Post 2               0.1      0    1     0  3  3  3  3  ok    
+top-stories     10   5 New York Post 3               0.0      0    0     0  3  3  3  3  ok    
+politics        10   2 Axios 9                       0.6      2    0     0  3  3  3  3  ok    
+tech            10   4 The Verge 4                   1.4      2    2     0  3  3  3  3  ok    
+business        10   1 Fastcompany 10                1.2      0    0     0  3  3  3  3  ok    
+sports          10   8 Sports 3                      1.0      0    0     0  3  3  3  3  ok    
+entertainment   10   4 The Guardian 3                1.5      0    1     0  3  3  3  3  ok    
+lifestyle       10   7 Wcvb 2                        1.9      0    0     0  3  3  3  3  ok    
+world-news      10   6 South China Morning Post 3    0.1      0    1     0  3  3  3  3  ok    
+media-industry  10   5 Mediaite 3                    0.6      2    4     0  3  3  3  3  ok    
+us-news          5   5 South China Morning Post 1    0.0      0    0     0  3  3  3  3  ok    
+trump            9   6 The Guardian 2                0.1      0    0     0  3  3  3  3  ok    
+congress         5   4 CBS News Politics 2           0.1      0    0     0  3  3  3  3  ok    
+supreme-court    6   6 The Guardian 1                0.2      0    2     0  3  3  3  3  ok    
+elections       10   6 Washington Examiner 2         0.3      0    1     0  3  3  3  3  ok    
+technology      10   9 New York Post 2               0.1      0    1     0  3  3  3  3  ok    
+polls            3   2 Fox News Politics 2           0.2      0    0     0  3  3  3  3  ok    
+ai              10   8 The Register 3                0.1      0    2     0  3  3  3  3  ok    
+cybersecurity    0   0 -                               ?      0    0     0  -  -  -  -  DIFF  BLANK; NAV:page.goto: Timeout 45000ms exceeded.
+Call log:
+[2m  - navigating to "https://the-latest-demo.netlify.app/topic/cybersec
+gadgets         10   6 MacRumors 3                   0.2      1    0     0  3  3  3  3  ok    
+gaming          10   7 Kotaku 3                      0.2      1    0     0  3  3  3  3  ok    
+economy         10   9 Bloomberg 2                   0.4      0    4     0  3  3  3  3  ok    
+markets         10   6 Bloomberg 3                   0.2      0    5     0  3  3  3  3  ok    
+companies       10   5 Bloomberg 3                   0.2      2    6     0  3  3  3  3  ok    
+ceos            10   8 Fastcompany 2                 0.6      0    2     0  3  3  3  3  ok    
+deals           10   5 Seeking Alpha M&A 3           1.3      0    7     0  3  3  3  3  ok    
+football         3   2 CBS Sports NFL 2              0.2      0    0     0  3  3  3  3  ok    
+soccer          10   7 World Soccer Talk 3           0.1      0    0     0  3  3  3  3  ok    
+basketball      10   6 Sports 3                      0.1      1    2     0  3  3  3  3  ok    
+baseball        10   8 Sports 2                      0.1      0    0     0  3  3  3  3  ok    
+tennis          10   4 Yahoo Sports Tennis 3         1.8      0    4     0  3  3  3  3  ok    
+golf            10   6 Yahoo Sports Golf 3           0.5      0    0     0  3  3  3  3  ok    
+tv              10   7 The Hollywood Reporter TV     0.2      2    6     0  3  3  3  3  ok    
+movies          10   7 Deadline Film 2               0.1      0    1     0  3  3  3  3  ok    
+music           10   7 Billboard 3                   0.2      0    4     0  3  3  3  3  ok    
+books            2   1 Newyorker 2                   3.7      0    0     0  3  3  3  3  ok    
+celebrities     10   8 Just Jared 3                  0.1      1    3     0  3  3  3  3  ok    
+streaming       10   6 Collider 3                    0.2      2    3     0  3  3  3  3  ok    
+cars            10  10 Wlky 1                        0.1      0    0     0  3  3  3  3  ok    
+travel          10   5 Simple Flying 3               0.6      0    1     0  3  3  3  3  ok    
+fashion         10  10 Theimpression 1               0.3      1    2     0  3  3  3  3  ok    
+food-drink      10   8 Bonappetit 2                  0.6      0    0     0  3  3  3  3  ok    
+home-garden     10   7 House Beautiful 2             0.8      0    2     0  3  3  3  3  ok    
+family           2   1 NYT Parenting 2               0.5      0    2     0  3  3  3  3  ok    
+
+-- blank pages: cybersecurity
+-- empty sections:
+-- function errors:
+-- fewer than 10 headlines: home(8), us-news(5), trump(9), congress(5), supreme-court(6), polls(3), cybersecurity(0), football(3), books(2), family(2)
+-- fewer than 4 outlets: politics(2), business(1), polls(2), cybersecurity(0), football(2), books(1), family(1)
+-- one outlet >3 of 10:
+   politics: Axios 9/10
+   tech: The Verge 4/10
+   business: Fastcompany 10/10
+-- headlines older than 3 days:
+   books: 4d (Newyorker 4d)
+-- section order differs:
+   cybersecurity: 
+-- all images: 4/615 not loaded; 0 empty alt; 388 %2F urls
+-- HTML entities in titles: none
+-- ad/promo links: none

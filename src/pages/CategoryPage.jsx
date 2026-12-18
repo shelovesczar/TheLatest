@@ -279,7 +279,15 @@ function CategoryPage({ category }) {
       const toSection = (value, count) =>
         dedupeContentItems(keepInCategory(Array.isArray(value) ? value : [])).slice(0, count)
 
-      const newsPromise = fetchRSSNews(rssCategory)
+      // Headlines come from the category's curated section feed: on-topic,
+      // no more than 3 of 10 from one outlet. The older feed plus the strict
+      // client keyword filter is only a fallback, because that filter let one
+      // outlet take over (Fast Company had 10 of 10 on Business, 12/17/2026).
+      const newsPromise = fetchSectionFeed(category || 'top-stories', 'news').then((items) =>
+        items.length >= SECTION_ITEM_COUNT
+          ? { curated: true, items }
+          : Promise.resolve(fetchRSSNews(rssCategory)).then((fallback) => ({ curated: false, items: fallback }))
+      )
       const clusterPromise = isPoliticalCategory
         ? fetchStoryClusters({ type: 'news', category: 'politics', limit: 8 })
         : Promise.resolve([])
@@ -294,8 +302,12 @@ function CategoryPage({ category }) {
           if (clusterResult.status === 'rejected') {
             console.error('[CategoryPage] Cluster fetch failed:', clusterResult.reason?.message || clusterResult.reason)
           }
-          const allNews = newsResult.status === 'fulfilled' ? newsResult.value : []
-          setCategoryNews(toSection(allNews, 15))
+          const news = newsResult.status === 'fulfilled' ? newsResult.value : { curated: false, items: [] }
+          setCategoryNews(
+            news.curated
+              ? dedupeContentItems(news.items).slice(0, 15)
+              : toSection(news.items, 15)
+          )
           setStoryClusters(
             clusterResult.status === 'fulfilled' && Array.isArray(clusterResult.value)
               ? clusterResult.value

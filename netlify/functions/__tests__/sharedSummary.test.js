@@ -48,3 +48,21 @@ describe('summary history', () => {
     expect(_test.mergeHistoryEntries(many, entry(0), now)).toHaveLength(168);
   });
 });
+
+describe('sub-page summaries', () => {
+  // A category request for a menu page must build both the Claude prompt and
+  // the editorial fallback; this broke on the live site on 12/17/2026.
+  const { buildSummaryPrompt, buildEditorialSummaryFromItems, sectionLabel } = _test;
+  const items = [{ title: 'House votes to override the veto', source: 'The Hill', link: 'https://thehill.com/a' }];
+
+  it('names menu pages by their menu label', () => {
+    expect(sectionLabel('food-drink')).toBe('Food & Drink');
+    expect(sectionLabel('congress')).toBe('Congress');
+    expect(sectionLabel('not-a-menu-page')).toBe('Not A Menu Page');
+  });
+
+  it('builds the prompt and the fallback for a sub-page', () => {
+    expect(JSON.stringify(buildSummaryPrompt('', 'food-drink', items))).toContain('Food & Drink');
+    expect(JSON.stringify(buildEditorialSummaryFromItems({ category: 'congress' }, items))).toContain('House votes');
+  });
+});
