@@ -867,7 +867,7 @@ VALIDATION COMPLETED (section H, 12/17/2026)
 - eslint on the changed files: clean.
 - npm run build: clean, 245 route shells prerendered.
 
-I. LIVE-SITE CHECK AFTER DEPLOYING e99aac0 (12/17/2026, 19:00 - 19:25 Pacific, not yet committed)
+I. LIVE-SITE CHECK AFTER DEPLOYING e99aac0 (12/17/2026, 19:00 - 19:25 Pacific, committed in d6f8119 at 19:29)
 Commit e99aac0 (sections G and H) went live. A Playwright audit loaded all 44 menu pages plus the home page on https://the-latest-demo.netlify.app, three at a time like Jeff's test (results/pass3.json and pass3-report.txt, 12/17 19:21).
 
 1. WHAT THE LIVE AUDIT CONFIRMED
@@ -905,7 +905,50 @@ VALIDATION COMPLETED (section I, 12/17/2026)
 - npm run build: clean, 245 route shells prerendered.
 - After deploying, re-run scripts/prod-audit.mjs and check a sub-page summary, e.g. /.netlify/functions/sharedSummary?category=congress.
 
-E. STILL MISSING (as of 12/17/2026, updated after section I)
+J. SITE SPEED CHECK AND FIXES (12/17/2026, 19:33 - 19:43 Pacific, not yet committed)
+Request: test the speed of https://the-latest-demo.netlify.app, say whether it is fast or slow, and improve it.
+
+MEASURED ON THE LIVE SITE (Lighthouse 13.9.0, 19:33 - 19:35 Pacific; Lighthouse's mobile test simulates a mid-range phone on slow 4G)
+Page / device       Score  FCP   LCP   TBT      CLS    Page weight
+Home / mobile        71    0.9s  2.8s  1135ms   0.066  1635KB
+Home / desktop       82    0.3s  1.3s   177ms   0.188  2909KB
+Sports / mobile      74    0.9s  3.1s   778ms   0.073   920KB
+Sports / desktop     86    0.3s  0.8s    91ms   0.247  1395KB
+Congress / mobile    71    1.0s  3.2s  1010ms   0.000   666KB
+Congress / desktop   87    0.3s  0.8s    71ms   0.233  1590KB
+Verdict: desktop is fast apart from layout shift (CLS 0.19 - 0.25; "good" is 0.1 or less). Mobile is middling: first paint is fast and server response is about 0.26s, but the largest image (LCP 2.8 - 3.2s; "good" is 2.5s or less) and main-thread work (TBT about 1s; "good" is 200ms or less) need work.
+Causes found:
+- Every card image was requested from the image proxy at 1600px and quality 90, whatever its display size (one NYT photo was 650KB). Lighthouse estimated 1.1 - 2.4MB of avoidable image bytes per page.
+- The footer rendered high on the page and was pushed down as sections loaded (layout shift of 0.19 - 0.23 on desktop).
+- The first card image was lazy-loaded even though it is usually the largest element on screen.
+
+CHANGES MADE
+- src/utils/imageUtils.js: card images now come with a responsive srcset (320, 480, 640, 960, 1280px) and a sizes hint, so the browser picks the right size; the default width is now 960 and quality 80. On a load error the srcset is removed so the fallback image shows. New "priority" option loads an image at once with high fetch priority.
+- src/components/sections/TopStories.jsx: the first Top Stories card uses priority.
+- src/components/sections/TopStoriesFeed.jsx: thumbnails ask for about 160px.
+- src/App.jsx and src/App.css: the routes sit in a .route-content wrapper with min-height 100vh, so the footer starts below the fold and doesn't jump.
+
+RESULTS (local build with the live server functions, Playwright, 19:43 Pacific; image bytes and CLS, not a Lighthouse score)
+- Image bytes: home desktop 5181KB -> 401KB; Sports desktop 4090KB -> 279KB; Congress desktop 2223KB -> 633KB; home mobile 2712KB -> 223KB; Sports mobile 1974KB -> 646KB; Congress mobile 1771KB -> 712KB.
+- Desktop layout shift: 0.239 -> 0.054 (home), 0.246 -> 0.020 (Sports), 0.233 -> 0.008 (Congress). Mobile is unchanged (0.000 - 0.073, already "good").
+- Spot check of four photos at the old and new sizes: 1138KB at 1600px/q90 against 97KB at 480px/q80.
+- LCP also fell in this run, but it was measured on a fast connection from a local server, so confirm with Lighthouse after deploying.
+
+ARTIFACTS USED (Pacific time, from file timestamps)
+- results/lighthouse-2026-12-17/home-mobile.json 19:35, home-desktop.json 19:33, sports-mobile.json 19:34, sports-desktop.json 19:34, congress-mobile.json 19:34, congress-desktop.json 19:35 (live site, before the fixes).
+- scripts/speed-compare.mjs 19:41 (live against the local build, desktop and mobile); results/speed-compare.txt 19:43.
+- Repository files changed (last written): TopStoriesFeed.jsx 19:36; App.jsx 19:38; App.css 19:38; imageUtils.js 19:40; TopStories.jsx 19:40.
+
+VALIDATION COMPLETED (section J, 12/17/2026)
+- npm test: 211 tests passing across 26 files.
+- npm run lint: clean apart from the earlier TopicPage.jsx warning.
+- npm run build: clean, 245 route shells prerendered.
+
+NOT DONE (see item 25)
+- Mobile main-thread work (about 1s of TBT) is mostly page rendering and style work, not one big library: the main bundle is 366KB (115KB compressed) and is mostly React, the router and axios.
+- The article page hero still asks for 1400px at quality 90 (ArticleReader.jsx); that is reasonable for a full-width hero but could use srcset too.
+
+E. STILL MISSING (as of 12/17/2026, updated after section J)
 Items marked "carried over" come from earlier entries and were not re-checked this pass.
 1. COMMIT AND DEPLOY: sections C, D and F need to be pushed and deployed before they are live. After deploying, run: npm run smoke:netlify-preview -- <live URL>
 2. DOMAIN MISMATCH: .env.example and the fallback in src/utils/seoMetadata.js use https://thelatest.com, while index.html, the sitemap, robots.txt and the prerender script use https://thelatest.news. The live site reads its address from the browser so it works today, but the real domain should be decided and used everywhere.
@@ -924,10 +967,11 @@ Items marked "carried over" come from earlier entries and were not re-checked th
 15. FAKE SOCIAL FALLBACK: if the social feed fails, the Social page falls back to made-up posts with placeholder links (src/socialMediaPosts.js). It should show an empty state instead.
 16. UNUSED RSS.APP FEED: Facebook Politico (stale since July 2025) sits in the RSS.app account unused; delete it or revisit later.
 17. PRODUCTION BLOB WRITE FROM A LOCAL TEST: local runs with --env-file=.env use the live Netlify Blobs credentials. One test run wrote the current Tech summary and one Tech "Earlier briefings" entry to production. Both are real, on-topic summaries; delete the history entry if the history should start empty. Check for NETLIFY_BLOBS_* before running local tests against .env.
-18. DEPLOY SECTION I: sections G and H are live (commit e99aac0). Section I (summary fix, degraded-build rule, category headlines, deploy reload) still needs committing and deploying; then re-run scripts/prod-audit.mjs.
+18. DEPLOY SECTIONS I AND J: section I is committed (d6f8119, 19:29). Confirm it is deployed, then re-run scripts/prod-audit.mjs. Section J (speed) still needs committing and deploying; then re-run Lighthouse on the same three pages and compare with results/lighthouse-2026-12-17.
 19. THIN SECTIONS: done in section H. Smallest left (12/17 18:32 run): Opinions on Companies and Food & Drink (4), Videos on Deals (4), Podcasts on Elections and TV (4), all from 3+ outlets. Golf social is still only 4 small Bluesky accounts; golf X or Instagram accounts through RSS.app would help.
 20. SOURCES TO RETRY OR ADD BY HAND: done in section H. Still blocked: the Guardian (403) and ESPN (bot challenge). Good Authority returned 403 to the site's feed reader after passing the check, and Remodelista sometimes times out; watch both.
 21. OLD FEEDS IN RSS_FEEDS: done in section H (17 replaced, 38 removed, 249 of 255 working). Re-check Newsmax, CBC and Public Books, which timed out; if they keep failing, remove them.
 22. HOME PAGE SECTION ORDER: done in section H.
 23. PODCAST AGE RULE: done in section H (3 days, extended to 7 when a page would have fewer than 4 episodes). Tell Jeff, since it differs slightly from his list.
 24. CLAUDE COST: the summary warm-up adds about 24 Claude calls an hour (SECTION_SUMMARIES_PER_RUN, default 4 per run).
+25. MOBILE SPEED: after section J, the remaining mobile cost is about 1s of main-thread work while cards render. Options: render fewer cards before the first scroll, trim the CSS for unused page styles, and give the article hero a srcset. Re-measure with Lighthouse first.

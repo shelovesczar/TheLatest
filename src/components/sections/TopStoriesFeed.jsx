@@ -401,7 +401,7 @@ function FeedItem({
           {excerpt ? <p className="tsf-excerpt">{excerpt}</p> : null}
           {story.image ? (
             <div className="tsf-media">
-              <img {...getImageProps(story.image, story.title, "news")} />
+              <img {...getImageProps(story.image, story.title, "news", { sizes: "160px" })} />
             </div>
           ) : null}
           <div className="tsf-actions">

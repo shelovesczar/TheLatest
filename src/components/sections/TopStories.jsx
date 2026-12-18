@@ -601,7 +601,7 @@ function TopStories({
                     >
                       <div className="card-thumb">
                         <img
-                          {...getImageProps(story.image, story.title, "news")}
+                          {...getImageProps(story.image, story.title, "news", { priority: index === 0 })}
                         />
                       </div>
                       <div className="card-body-inner">

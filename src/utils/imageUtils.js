@@ -123,6 +123,12 @@ export function getLocalFallback(category = 'general') {
  */
 export function handleImageError(event, category = 'general') {
   const img = event.target;
+  // A responsive image keeps loading from srcset even after src changes, so
+  // drop it before falling back.
+  if (img?.hasAttribute?.('srcset')) {
+    img.removeAttribute('srcset');
+    img.removeAttribute('sizes');
+  }
   const seedText = img?.dataset?.fallbackSeed || img?.alt || '';
 
   // Prevent infinite loop
@@ -263,8 +269,27 @@ export function preloadImage(url) {
  *   sharpen — whether to apply proxy sharpening (default true)
  * @returns {object} Props object for img element
  */
+// Widths offered to the browser for proxied images, and the default hint for
+// how wide a card image displays. Before 12/17/2026 every card asked for a
+// single 1600px, quality-90 image (Lighthouse: 1-2.4 MB extra per page).
+const CARD_IMAGE_WIDTHS = [320, 480, 640, 960, 1280];
+const DEFAULT_CARD_SIZES = '(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 480px';
+const DEFAULT_CARD_QUALITY = 80;
+
 export function getImageProps(src, alt = '', category = 'general', opts = {}) {
-  const proxied = getSafeImageSrc(src, category, opts);
+  const quality = Number.isFinite(opts.quality) ? opts.quality : DEFAULT_CARD_QUALITY;
+  const width = Number.isFinite(opts.width) ? opts.width : 960;
+  const proxied = getSafeImageSrc(src, category, { ...opts, width, quality });
+  const isProxied = typeof proxied === 'string' && proxied.startsWith('https://images.weserv.nl/');
+  const responsive =
+    isProxied && opts.responsive !== false
+      ? {
+          srcSet: CARD_IMAGE_WIDTHS.map(
+            (w) => `${processImageUrl(src, { width: w, quality, sharpen: opts.sharpen ?? true })} ${w}w`,
+          ).join(', '),
+          sizes: opts.sizes || DEFAULT_CARD_SIZES,
+        }
+      : {};
   // Store the raw original URL so handleImageError can fall back to it
   // if the proxy (weserv.nl) is blocked by the image's CDN.
   const original = (src && src !== proxied) ? src : undefined;
@@ -273,9 +298,13 @@ export function getImageProps(src, alt = '', category = 'general', opts = {}) {
     alt: alt || 'Content image',
     'data-fallback-seed': alt || '',
     ...(original ? { 'data-original-src': original } : {}),
+    ...responsive,
     onError: (e) => handleImageError(e, category),
-    loading: 'lazy',
-    decoding: 'async',
+    // priority: the first card above the fold is usually the page's largest
+    // paint (LCP), so it loads at once instead of lazily.
+    ...(opts.priority
+      ? { loading: 'eager', fetchPriority: 'high' }
+      : { loading: 'lazy', decoding: 'async' }),
   };
 }
 

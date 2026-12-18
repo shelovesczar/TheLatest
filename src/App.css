@@ -517,6 +517,12 @@ body {
 }
 
 /* ============== Shared Page Body Structure ============== */
+/* Reserve the viewport for page content so the footer does not jump
+   up and then down while sections load (desktop CLS ~0.2). */
+.route-content {
+  min-height: 100vh;
+}
+
 .page-body {
   max-width: 1100px;
   margin: 0 auto;

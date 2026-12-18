@@ -237,6 +237,8 @@ function App() {
                 breakingNews={breakingNews}
               />
 
+              {/* min-height keeps the footer below the fold while sections load (CLS) */}
+              <div className="route-content">
               <ErrorBoundary>
                 <Suspense fallback={<RouteLoader />}>
                   <Routes>
@@ -386,6 +388,7 @@ function App() {
                   </Routes>
                 </Suspense>
               </ErrorBoundary>
+              </div>
 
               <BottomDock />
               <CookieConsentBanner />

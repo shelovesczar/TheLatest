@@ -1,0 +1,12 @@
+desktop /                 live  CLS 0.239  LCP 5296ms  images 17 = 5181KB  srcset 0/17
+desktop /                 new   CLS 0.054  LCP 1212ms  images 17 = 401KB  srcset 15/17
+desktop /category/sports  live  CLS 0.246  LCP 1688ms  images 14 = 4090KB  srcset 0/14
+desktop /category/sports  new   CLS 0.020  LCP 1564ms  images 11 = 279KB  srcset 10/14
+desktop /topic/congress   live  CLS 0.233  LCP 1952ms  images 17 = 2223KB  srcset 0/15
+desktop /topic/congress   new   CLS 0.008  LCP 1336ms  images 15 = 633KB  srcset 9/15
+mobile  /                 live  CLS 0.066  LCP 1676ms  images 9 = 2712KB  srcset 0/17
+mobile  /                 new   CLS 0.066  LCP 756ms  images 9 = 223KB  srcset 15/17
+mobile  /category/sports  live  CLS 0.073  LCP 1616ms  images 9 = 1974KB  srcset 0/14
+mobile  /category/sports  new   CLS 0.073  LCP 880ms  images 8 = 646KB  srcset 11/14
+mobile  /topic/congress   live  CLS 0.000  LCP 1184ms  images 14 = 1771KB  srcset 0/15
+mobile  /topic/congress   new   CLS 0.000  LCP 584ms  images 11 = 712KB  srcset 9/15
