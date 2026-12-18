@@ -22,6 +22,16 @@
 [functions."warmContent"]
   schedule = "@hourly"
 
+# Refreshes the saved headlines/opinions/videos/podcasts for every menu
+# category and sub-page, a few sections per run (see warmSections.cjs).
+[functions."warmSections"]
+  schedule = "*/10 * * * *"
+
+# Writes Claude's AI briefing for menu categories and sub-pages ahead of
+# visitors (see warmSectionSummaries.cjs). Offset 5 minutes from warmSections.
+[functions."warmSectionSummaries"]
+  schedule = "5,15,25,35,45,55 * * * *"
+
 [[plugins]]
   package = "@netlify/plugin-functions-install-core"
 

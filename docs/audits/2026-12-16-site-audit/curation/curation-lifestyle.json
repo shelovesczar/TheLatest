@@ -1,0 +1,1091 @@
+{
+  "lifestyle": {
+    "keywords": [
+      "wellness",
+      "health",
+      "fitness",
+      "nutrition",
+      "sleep",
+      "mental health",
+      "exercise",
+      "diet",
+      "longevity",
+      "mindfulness",
+      "meditation",
+      "stress",
+      "anxiety",
+      "yoga",
+      "running",
+      "self-care",
+      "healthy eating",
+      "well-being",
+      "happiness",
+      "habits"
+    ],
+    "news": [
+      {
+        "source": "NYT Well",
+        "url": "https://www.nytimes.com/svc/collections/v1/publish/https://www.nytimes.com/section/well/rss.xml"
+      },
+      {
+        "source": "NPR Your Health",
+        "url": "https://feeds.npr.org/1066/rss.xml"
+      },
+      {
+        "source": "Outside",
+        "url": "https://www.outsideonline.com/feed/?scope=anon"
+      },
+      {
+        "source": "ScienceDaily Health",
+        "url": "https://www.sciencedaily.com/rss/health_medicine.xml"
+      },
+      {
+        "source": "mindbodygreen",
+        "url": "https://www.mindbodygreen.com/rss/feed.xml"
+      },
+      {
+        "source": "Yoga Journal",
+        "url": "https://www.yogajournal.com/feed/"
+      },
+      {
+        "source": "BBC Future",
+        "url": "https://www.bbc.com/future/feed.rss"
+      },
+      {
+        "source": "Greater Good (UC Berkeley)",
+        "url": "https://greatergood.berkeley.edu/rss"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "The Atlantic Health",
+        "url": "https://www.theatlantic.com/feed/channel/health/"
+      },
+      {
+        "source": "Psyche",
+        "url": "https://psyche.co/feed"
+      },
+      {
+        "source": "Your Local Epidemiologist",
+        "url": "https://yourlocalepidemiologist.substack.com/feed"
+      },
+      {
+        "source": "The Conversation Health",
+        "url": "https://theconversation.com/us/health/articles.atom"
+      }
+    ],
+    "videos": [
+      {
+        "source": "Cleveland Clinic",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxyiSz4m161Z6frOsFxJpgw"
+      },
+      {
+        "source": "Doctor Mike",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0QHWhjbe5fGJEPz3sVb6nw"
+      },
+      {
+        "source": "mindbodygreen",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxAB39SRMVabVZEOKTo6iVA"
+      },
+      {
+        "source": "The School of Life",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7IcJI8PUf5Z3zKxnZvTBog"
+      },
+      {
+        "source": "Andrew Huberman",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2D2CMWXMOVWx7giW1n3LIg"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "Life Kit (NPR)",
+        "url": "https://feeds.npr.org/510338/podcast.xml"
+      },
+      {
+        "source": "Life Kit: Health (NPR)",
+        "url": "https://feeds.npr.org/510340/podcast.xml"
+      },
+      {
+        "source": "10% Happier with Dan Harris",
+        "url": "https://feeds.libsyn.com/570160/rss"
+      },
+      {
+        "source": "Huberman Lab",
+        "url": "https://feeds.megaphone.fm/hubermanlab"
+      },
+      {
+        "source": "ZOE Science & Nutrition",
+        "url": "https://feeds.megaphone.fm/ZOELIMITED9301524082"
+      },
+      {
+        "source": "Feel Better, Live More",
+        "url": "https://feeds.megaphone.fm/feelbetterlivemore"
+      },
+      {
+        "source": "The Happiness Lab",
+        "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/96c5c41e-0bc8-4661-b184-ae32006cd726/d623ef0b-3fee-4c26-b815-ae32006cd739/podcast.rss"
+      },
+      {
+        "source": "Hidden Brain",
+        "url": "https://feeds.simplecast.com/kwWc0lhf"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Outside Magazine",
+        "url": "https://bsky.app/profile/outsidemag.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Your Local Epidemiologist",
+        "url": "https://bsky.app/profile/ylepidemiologist.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Dr. Jen Gunter",
+        "url": "https://bsky.app/profile/drjengunter.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Tara Haelle",
+        "url": "https://bsky.app/profile/tarahaelle.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "KFF Health News",
+        "url": "https://bsky.app/profile/kffhealthnews.org/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "STAT",
+        "url": "https://bsky.app/profile/statnews.com/rss"
+      }
+    ],
+    "gaps": "Men's Health/Women's Health/Prevention feeds are live but dominated by product roundups, so I left them out. KFF Health News and STAT on social lean toward health policy and medicine; Tara Haelle and Dr. Jen Gunter post a lot of personal commentary. The Atlantic Health feed is 6.7 days old, which only passes the 7-day lifestyle allowance."
+  },
+  "cars": {
+    "keywords": [
+      "car",
+      "cars",
+      "automotive",
+      "automaker",
+      "suv",
+      "sedan",
+      "pickup truck",
+      "electric vehicle",
+      "ev",
+      "hybrid",
+      "test drive",
+      "horsepower",
+      "tesla",
+      "toyota",
+      "ford",
+      "bmw",
+      "porsche",
+      "dealership",
+      "recall",
+      "motor",
+      "driving",
+      "charging",
+      "model year",
+      "supercar"
+    ],
+    "news": [
+      {
+        "source": "Car and Driver",
+        "url": "https://www.caranddriver.com/rss/all.xml/"
+      },
+      {
+        "source": "Road & Track",
+        "url": "https://www.roadandtrack.com/rss/all.xml/"
+      },
+      {
+        "source": "The Drive",
+        "url": "https://www.thedrive.com/feed"
+      },
+      {
+        "source": "InsideEVs",
+        "url": "https://insideevs.com/rss/articles/all/"
+      },
+      {
+        "source": "Motor1",
+        "url": "https://www.motor1.com/rss/news/all/"
+      },
+      {
+        "source": "Autocar",
+        "url": "https://www.autocar.co.uk/rss"
+      },
+      {
+        "source": "Carscoops",
+        "url": "https://www.carscoops.com/feed/"
+      },
+      {
+        "source": "Electrek",
+        "url": "https://electrek.co/feed/"
+      },
+      {
+        "source": "Autoweek",
+        "url": "https://www.autoweek.com/rss/all.xml/"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Jalopnik",
+        "url": "https://jalopnik.com/rss"
+      },
+      {
+        "source": "Hagerty Media",
+        "url": "https://www.hagerty.com/media/feed/"
+      },
+      {
+        "source": "The Truth About Cars",
+        "url": "https://www.thetruthaboutcars.com/feed/"
+      }
+    ],
+    "videos": [
+      {
+        "source": "Doug DeMuro",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsqjHFMB_JYTaEnf_vmTNqg"
+      },
+      {
+        "source": "Top Gear",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjOl2AUblVmg2rA_cRgZkFg"
+      },
+      {
+        "source": "savagegeese",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgUvk6jVaf-1uKOqG8XNcaQ"
+      },
+      {
+        "source": "TheStraightPipes",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC86SBFIAgnYL3ll2ZDgmsuA"
+      },
+      {
+        "source": "Out of Spec Reviews",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVRZKu68-4tQIk7_3CJ_wKA"
+      },
+      {
+        "source": "Car and Driver",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOqhTsqySBCBTy571GArcXg"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "The Best of Car Talk (NPR)",
+        "url": "https://feeds.npr.org/510208/podcast.xml"
+      },
+      {
+        "source": "The Smoking Tire",
+        "url": "https://feeds.simplecast.com/c2RzTGta"
+      },
+      {
+        "source": "Autoline After Hours",
+        "url": "https://www.spreaker.com/show/3270298/episodes/feed"
+      },
+      {
+        "source": "Everyday Driver Car Debate",
+        "url": "https://feeds.megaphone.fm/EDLLC3514359520"
+      },
+      {
+        "source": "InsideEVs Plugged-In",
+        "url": "https://audioboom.com/channels/5048390.rss"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Car and Driver",
+        "url": "https://bsky.app/profile/caranddriver.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Road & Track",
+        "url": "https://bsky.app/profile/roadandtrack.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Jalopnik",
+        "url": "https://bsky.app/profile/jalopnik.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Electrek",
+        "url": "https://bsky.app/profile/electrek.co/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Tim Stevens",
+        "url": "https://bsky.app/profile/timstevens.bsky.social/rss"
+      }
+    ],
+    "gaps": "MotorTrend (RSS won't parse; its YouTube and Bluesky feeds are stale), Autoblog (403) and the Top Gear site RSS (404) all failed. Electrek also covers solar and energy, so cap it. Hagerty and Road & Track YouTube were throttled (503) or 8+ days old. Autoweek covers a lot of motorsport. autoweek.bsky.social is the Dutch AutoWeek, so I excluded it."
+  },
+  "travel": {
+    "keywords": [
+      "travel",
+      "traveler",
+      "destination",
+      "vacation",
+      "trip",
+      "itinerary",
+      "hotel",
+      "resort",
+      "airline",
+      "flight",
+      "airport",
+      "cruise",
+      "passport",
+      "tourism",
+      "tourist",
+      "national park",
+      "road trip",
+      "frequent flyer",
+      "lounge",
+      "sightseeing",
+      "backpacking",
+      "points and miles"
+    ],
+    "news": [
+      {
+        "source": "Condé Nast Traveler",
+        "url": "https://www.cntraveler.com/feed/rss"
+      },
+      {
+        "source": "NYT Travel",
+        "url": "https://rss.nytimes.com/services/xml/rss/nyt/Travel.xml"
+      },
+      {
+        "source": "Afar",
+        "url": "https://www.afar.com/rss"
+      },
+      {
+        "source": "The Independent Travel",
+        "url": "https://www.independent.co.uk/travel/rss"
+      },
+      {
+        "source": "The Points Guy",
+        "url": "https://thepointsguy.com/feed/"
+      },
+      {
+        "source": "Thrifty Traveler",
+        "url": "https://thriftytraveler.com/feed/"
+      },
+      {
+        "source": "Skift",
+        "url": "https://skift.com/feed/"
+      },
+      {
+        "source": "Simple Flying",
+        "url": "https://simpleflying.com/feed/"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "View from the Wing (Gary Leff)",
+        "url": "https://viewfromthewing.com/feed/"
+      },
+      {
+        "source": "One Mile at a Time (Ben Schlappig)",
+        "url": "https://onemileatatime.com/feed/"
+      },
+      {
+        "source": "Cranky Flier",
+        "url": "https://crankyflier.com/feed/"
+      },
+      {
+        "source": "Elliott Report (Christopher Elliott)",
+        "url": "https://www.elliott.org/feed/"
+      }
+    ],
+    "videos": [
+      {
+        "source": "Rick Steves' Europe",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCchgIh8Tc4sTmBfnMQ5pDdg"
+      },
+      {
+        "source": "Wolters World",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCFr3sz2t3bDp6Cux08B93KQ"
+      },
+      {
+        "source": "Lonely Planet",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPsil91i8gN0XLIbwl3vqsw"
+      },
+      {
+        "source": "Samuel and Audrey",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnTsUMBOA8E-OHJE-UrFOnA"
+      },
+      {
+        "source": "Noel Philips",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2O6HDtMOZf9FkUAepz9Atg"
+      },
+      {
+        "source": "Drew Binsky",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0Ize0RLIbGdH5x4wI45G-A"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "Travel with Rick Steves",
+        "url": "http://www.ricksteves.com/rss/podcast"
+      },
+      {
+        "source": "Travel with Amateur Traveler",
+        "url": "https://feeds.megaphone.fm/GLSS1857986358"
+      },
+      {
+        "source": "Zero To Travel",
+        "url": "https://feeds.megaphone.fm/ZTTIA6764283121"
+      },
+      {
+        "source": "The Thrifty Traveler Podcast",
+        "url": "https://feeds.simplecast.com/MFk8PVUG"
+      },
+      {
+        "source": "The Maverick Show",
+        "url": "https://feeds.megaphone.fm/SUATE7000048523"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Rick Steves",
+        "url": "https://bsky.app/profile/ricksteves.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "One Mile at a Time (Ben Schlappig)",
+        "url": "https://bsky.app/profile/onemileatatime.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Christopher Elliott",
+        "url": "https://bsky.app/profile/elliottdotorg.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Frommer's",
+        "url": "https://bsky.app/profile/frommers.com/rss"
+      }
+    ],
+    "gaps": "Social has only 4 accounts. The Points Guy, Skift, Simon Calder, Seth Kugel, Thrifty Traveler and Simple Flying are all stale on Bluesky, and CNT/T+L/Afar have no active official accounts. Failed feeds: Travel + Leisure, Lonely Planet news, Guardian travel (403), Fodor's/Frommer's site (403), Rick Steves blog. Cap Skift (industry), Simple Flying (aviation) and The Points Guy (some credit-card content)."
+  },
+  "fashion": {
+    "keywords": [
+      "fashion",
+      "runway",
+      "designer",
+      "couture",
+      "collection",
+      "fashion week",
+      "luxury",
+      "style",
+      "outfit",
+      "menswear",
+      "womenswear",
+      "streetwear",
+      "sneakers",
+      "apparel",
+      "retail",
+      "creative director",
+      "vogue",
+      "met gala",
+      "red carpet",
+      "handbag",
+      "fashion house",
+      "lvmh",
+      "kering"
+    ],
+    "news": [
+      {
+        "source": "Vogue",
+        "url": "https://www.vogue.com/feed/rss"
+      },
+      {
+        "source": "WWD",
+        "url": "https://wwd.com/feed/"
+      },
+      {
+        "source": "Harper's Bazaar",
+        "url": "https://www.harpersbazaar.com/rss/all.xml/"
+      },
+      {
+        "source": "GQ",
+        "url": "https://www.gq.com/feed/rss"
+      },
+      {
+        "source": "Fashionista",
+        "url": "https://fashionista.com/.rss/feed/28e21eb8-20ac-4617-a448-e845081591ca.xml"
+      },
+      {
+        "source": "Glossy",
+        "url": "https://www.glossy.co/feed/"
+      },
+      {
+        "source": "Highsnobiety",
+        "url": "https://www.highsnobiety.com/feed/"
+      },
+      {
+        "source": "Hypebeast",
+        "url": "https://hypebeast.com/feed"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Blackbird Spyplane",
+        "url": "https://blackbirdspyplane.substack.com/feed"
+      },
+      {
+        "source": "NYT Style",
+        "url": "https://rss.nytimes.com/services/xml/rss/nyt/FashionandStyle.xml"
+      },
+      {
+        "source": "The Cut",
+        "url": "https://feeds.feedburner.com/nymag/fashion"
+      },
+      {
+        "source": "Dazed",
+        "url": "https://www.dazeddigital.com/rss"
+      }
+    ],
+    "videos": [
+      {
+        "source": "Vogue",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCRXiA3h1no_PFkb1JCP0yMA"
+      },
+      {
+        "source": "Harper's Bazaar",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCzsF1ghKHeif7AmTNlRYAzQ"
+      },
+      {
+        "source": "ELLE",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCV8Do0nwSrYP7lwPBS4LWpw"
+      },
+      {
+        "source": "The Business of Fashion",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCe1qICvWRDbdH7-Fixvj7Bg"
+      },
+      {
+        "source": "Hypebeast",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmd52DyhaO4E1Cvy4RrHuew"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "The Run-Through with Vogue",
+        "url": "https://feeds.megaphone.fm/CNE5859330496"
+      },
+      {
+        "source": "The Business of Fashion Podcast",
+        "url": "https://feeds.acast.com/public/shows/the-business-of-fashion-podcast"
+      },
+      {
+        "source": "The Debrief (BoF)",
+        "url": "https://feeds.acast.com/public/shows/6355dc01dd5e0e0012da8d8a"
+      },
+      {
+        "source": "The Glossy Podcast",
+        "url": "https://feeds.megaphone.fm/DIGI4036367252"
+      },
+      {
+        "source": "Throwing Fits",
+        "url": "https://rss.libsyn.com/shows/519643/destinations/4460808.xml"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Fashionista",
+        "url": "https://bsky.app/profile/fashionista.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Cut",
+        "url": "https://bsky.app/profile/thecut.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Derek Guy (Die, Workwear!)",
+        "url": "https://bsky.app/profile/dieworkwear.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "InStyle",
+        "url": "https://bsky.app/profile/instyle.com/rss"
+      }
+    ],
+    "gaps": "Social has only 4 accounts. Vogue, WWD, BoF, GQ, Dazed, Hypebeast, The Fashion Law and Rachel Tashjian are stale, empty or missing on Bluesky. Business of Fashion RSS (403), The Cut's site RSS, Guardian fashion (403) and Vogue Business all failed; The Cut works through feedburner. Cap WWD; Vogue/Bazaar/GQ mix in beauty and shopping. I dropped ELLE's site feed because it's mostly celebrity relationship stories. Throwing Fits has some explicit, paywalled preview episodes. Fashion Neurosis failed the English check. Dressed and Wardrobe Crisis are stale."
+  },
+  "food-drink": {
+    "keywords": [
+      "restaurant",
+      "chef",
+      "cooking",
+      "recipe",
+      "cuisine",
+      "dining",
+      "food",
+      "wine",
+      "cocktail",
+      "bartender",
+      "bar",
+      "bakery",
+      "michelin",
+      "menu",
+      "kitchen",
+      "spirits",
+      "beer",
+      "coffee",
+      "food critic",
+      "whiskey",
+      "winery",
+      "culinary"
+    ],
+    "news": [
+      {
+        "source": "Eater",
+        "url": "https://www.eater.com/rss/index.xml"
+      },
+      {
+        "source": "NYT Food",
+        "url": "https://rss.nytimes.com/services/xml/rss/nyt/DiningandWine.xml"
+      },
+      {
+        "source": "Grub Street",
+        "url": "https://feeds.feedburner.com/nymag/grubstreet"
+      },
+      {
+        "source": "Washington Post Food",
+        "url": "https://feeds.washingtonpost.com/rss/lifestyle/food"
+      },
+      {
+        "source": "Wine Enthusiast",
+        "url": "https://www.wineenthusiast.com/feed/"
+      },
+      {
+        "source": "Decanter",
+        "url": "https://www.decanter.com/feed/"
+      },
+      {
+        "source": "VinePair",
+        "url": "https://vinepair.com/feed/"
+      },
+      {
+        "source": "Saveur",
+        "url": "https://www.saveur.com/feed/"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "PUNCH",
+        "url": "https://punchdrink.com/feed/"
+      },
+      {
+        "source": "Vittles",
+        "url": "https://www.vittlesmagazine.com/feed"
+      },
+      {
+        "source": "La Briffe (Ruth Reichl)",
+        "url": "https://ruthreichl.substack.com/feed"
+      }
+    ],
+    "videos": [
+      {
+        "source": "Bon Appétit",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbpMy0Fg74eXXkvxJrtEn3w"
+      },
+      {
+        "source": "Eater",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCRzPUBhXUZHclB7B5bURFXw"
+      },
+      {
+        "source": "J. Kenji López-Alt",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCqqJQ_cXSat0KIAVfIfKkVA"
+      },
+      {
+        "source": "NYT Cooking",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1rIOwTqDuWkFj87HZYRFOg"
+      },
+      {
+        "source": "Food Wishes",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCRIZtPl9nb9RiXc9btSTQNw"
+      },
+      {
+        "source": "Epicurious",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCcjhYlL1WRBjKaJsMH_h7Lg"
+      },
+      {
+        "source": "FOOD & WINE",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKH_4hkRSyUSHDIFMzlGCRA"
+      },
+      {
+        "source": "James Hoffmann",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMb0O2CdPBNi-QqPk5T3gsQ"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "The Splendid Table",
+        "url": "https://feeds.publicradio.org/public_feeds/the-splendid-table"
+      },
+      {
+        "source": "Gastropod",
+        "url": "https://feeds.megaphone.fm/VMP6255701211"
+      },
+      {
+        "source": "The Sporkful",
+        "url": "https://feeds.simplecast.com/n91GPFY5"
+      },
+      {
+        "source": "The Food Programme (BBC)",
+        "url": "https://podcasts.files.bbci.co.uk/b006qnx3.rss"
+      },
+      {
+        "source": "Good Food (KCRW)",
+        "url": "https://feed.cdnstream1.com/zjb/feed/download/4b/e5/cc/4be5cc7b-8528-4b9e-8981-08d89bcff381.xml"
+      },
+      {
+        "source": "Milk Street Radio",
+        "url": "https://rss.pdrl.fm/864d83/publicfeeds.net/f/9135/feed-rss.xml"
+      },
+      {
+        "source": "Radio Cherry Bombe",
+        "url": "https://feeds.simplecast.com/b8n00peG"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Food & Wine",
+        "url": "https://bsky.app/profile/foodandwine.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Serious Eats",
+        "url": "https://bsky.app/profile/serious-eats.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "SAVEUR",
+        "url": "https://bsky.app/profile/saveur.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Helen Rosner (New Yorker)",
+        "url": "https://bsky.app/profile/hels.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Alicia Kennedy",
+        "url": "https://bsky.app/profile/aliciadkennedy.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Eric Asimov (NYT wine)",
+        "url": "https://bsky.app/profile/ericasimov.bsky.social/rss"
+      }
+    ],
+    "gaps": "Opinions are only real food writing: drinks essays (PUNCH), Vittles and Ruth Reichl. La Briffe is 5.6 days old and posts weekly. Alicia Kennedy's Substack RSS was empty. I left Bon Appétit, Tasting Table and Epicurious out of the site feeds because they are recipe and ranking heavy. Serious Eats and Food & Wine site RSS return 404, so they appear only on social. Grub Street's Bluesky account is 7.6 days old, so I excluded it."
+  },
+  "home-garden": {
+    "keywords": [
+      "interior design",
+      "home decor",
+      "renovation",
+      "remodel",
+      "architecture",
+      "architect",
+      "garden",
+      "gardening",
+      "plants",
+      "houseplant",
+      "landscape",
+      "kitchen design",
+      "furniture",
+      "home tour",
+      "decorating",
+      "diy",
+      "real estate",
+      "apartment",
+      "flower",
+      "seeds",
+      "lawn",
+      "design"
+    ],
+    "news": [
+      {
+        "source": "Architectural Digest",
+        "url": "https://www.architecturaldigest.com/feed/rss"
+      },
+      {
+        "source": "Dwell",
+        "url": "https://www.dwell.com/rss"
+      },
+      {
+        "source": "House Beautiful",
+        "url": "https://www.housebeautiful.com/rss/all.xml/"
+      },
+      {
+        "source": "Apartment Therapy",
+        "url": "https://www.apartmenttherapy.com/main.rss"
+      },
+      {
+        "source": "Remodelista",
+        "url": "https://www.remodelista.com/feed/"
+      },
+      {
+        "source": "Gardenista",
+        "url": "https://www.gardenista.com/feed/"
+      },
+      {
+        "source": "Fine Gardening",
+        "url": "https://www.finegardening.com/feed"
+      },
+      {
+        "source": "BBC Gardeners' World Magazine",
+        "url": "https://www.gardenersworld.com/feed/"
+      },
+      {
+        "source": "Veranda",
+        "url": "https://www.veranda.com/rss/all.xml/"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Curbed",
+        "url": "https://feeds.feedburner.com/nymag/curbed"
+      },
+      {
+        "source": "McMansion Hell (Kate Wagner)",
+        "url": "https://mcmansionhell.com/rss"
+      },
+      {
+        "source": "Domino",
+        "url": "https://www.domino.com/feed/"
+      }
+    ],
+    "videos": [
+      {
+        "source": "This Old House",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCUtWNBWbFL9We-cdXkiAuJA"
+      },
+      {
+        "source": "Architectural Digest",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0k238zFx-Z8xFH0sxCrPJg"
+      },
+      {
+        "source": "Dwell",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKdTgHHnrxr4idSp99Yo0fQ"
+      },
+      {
+        "source": "NEVER TOO SMALL",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_zQ777U6YTyatP3P1wi3xw"
+      },
+      {
+        "source": "Garden Answer",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_kg1A_YPAa66hZWq7VPg7Q"
+      },
+      {
+        "source": "Epic Gardening",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSbyncU597LMwb3HhnAI_4w"
+      },
+      {
+        "source": "Home RenoVision DIY",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnorhjQR4zJkT7AVNhu395Q"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "Gardeners' Question Time (BBC)",
+        "url": "https://podcasts.files.bbci.co.uk/b006qp2f.rss"
+      },
+      {
+        "source": "BBC Gardeners' World Magazine Podcast",
+        "url": "https://feeds.megaphone.fm/GLT9636953898"
+      },
+      {
+        "source": "The joe gardener Show",
+        "url": "https://thejoegardenershow.libsyn.com/rss"
+      },
+      {
+        "source": "This Old House Radio Hour",
+        "url": "https://feeds.publicradio.org/public_feeds/this-old-house-radio-hour"
+      },
+      {
+        "source": "Business of Home Podcast",
+        "url": "https://feeds.simplecast.com/FMUd4fE9"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Dwell",
+        "url": "https://bsky.app/profile/dwellmagazine.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Curbed",
+        "url": "https://bsky.app/profile/curbed.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Gardeningwell (Ciaran De Buitlear)",
+        "url": "https://bsky.app/profile/gardeningwell.ie/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Alex Bozikovic (Globe and Mail architecture critic)",
+        "url": "https://bsky.app/profile/alexbozikovic.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Lee Bey (architecture critic)",
+        "url": "https://bsky.app/profile/leebey1.bsky.social/rss"
+      }
+    ],
+    "gaps": "Apartment Therapy mixes in deals/shopping posts, so cap it. AD's site feed includes some shopping lists. Gardeners' World site feed is 6.5 days old (slow topic). This Old House, BHG, Garden Design and Guardian gardens/homes RSS all failed; Garden Rant and A Way to Garden didn't respond. Margaret Roach, Kew and Apartment Therapy are stale on Bluesky. Social leans toward architecture; the two critics post some off-topic personal content."
+  },
+  "family": {
+    "keywords": [
+      "parenting",
+      "parents",
+      "parent",
+      "kids",
+      "children",
+      "child",
+      "toddler",
+      "baby",
+      "pregnancy",
+      "teen",
+      "teenagers",
+      "family",
+      "mom",
+      "dad",
+      "school",
+      "classroom",
+      "students",
+      "teachers",
+      "childcare",
+      "screen time",
+      "adolescent",
+      "postpartum",
+      "education"
+    ],
+    "news": [
+      {
+        "source": "NYT Parenting",
+        "url": "https://www.nytimes.com/svc/collections/v1/publish/https://www.nytimes.com/section/parenting/rss.xml"
+      },
+      {
+        "source": "Motherly",
+        "url": "https://www.mother.ly/feed/"
+      },
+      {
+        "source": "Romper",
+        "url": "https://www.romper.com/rss"
+      },
+      {
+        "source": "The Hechinger Report",
+        "url": "https://hechingerreport.org/feed/"
+      },
+      {
+        "source": "The 74",
+        "url": "https://www.the74million.org/feed/"
+      },
+      {
+        "source": "Chalkbeat",
+        "url": "https://www.chalkbeat.org/arc/outboundfeeds/rss/"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "The Atlantic Family",
+        "url": "https://www.theatlantic.com/feed/channel/family/"
+      },
+      {
+        "source": "ParentData (Emily Oster)",
+        "url": "https://parentdata.org/feed/"
+      },
+      {
+        "source": "After Babel (Jonathan Haidt)",
+        "url": "https://www.afterbabel.com/feed"
+      },
+      {
+        "source": "Let Grow",
+        "url": "https://letgrow.org/feed/"
+      }
+    ],
+    "videos": [
+      {
+        "source": "Good Inside (Dr. Becky)",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQcifo_12x84Uji6h1TVmKg"
+      },
+      {
+        "source": "Emma Hubbard",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCs_CXnifPUvP1zKIpgAYwqw"
+      },
+      {
+        "source": "Common Sense Media",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYJTfZSjqUraGJu_GwCwHpw"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "Good Inside with Dr. Becky",
+        "url": "https://feeds.simplecast.com/Y5N0xWWZ"
+      },
+      {
+        "source": "Respectful Parenting: Janet Lansbury Unruffled",
+        "url": "https://feeds.megaphone.fm/ADL8169230773"
+      },
+      {
+        "source": "Raising Good Humans",
+        "url": "https://feeds.megaphone.fm/RRE8465566885"
+      },
+      {
+        "source": "Calm Parenting Podcast",
+        "url": "https://rss.art19.com/calm-parenting"
+      },
+      {
+        "source": "Parenting Hell",
+        "url": "https://feeds.megaphone.fm/GLT9881106244"
+      },
+      {
+        "source": "Life Kit (NPR)",
+        "url": "https://feeds.npr.org/510338/podcast.xml"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "The Hechinger Report",
+        "url": "https://bsky.app/profile/hechingerreport.org/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Chalkbeat",
+        "url": "https://bsky.app/profile/chalkbeat.org/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The 74",
+        "url": "https://bsky.app/profile/the74.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "EdSurge",
+        "url": "https://bsky.app/profile/edsurge.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Education Week",
+        "url": "https://bsky.app/profile/edweek.org/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Jess Calarco (sociologist, family/parenting)",
+        "url": "https://bsky.app/profile/jessicacalarco.com/rss"
+      }
+    ],
+    "gaps": "Videos have only 3 channels. YouTube kept returning 503 for Big Little Feelings, Child Mind Institute, Parents, What to Expect, Understood, Janet Lansbury and PBS KIDS for Parents, so they're unverified; retry later. Social leans toward education because Parents, Fatherly, Romper, Motherly, Scary Mommy, Emily Oster and Common Sense are stale or missing on Bluesky. Fatherly RSS is 22 days stale. NYT Well/Family RSS is 51 days stale. Parents.com, Today's Parent (403) and Common Sense RSS failed. Romper posts only about 1 item a week, so it's a filler. ParentData is 3.4 days old and Let Grow 6.4 (weekly). Life Kit is shared with lifestyle."
+  }
+}

@@ -2,6 +2,8 @@
 // Browser-side AI supports OpenAI and Perplexity only.
 // Claude runs through server-side Netlify functions.
 
+import { fetchSectionFeed } from "./sectionService";
+import { TOPIC_PAGE_CONFIG } from "../utils/navigationConfig";
 import {
   fetchRSSNews,
   fetchRSSOpinions,
@@ -355,6 +357,13 @@ async function generateEditorialSummary(topic = "", context = {}) {
 
   let pool = [];
   let categoryPool = [];
+
+  // Menu sub-pages ("congress", "food-drink") summarize their own curated
+  // headlines, never the general news feed.
+  if (!normalizedTopic && normalizedCategory && TOPIC_PAGE_CONFIG[normalizedCategory]) {
+    pool = await fetchSectionFeed(normalizedCategory, "news");
+    if (pool.length === 0) return null;
+  }
 
   if (normalizedTopic) {
     pool = await searchRSSContent(normalizedTopic, {

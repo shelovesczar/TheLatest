@@ -1,0 +1,297 @@
+{
+  "business": {
+    "keywords": ["business", "economy", "stocks", "wall street", "earnings", "ceo", "companies", "corporate", "merger", "acquisition", "ipo", "investors", "shares", "revenue", "profit", "federal reserve", "inflation", "tariffs", "s&p 500", "dow jones", "nasdaq", "layoffs", "retail sales"],
+    "news": [
+      {"source": "CNBC Business", "url": "https://www.cnbc.com/id/10001147/device/rss/rss.html", "lean": "center"},
+      {"source": "WSJ US Business", "url": "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness", "lean": "center"},
+      {"source": "Bloomberg", "url": "https://feeds.bloomberg.com/business/news.rss", "lean": "center"},
+      {"source": "NYT Business", "url": "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml", "lean": "left"},
+      {"source": "Fox Business", "url": "https://moxie.foxbusiness.com/google-publisher/latest.xml", "lean": "right"},
+      {"source": "NPR Business", "url": "https://feeds.npr.org/1006/rss.xml", "lean": "left"},
+      {"source": "CBS MoneyWatch", "url": "https://www.cbsnews.com/latest/rss/moneywatch", "lean": "center"},
+      {"source": "ABC News Business", "url": "https://abcnews.go.com/abcnews/moneyheadlines", "lean": "center"},
+      {"source": "Fortune", "url": "https://fortune.com/feed/", "lean": "center"},
+      {"source": "Washington Examiner Business", "url": "https://www.washingtonexaminer.com/tag/business/feed", "lean": "right"}
+    ],
+    "opinions": [
+      {"source": "The Economist Business", "url": "https://www.economist.com/business/rss.xml", "lean": "center"},
+      {"source": "National Review Capital Matters", "url": "https://www.nationalreview.com/capital-matters/feed/", "lean": "right"},
+      {"source": "Stratechery", "url": "https://stratechery.com/feed/", "lean": "center"},
+      {"source": "The Big Picture (Ritholtz)", "url": "https://ritholtz.com/feed/", "lean": "center"},
+      {"source": "Project Syndicate", "url": "https://www.project-syndicate.org/rss", "lean": "center"},
+      {"source": "Noahpinion", "url": "https://www.noahpinion.blog/feed", "lean": "center"}
+    ],
+    "videos": [
+      {"source": "CNBC Television", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrp_UI8XtuYfpiqluWLD7Lw"},
+      {"source": "Bloomberg Television", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCIALMKvObZNtJ6AmdCLP7Lg"},
+      {"source": "Yahoo Finance", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEAZeUIeJs0IjQiqTCdVSIg"},
+      {"source": "Fox Business", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCXoCcu9Rp7NPbTzIvogpZg"},
+      {"source": "The Wall Street Journal", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCK7tptUDHh-RYDsdxO1-5QQ"},
+      {"source": "CNBC", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvJJ_dzjViJCoLf5uKUTwoA"},
+      {"source": "Financial Times", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoUxsWakJucWg46KW5RsvPw"},
+      {"source": "Fortune Magazine", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCP2gdh7HfjgCoi8lO50dA5w"}
+    ],
+    "podcasts": [
+      {"source": "WSJ What's News", "url": "https://video-api.shdsvc.dowjones.io/api/podcasts/the%20wall%20street%20journal%20whats%20news/feed"},
+      {"source": "Marketplace", "url": "https://feeds.publicradio.org/public_feeds/marketplace"},
+      {"source": "Squawk Pod (CNBC)", "url": "https://feeds.simplecast.com/VHAcgaw_"},
+      {"source": "The Journal. (WSJ)", "url": "https://video-api.shdsvc.dowjones.io/api/podcasts/the%20journal/feed"},
+      {"source": "Big Take (Bloomberg)", "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/825d4e29-b616-46f4-afd7-ae2b0013005c/8b1dd624-a026-43e9-8b57-ae2b00130066/podcast.rss"},
+      {"source": "Prof G Markets", "url": "https://feeds.megaphone.fm/profgmarkets"},
+      {"source": "Odd Lots", "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/podcast.rss"}
+    ],
+    "social": [
+      {"platform": "Bluesky", "source": "The Wall Street Journal", "url": "https://bsky.app/profile/wsj.com/rss"},
+      {"platform": "Bluesky", "source": "Bloomberg", "url": "https://bsky.app/profile/bloomberg.com/rss"},
+      {"platform": "Bluesky", "source": "CNBC", "url": "https://bsky.app/profile/cnbc.com/rss"},
+      {"platform": "Bluesky", "source": "Financial Times", "url": "https://bsky.app/profile/financialtimes.com/rss"},
+      {"platform": "Bluesky", "source": "Fortune", "url": "https://bsky.app/profile/fortune.com/rss"},
+      {"platform": "Bluesky", "source": "Business Insider", "url": "https://bsky.app/profile/businessinsider.com/rss"},
+      {"platform": "Bluesky", "source": "Marketplace", "url": "https://bsky.app/profile/marketplace.org/rss"},
+      {"platform": "Bluesky", "source": "The Economist", "url": "https://bsky.app/profile/economist.com/rss"}
+    ],
+    "gaps": "Guardian business RSS is now 403 and WSJ 3_7014 returns 401. Both are in the current RSS_FEEDS, so drop them and use the dowjones.io feeds instead. Forbes /business/feed is mostly sports and entertainment, so it is not recommended. The Bluesky feeds of general outlets (WSJ, Bloomberg, FT) mix in politics, so apply the keyword filter."
+  },
+  "economy": {
+    "keywords": ["economy", "economic", "inflation", "consumer prices", "cpi", "jobs report", "unemployment", "payrolls", "labor market", "federal reserve", "interest rates", "rate hike", "rate cut", "gdp", "recession", "tariffs", "trade deficit", "retail sales", "consumer spending", "wages", "central bank", "economists", "treasury yields", "housing market", "manufacturing"],
+    "news": [
+      {"source": "CNBC Economy", "url": "https://www.cnbc.com/id/20910258/device/rss/rss.html", "lean": "center"},
+      {"source": "WSJ Economy", "url": "https://feeds.content.dowjones.io/public/rss/socialeconomyfeed", "lean": "center"},
+      {"source": "Bloomberg Economics", "url": "https://feeds.bloomberg.com/economics/news.rss", "lean": "center"},
+      {"source": "NYT Economy", "url": "https://rss.nytimes.com/services/xml/rss/nyt/Economy.xml", "lean": "left"},
+      {"source": "NPR Economy", "url": "https://feeds.npr.org/1017/rss.xml", "lean": "left"},
+      {"source": "Fox Business Economy", "url": "https://moxie.foxbusiness.com/google-publisher/economy.xml", "lean": "right"},
+      {"source": "Washington Examiner Economy", "url": "https://www.washingtonexaminer.com/tag/economy/feed", "lean": "right"},
+      {"source": "Investing.com Economic Indicators", "url": "https://www.investing.com/rss/news_95.rss", "lean": "center"}
+    ],
+    "opinions": [
+      {"source": "Calculated Risk", "url": "https://calculatedrisk.substack.com/feed", "lean": "center"},
+      {"source": "Paul Krugman", "url": "https://paulkrugman.substack.com/feed", "lean": "left"},
+      {"source": "Employ America", "url": "https://www.employamerica.org/feed/", "lean": "left"},
+      {"source": "Marginal Revolution", "url": "https://marginalrevolution.com/feed", "lean": "right"},
+      {"source": "National Review Capital Matters", "url": "https://www.nationalreview.com/capital-matters/feed/", "lean": "right"},
+      {"source": "The Economist Finance & Economics", "url": "https://www.economist.com/finance-and-economics/rss.xml", "lean": "center"},
+      {"source": "Conversable Economist", "url": "https://conversableeconomist.com/feed/", "lean": "center"},
+      {"source": "Noahpinion", "url": "https://www.noahpinion.blog/feed", "lean": "center"}
+    ],
+    "videos": [
+      {"source": "NPR's Planet Money", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCwlvY6_2iza-QkE5CIWpIFA"},
+      {"source": "How Money Works", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkCGANrihzExmu9QiqZpPlQ"},
+      {"source": "Patrick Boyle", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCASM0cgfkJxQ1ICmRilfHLw"},
+      {"source": "Bloomberg Television", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCIALMKvObZNtJ6AmdCLP7Lg"},
+      {"source": "Financial Times", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoUxsWakJucWg46KW5RsvPw"},
+      {"source": "Fox Business", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCXoCcu9Rp7NPbTzIvogpZg"},
+      {"source": "CNBC Television", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrp_UI8XtuYfpiqluWLD7Lw"}
+    ],
+    "podcasts": [
+      {"source": "Odd Lots", "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/podcast.rss"},
+      {"source": "Planet Money", "url": "https://feeds.npr.org/510289/podcast.xml"},
+      {"source": "The Indicator from Planet Money", "url": "https://feeds.npr.org/510325/podcast.xml"},
+      {"source": "Marketplace Morning Report", "url": "https://feeds.publicradio.org/public_feeds/marketplace-morning-report"},
+      {"source": "Macro Musings with David Beckworth", "url": "https://rss.libsyn.com/shows/138806/destinations/865793.xml"},
+      {"source": "The Economics Show with Soumaya Keynes (FT)", "url": "https://feeds.acast.com/public/shows/664394a442f6710013618119"},
+      {"source": "EconTalk", "url": "https://feeds.simplecast.com/wgl4xEgL"}
+    ],
+    "social": [
+      {"platform": "Bluesky", "source": "Justin Wolfers", "url": "https://bsky.app/profile/justinwolfers.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Jason Furman", "url": "https://bsky.app/profile/jasonfurman.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Guy Berger", "url": "https://bsky.app/profile/econberger.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Conor Sen", "url": "https://bsky.app/profile/conorsen.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Kyla Scanlon", "url": "https://bsky.app/profile/kyla.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Marketplace", "url": "https://bsky.app/profile/marketplace.org/rss"},
+      {"platform": "Bluesky", "source": "NPR's Planet Money", "url": "https://bsky.app/profile/planetmoney.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "The Economist", "url": "https://bsky.app/profile/economist.com/rss"}
+    ],
+    "gaps": "Reuters and AP have no working economy RSS. Apricitas (52 days), The Overshoot (9 days), Kyla's newsletter (28 days) and Trade Talks (204 days) are stale. The MarketWatch MarketPulse feed has been frozen for about 530 days. Krugman's Bluesky is inactive (117 days), so his Substack is used in opinions instead. Right-leaning opinion is thinner (Marginal Revolution, NR Capital Matters). AEI and Cato are reachable but too broad. Reason times out and Mises returns 403."
+  },
+  "markets": {
+    "keywords": ["stocks", "stock market", "s&p 500", "dow jones", "nasdaq", "wall street", "bond yields", "treasury yields", "treasuries", "commodities", "oil prices", "gold prices", "investors", "rally", "selloff", "bear market", "bull market", "earnings season", "valuation", "etf", "hedge fund", "dollar", "futures", "volatility"],
+    "news": [
+      {"source": "WSJ Markets", "url": "https://feeds.content.dowjones.io/public/rss/RSSMarketsMain", "lean": "center"},
+      {"source": "Bloomberg Markets", "url": "https://feeds.bloomberg.com/markets/news.rss", "lean": "center"},
+      {"source": "CNBC Investing", "url": "https://www.cnbc.com/id/15839069/device/rss/rss.html", "lean": "center"},
+      {"source": "CNBC Finance", "url": "https://www.cnbc.com/id/10000664/device/rss/rss.html", "lean": "center"},
+      {"source": "MarketWatch Bulletins", "url": "https://feeds.content.dowjones.io/public/rss/mw_bulletins", "lean": "center"},
+      {"source": "Fox Business Markets", "url": "https://moxie.foxbusiness.com/google-publisher/markets.xml", "lean": "right"},
+      {"source": "Investing.com Stock Market News", "url": "https://www.investing.com/rss/news_25.rss", "lean": "center"},
+      {"source": "Seeking Alpha Market Currents", "url": "https://seekingalpha.com/market_currents.xml", "lean": "center"},
+      {"source": "Kiplinger", "url": "https://www.kiplinger.com/feed/all", "lean": "center"}
+    ],
+    "opinions": [
+      {"source": "A Wealth of Common Sense", "url": "https://awealthofcommonsense.com/feed/", "lean": "center"},
+      {"source": "The Big Picture (Ritholtz)", "url": "https://ritholtz.com/feed/", "lean": "center"},
+      {"source": "Abnormal Returns", "url": "https://abnormalreturns.com/feed/", "lean": "center"},
+      {"source": "Net Interest", "url": "https://www.netinterest.co/feed", "lean": "center"},
+      {"source": "Investing.com Market Overview (analysis)", "url": "https://www.investing.com/rss/market_overview.rss", "lean": "center"},
+      {"source": "National Review Capital Matters", "url": "https://www.nationalreview.com/capital-matters/feed/", "lean": "right"}
+    ],
+    "videos": [
+      {"source": "CNBC Television", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrp_UI8XtuYfpiqluWLD7Lw"},
+      {"source": "Yahoo Finance", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEAZeUIeJs0IjQiqTCdVSIg"},
+      {"source": "Bloomberg Television", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCIALMKvObZNtJ6AmdCLP7Lg"},
+      {"source": "Barron's", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOfQuCs1g5_wjr3GPKKYSoA"},
+      {"source": "The Compound", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCBRpqrzuuqE8TZcWw75JSdw"},
+      {"source": "Fox Business", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCXoCcu9Rp7NPbTzIvogpZg"},
+      {"source": "Patrick Boyle", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCASM0cgfkJxQ1ICmRilfHLw"}
+    ],
+    "podcasts": [
+      {"source": "Closing Bell (CNBC)", "url": "https://feeds.simplecast.com/Nh1wIaXT"},
+      {"source": "Bloomberg Surveillance", "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8e704079-ca57-4eac-9741-ae27003e2b7f/9739700c-72c3-4176-ae55-ae27003e2b96/podcast.rss"},
+      {"source": "Thoughts on the Market (Morgan Stanley)", "url": "https://rss.art19.com/thoughts-on-the-market"},
+      {"source": "Animal Spirits", "url": "https://feeds.megaphone.fm/TCP6464651487"},
+      {"source": "The Compound and Friends", "url": "https://feeds.megaphone.fm/TCP4771071679"},
+      {"source": "Barron's Streetwise", "url": "https://video-api.shdsvc.dowjones.io/api/podcasts/streetwise/feed"},
+      {"source": "WSJ Your Money Briefing", "url": "https://video-api.shdsvc.dowjones.io/api/podcasts/the%20wall%20street%20journals%20your%20money%20matters/feed"},
+      {"source": "Exchanges (Goldman Sachs)", "url": "https://feeds.megaphone.fm/GLD9218176758"}
+    ],
+    "social": [
+      {"platform": "Bluesky", "source": "MarketWatch", "url": "https://bsky.app/profile/marketwatch.com/rss"},
+      {"platform": "Bluesky", "source": "Yahoo Finance", "url": "https://bsky.app/profile/yahoofinance.com/rss"},
+      {"platform": "Bluesky", "source": "Matt Levine", "url": "https://bsky.app/profile/matt-levine.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Bloomberg", "url": "https://bsky.app/profile/bloomberg.com/rss"},
+      {"platform": "Bluesky", "source": "CNBC", "url": "https://bsky.app/profile/cnbc.com/rss"},
+      {"platform": "Bluesky", "source": "Conor Sen", "url": "https://bsky.app/profile/conorsen.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Financial Times", "url": "https://bsky.app/profile/financialtimes.com/rss"}
+    ],
+    "gaps": "Yahoo Finance and Barron's have no working news RSS. Barron's has been inactive on Bluesky for 371 days. MarketWatch topstories is mostly personal-finance advice columns, so mw_bulletins is used instead. The Money Stuff podcast feed is current (5.5 days old) but the verify tool flagged it english:false (a false positive on short titles), so it was left out. The Reformed Broker is dead."
+  },
+  "companies": {
+    "keywords": ["earnings", "quarterly results", "revenue", "profit", "guidance", "ceo", "corporate", "shareholders", "layoffs", "restructuring", "spinoff", "outlook", "sales", "chief executive", "strategy", "market share", "product launch", "retailer", "automaker", "chipmaker", "airline", "bankruptcy", "beats estimates", "misses estimates"],
+    "news": [
+      {"source": "CNBC Earnings", "url": "https://www.cnbc.com/id/15839135/device/rss/rss.html", "lean": "center"},
+      {"source": "CNBC Business", "url": "https://www.cnbc.com/id/10001147/device/rss/rss.html", "lean": "center"},
+      {"source": "WSJ US Business", "url": "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness", "lean": "center"},
+      {"source": "Bloomberg Industries", "url": "https://feeds.bloomberg.com/industries/news.rss", "lean": "center"},
+      {"source": "Business Insider", "url": "https://feeds.businessinsider.com/custom/all", "lean": "left"},
+      {"source": "Fortune", "url": "https://fortune.com/feed/", "lean": "center"},
+      {"source": "Fox Business", "url": "https://moxie.foxbusiness.com/google-publisher/latest.xml", "lean": "right"},
+      {"source": "Investing.com Company News", "url": "https://www.investing.com/rss/news_356.rss", "lean": "center"},
+      {"source": "Seeking Alpha Earnings", "url": "https://seekingalpha.com/tag/earnings.xml", "lean": "center"}
+    ],
+    "opinions": [
+      {"source": "Stratechery", "url": "https://stratechery.com/feed/", "lean": "center"},
+      {"source": "The Economist Business", "url": "https://www.economist.com/business/rss.xml", "lean": "center"},
+      {"source": "Fast Company Leadership", "url": "https://www.fastcompany.com/section/leadership/rss", "lean": "left"},
+      {"source": "National Review Capital Matters", "url": "https://www.nationalreview.com/capital-matters/feed/", "lean": "right"},
+      {"source": "Net Interest", "url": "https://www.netinterest.co/feed", "lean": "center"}
+    ],
+    "videos": [
+      {"source": "CNBC", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvJJ_dzjViJCoLf5uKUTwoA"},
+      {"source": "The Wall Street Journal", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCK7tptUDHh-RYDsdxO1-5QQ"},
+      {"source": "Business Insider", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCcyq283he07B7_KUX07mmtA"},
+      {"source": "Forbes", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmh7afBz-uWwOSSNTqUBAhg"},
+      {"source": "Fortune Magazine", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCP2gdh7HfjgCoi8lO50dA5w"},
+      {"source": "Wall Street Millennial", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCUyH4QfXX-5NOT0bULqG6lQ"},
+      {"source": "Bloomberg Originals", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCUMZ7gohGI9HcU9VNsr2FJQ"},
+      {"source": "WSJ Podcasts", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYmFKw7swKPJiaMloRmptHw"}
+    ],
+    "podcasts": [
+      {"source": "The Journal. (WSJ)", "url": "https://video-api.shdsvc.dowjones.io/api/podcasts/the%20journal/feed"},
+      {"source": "Squawk Pod (CNBC)", "url": "https://feeds.simplecast.com/VHAcgaw_"},
+      {"source": "Prof G Markets", "url": "https://feeds.megaphone.fm/profgmarkets"},
+      {"source": "Decoder with Nilay Patel", "url": "https://feeds.megaphone.fm/recodedecode"},
+      {"source": "Big Take (Bloomberg)", "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/825d4e29-b616-46f4-afd7-ae2b0013005c/8b1dd624-a026-43e9-8b57-ae2b00130066/podcast.rss"},
+      {"source": "The Information's TITV", "url": "https://anchor.fm/s/9add758/podcast/rss"}
+    ],
+    "social": [
+      {"platform": "Bluesky", "source": "Business Insider", "url": "https://bsky.app/profile/businessinsider.com/rss"},
+      {"platform": "Bluesky", "source": "Fortune", "url": "https://bsky.app/profile/fortune.com/rss"},
+      {"platform": "Bluesky", "source": "The Wall Street Journal", "url": "https://bsky.app/profile/wsj.com/rss"},
+      {"platform": "Bluesky", "source": "Bloomberg", "url": "https://bsky.app/profile/bloomberg.com/rss"},
+      {"platform": "Bluesky", "source": "Reuters", "url": "https://bsky.app/profile/reuters.com/rss"},
+      {"platform": "Bluesky", "source": "The Information", "url": "https://bsky.app/profile/theinformation.com/rss"}
+    ],
+    "gaps": "Quartz /rss is live but has only 2 items and they are off-topic, so it was left out. Acquired (podcast and YouTube) was just outside the window at 10 days. Business Insider and Fortune are broad feeds, so filter them with keywords. Investing.com newestDays reads slightly negative (a timezone quirk) but the feed is current."
+  },
+  "ceos": {
+    "keywords": ["ceo", "chief executive", "executive", "leadership", "succession", "board of directors", "boardroom", "founder", "steps down", "named ceo", "appointed", "c-suite", "corporate governance", "chairman", "executive pay", "compensation", "activist investor", "interim ceo", "leaders"],
+    "news": [
+      {"source": "Chief Executive", "url": "https://chiefexecutive.net/feed/", "lean": "center"},
+      {"source": "Fortune", "url": "https://fortune.com/feed/", "lean": "center"},
+      {"source": "Fast Company Leadership", "url": "https://www.fastcompany.com/section/leadership/rss", "lean": "left"},
+      {"source": "Inc.", "url": "https://www.inc.com/rss", "lean": "center"},
+      {"source": "Business Insider", "url": "https://feeds.businessinsider.com/custom/all", "lean": "left"},
+      {"source": "Directors & Boards", "url": "https://www.directorsandboards.com/feed", "lean": "center"},
+      {"source": "WSJ US Business", "url": "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness", "lean": "center"},
+      {"source": "Fox Business", "url": "https://moxie.foxbusiness.com/google-publisher/latest.xml", "lean": "right"}
+    ],
+    "opinions": [
+      {"source": "Corporate Board Member", "url": "https://boardmember.com/feed/", "lean": "center"},
+      {"source": "Fast Company Leadership", "url": "https://www.fastcompany.com/section/leadership/rss", "lean": "left"},
+      {"source": "Stratechery", "url": "https://stratechery.com/feed/", "lean": "center"},
+      {"source": "Chief Executive", "url": "https://chiefexecutive.net/feed/", "lean": "center"},
+      {"source": "National Review Capital Matters", "url": "https://www.nationalreview.com/capital-matters/feed/", "lean": "right"}
+    ],
+    "videos": [
+      {"source": "Harvard Business Review", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWo4IA01TXzBeGJJKWHOG9g"},
+      {"source": "Fortune Magazine", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCP2gdh7HfjgCoi8lO50dA5w"},
+      {"source": "CNBC Television", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrp_UI8XtuYfpiqluWLD7Lw"},
+      {"source": "Bloomberg Podcasts", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChF5O40UBqAc82I7-i5ig6A"},
+      {"source": "All-In Podcast", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCESLZhusAkFfsNsApnjF_Cg"},
+      {"source": "20VC with Harry Stebbings", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCf0PBRjhf0rF8fWBIxTuoWA"},
+      {"source": "WSJ Podcasts", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYmFKw7swKPJiaMloRmptHw"}
+    ],
+    "podcasts": [
+      {"source": "HBR IdeaCast", "url": "http://feeds.harvardbusiness.org/harvardbusiness/ideacast"},
+      {"source": "Masters of Scale", "url": "https://rss.art19.com/masters-of-scale"},
+      {"source": "How I Built This with Guy Raz", "url": "https://feeds.megaphone.fm/VMP2035168248"},
+      {"source": "Decoder with Nilay Patel", "url": "https://feeds.megaphone.fm/recodedecode"},
+      {"source": "In Good Company with Nicolai Tangen", "url": "https://feeds.acast.com/public/shows/622618c7057f3400120d15db"},
+      {"source": "Squawk Pod (CNBC)", "url": "https://feeds.simplecast.com/VHAcgaw_"}
+    ],
+    "social": [
+      {"platform": "Bluesky", "source": "Fortune", "url": "https://bsky.app/profile/fortune.com/rss"},
+      {"platform": "Bluesky", "source": "Inc. Magazine", "url": "https://bsky.app/profile/inc.com/rss"},
+      {"platform": "Bluesky", "source": "Fast Company", "url": "https://bsky.app/profile/fastcompany.com/rss"},
+      {"platform": "Bluesky", "source": "Business Insider", "url": "https://bsky.app/profile/businessinsider.com/rss"},
+      {"platform": "Bluesky", "source": "The Wall Street Journal", "url": "https://bsky.app/profile/wsj.com/rss"}
+    ],
+    "gaps": "None of the feeds cover only executives, so the page relies on keywords like ceo, succession and board. It needs a strict filter. The HBR article feed is broken (TLS error and 'not RSS'), and HBR left Bluesky about 500 days ago. Fortune section and tag feeds (leadership, CEO Daily) return 404, and so does Forbes leadership. MIT Sloan Review is 23 days old and Fortune Leadership Next is stale. The YouTube feeds for Masters of Scale, How I Built This, Stanford GSB and CNN Business kept returning HTTP 503 (throttling), so they were not verified. The All-In and 20VC channels are founder/VC-heavy."
+  },
+  "deals": {
+    "keywords": ["merger", "acquisition", "m&a", "takeover", "buyout", "ipo", "initial public offering", "private equity", "venture capital", "funding round", "raises", "valuation", "series a", "series b", "unicorn", "spac", "take private", "deal talks", "stake", "kkr", "blackstone", "apollo", "investment firm", "acquire"],
+    "news": [
+      {"source": "Crunchbase News", "url": "https://news.crunchbase.com/feed/", "lean": "center"},
+      {"source": "TechCrunch Venture", "url": "https://techcrunch.com/category/venture/feed/", "lean": "center"},
+      {"source": "TechCrunch Fundraising", "url": "https://techcrunch.com/category/fundraising/feed/", "lean": "center"},
+      {"source": "Private Equity Wire", "url": "https://www.privateequitywire.co.uk/feed/", "lean": "center"},
+      {"source": "Seeking Alpha M&A", "url": "https://seekingalpha.com/tag/m-a.xml", "lean": "center"},
+      {"source": "Seeking Alpha IPOs", "url": "https://seekingalpha.com/tag/ipos.xml", "lean": "center"},
+      {"source": "NYT DealBook", "url": "https://rss.nytimes.com/services/xml/rss/nyt/Dealbook.xml", "lean": "left"},
+      {"source": "Bloomberg", "url": "https://feeds.bloomberg.com/business/news.rss", "lean": "center"},
+      {"source": "Nasdaq IPOs", "url": "https://www.nasdaq.com/feed/rssoutbound?category=IPOs", "lean": "center"}
+    ],
+    "opinions": [
+      {"source": "Newcomer", "url": "https://www.newcomer.co/feed", "lean": "center"},
+      {"source": "NYT DealBook", "url": "https://rss.nytimes.com/services/xml/rss/nyt/Dealbook.xml", "lean": "left"},
+      {"source": "Net Interest", "url": "https://www.netinterest.co/feed", "lean": "center"},
+      {"source": "Tomasz Tunguz", "url": "https://tomtunguz.com/index.xml", "lean": "center"},
+      {"source": "Not Boring", "url": "https://www.notboring.co/feed", "lean": "center"}
+    ],
+    "videos": [
+      {"source": "20VC with Harry Stebbings", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCf0PBRjhf0rF8fWBIxTuoWA"},
+      {"source": "The Information", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoKqUtcUtf8QPb0GWxe5e7Q"},
+      {"source": "All-In Podcast", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCESLZhusAkFfsNsApnjF_Cg"},
+      {"source": "Bloomberg Television", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCIALMKvObZNtJ6AmdCLP7Lg"},
+      {"source": "Yahoo Finance", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEAZeUIeJs0IjQiqTCdVSIg"},
+      {"source": "CNBC Television", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrp_UI8XtuYfpiqluWLD7Lw"}
+    ],
+    "podcasts": [
+      {"source": "The Twenty Minute VC (20VC)", "url": "https://rss.libsyn.com/shows/61840/destinations/240976.xml"},
+      {"source": "Capital Allocators", "url": "https://rss.libsyn.com/shows/94820/destinations/482814.xml"},
+      {"source": "Invest Like the Best", "url": "https://feeds.megaphone.fm/CLS2859450455"},
+      {"source": "The Information's TITV", "url": "https://anchor.fm/s/9add758/podcast/rss"},
+      {"source": "Prof G Markets", "url": "https://feeds.megaphone.fm/profgmarkets"},
+      {"source": "Squawk Pod (CNBC)", "url": "https://feeds.simplecast.com/VHAcgaw_"}
+    ],
+    "social": [
+      {"platform": "Bluesky", "source": "Dan Primack (Axios Pro Rata)", "url": "https://bsky.app/profile/danprimack.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "The Information", "url": "https://bsky.app/profile/theinformation.com/rss"},
+      {"platform": "Bluesky", "source": "TechCrunch", "url": "https://bsky.app/profile/techcrunch.com/rss"},
+      {"platform": "Bluesky", "source": "Matt Levine", "url": "https://bsky.app/profile/matt-levine.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Bloomberg", "url": "https://bsky.app/profile/bloomberg.com/rss"},
+      {"platform": "Bluesky", "source": "Financial Times", "url": "https://bsky.app/profile/financialtimes.com/rss"}
+    ],
+    "gaps": "PitchBook (403), PE Hub (XML parse error), Mergers & Inquisitions (410), Dealroom, Renaissance IPO, FinSMEs, Bloomberg deals feed and Reuters Deals are all unavailable. Several deal podcasts are stale: Fortune Term Sheet (22 days), TechCrunch Equity (20 days), StrictlyVC Download (36 days), Bloomberg's The Deal (14 days) and Deal by Deal (24 days). Axios Pro Rata has no RSS, so Dan Primack's Bluesky stands in for it. Crunchbase and Connie Loizos have empty Bluesky profiles. TBPN's YouTube kept returning 503 and could not be verified. There is no right-leaning deals outlet. The section leans on VC/tech, so for corporate M&A use the SA M&A and PE Wire feeds. Bloomberg and Matt Levine are general finance accounts and need keyword filtering."
+  }
+}

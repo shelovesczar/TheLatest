@@ -9,8 +9,8 @@ import Podcasts from '../components/sections/Podcasts'
 import AdBreak from '../components/common/AdBreak'
 import PageBackBar from '../components/common/PageBackBar'
 import { searchRSSContent } from '../rssService'
-import { fetchRSSNews, fetchOpinions, fetchVideos, fetchTrendingContent } from '../newsService'
-import { getCachedSocialPosts, getRandomTrendingPosts } from '../socialMediaService'
+import { fetchSectionFeed } from '../services/sectionService'
+import { getCachedSocialPosts, getSectionSocialPosts } from '../socialMediaService'
 import { fetchStoryClusters } from '../services/clusterService'
 import { dedupeContentItems } from '../utils/contentDeduplication'
 import { filterItemsByTopic } from '../utils/topicFiltering'
@@ -52,7 +52,10 @@ function TopicPage() {
 
     let ignore = false
 
-    const loadTopicContent = async () => {
+    // Every section loads on its own from the curated section feeds
+    // (sectionService / netlify/functions/section-feed-core.cjs), so one slow
+    // or failed request never blanks or delays the rest of the page.
+    const loadTopicContent = () => {
       setLoading(true)
       setLoadingOpinions(true)
       setLoadingVideos(true)
@@ -61,65 +64,52 @@ function TopicPage() {
 
       const feedCategory = config.feedCategory || 'news'
       const topicQuery = config.query || config.title
-      const narrow = (items = [], limit = 6) => dedupeContentItems(filterItemsByTopic(items, topicQuery)).slice(0, limit)
 
-      const cachedSocial = getCachedSocialPosts(topicQuery, 6, false, feedCategory)
-      if (cachedSocial && !ignore) {
-        setSocialPosts(Array.isArray(cachedSocial) ? cachedSocial.slice(0, 6) : [])
+      const cachedSocial = getCachedSocialPosts(`section:${topicSlug}`, 12, false)
+      if (cachedSocial && cachedSocial.length > 0) {
+        setSocialPosts(cachedSocial.slice(0, 6))
         setLoadingSocial(false)
       }
 
-      try {
-        const [newsItems, opinionItems, videoItems, podcastItems, socialItems, clusters] = await Promise.all([
-          searchRSSContent(topicQuery, {
+      const settle = (promise, apply, setLoadingFlag) =>
+        promise
+          .then((value) => { if (!ignore) apply(value) })
+          .catch((error) => console.error(`Topic page section failed (${topicSlug}):`, error))
+          .finally(() => { if (!ignore) setLoadingFlag(false) })
+
+      // Headlines: the topic's curated feed. Only if that returns nothing at
+      // all, fall back to a site search for the topic (also server-curated).
+      settle(
+        fetchSectionFeed(topicSlug, 'news').then(async (items) => {
+          if (items.length > 0) return items
+          const searched = await searchRSSContent(topicQuery, {
             preferFresh: true,
-            strictSearch: false,
-            relaxSearchFallback: true,
+            strictSearch: true,
+            relaxSearchFallback: false,
             minStrictResults: 4
-          }),
-          fetchOpinions(feedCategory, topicQuery),
-          fetchVideos(feedCategory, topicQuery),
-          fetchTrendingContent(feedCategory, topicQuery),
-          getRandomTrendingPosts(6, topicQuery, feedCategory),
-          fetchStoryClusters({ type: 'news', category: feedCategory, search: topicQuery, limit: 8 }).catch(() => [])
-        ])
+          }).catch(() => [])
+          return filterItemsByTopic(searched || [], topicQuery)
+        }),
+        (items) => setTopicNews(dedupeContentItems(items).slice(0, 15)),
+        setLoading
+      )
+      settle(fetchSectionFeed(topicSlug, 'opinions'), (items) => setOpinions(items.slice(0, 6)), setLoadingOpinions)
+      settle(fetchSectionFeed(topicSlug, 'videos'), (items) => setVideos(items.slice(0, 6)), setLoadingVideos)
+      settle(fetchSectionFeed(topicSlug, 'podcasts'), (items) => setPodcasts(items.slice(0, 6)), setLoadingPodcasts)
+      settle(getSectionSocialPosts(topicSlug, 6), (items) => setSocialPosts(items.slice(0, 6)), setLoadingSocial)
 
-        if (ignore) return
-
-        const resolvedTopicNews = Array.isArray(newsItems) && newsItems.length > 0
-          ? dedupeContentItems(newsItems).slice(0, 15)
-          : narrow(await fetchRSSNews(feedCategory, topicQuery), 15)
-
-        setTopicNews(resolvedTopicNews)
-        setOpinions(narrow(opinionItems, 6))
-        setVideos(narrow(videoItems, 6))
-        setPodcasts(narrow(podcastItems, 6))
-        setSocialPosts(Array.isArray(socialItems) ? socialItems.slice(0, 6) : [])
-        setStoryClusters(Array.isArray(clusters) ? clusters : [])
-      } catch (error) {
-        if (!ignore) {
-          console.error('Failed to load topic page content:', error)
-          setTopicNews([])
-          setOpinions([])
-          setVideos([])
-          setPodcasts([])
-          setSocialPosts(cachedSocial || [])
-          setStoryClusters([])
-        }
-      } finally {
-        if (!ignore) {
-          setLoading(false)
-          setLoadingOpinions(false)
-          setLoadingVideos(false)
-          setLoadingPodcasts(false)
-          setLoadingSocial(false)
-        }
+      if (isPerspectiveEligibleTopic) {
+        fetchStoryClusters({ type: 'news', category: feedCategory, search: topicQuery, limit: 8 })
+          .then((clusters) => { if (!ignore) setStoryClusters(Array.isArray(clusters) ? clusters : []) })
+          .catch(() => { if (!ignore) setStoryClusters([]) })
+      } else {
+        setStoryClusters([])
       }
     }
 
     loadTopicContent()
     return () => { ignore = true }
-  }, [config, topicSlug])
+  }, [config, topicSlug, isPerspectiveEligibleTopic])
 
   const sourceCount = useMemo(() => {
     const sources = [

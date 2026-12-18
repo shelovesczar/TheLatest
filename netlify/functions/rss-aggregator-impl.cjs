@@ -11,6 +11,7 @@ const {
   listJson,
 } = require("./blobStore");
 const { buildFeedRequestHeaders } = require("./feedRequestHeaders");
+const { curateItems } = require("./content-curation.cjs");
 const parser = new Parser({
   timeout: 5000, // 5 seconds — fail fast on slow feeds
   customFields: {
@@ -1769,6 +1770,9 @@ async function enrichItemsWithArticleImages(items = []) {
   return enriched;
 }
 
+// Shortest title kept for a podcast episode or video.
+const MEDIA_MIN_TITLE_LENGTH = 3;
+
 // Filter Configuration - Add domains or keywords to exclude
 const FILTER_CONFIG = {
   // Domains to exclude (exact match or contains)
@@ -1786,6 +1790,10 @@ const FILTER_CONFIG = {
     "press release",
     // Add more keywords here
   ],
+
+  // Description phrases that mark the whole item as paid content.
+  excludeDescriptionPattern:
+    /\b(this (is a |article is |post is |content is )?(sponsored|paid)( post| content| partnership)?\b|sponsored (content|post|article)|paid (content|post|partnership)|promoted content|advertorial|press release)/i,
 
   // Minimum title length (to filter out spam/short titles)
   minTitleLength: 20,
@@ -1839,13 +1847,13 @@ function stripHtml(html) {
 }
 
 // Filter function to exclude unwanted articles
-function shouldFilterOut(item) {
+function shouldFilterOut(item, { minTitleLength = FILTER_CONFIG.minTitleLength } = {}) {
   const title = toLowerSearchText(item.title);
   const description = toLowerSearchText(item.description);
   const link = toLowerSearchText(item.link);
 
   // Check title length
-  if (title.length < FILTER_CONFIG.minTitleLength) {
+  if (title.length < minTitleLength) {
     return true;
   }
 
@@ -1858,12 +1866,20 @@ function shouldFilterOut(item) {
   }
 
   // Check for excluded keywords
+  // Titles are checked for every keyword. Descriptions are checked only for
+  // phrases that label the item itself as paid: podcast show notes and many
+  // articles say "sponsored by …" or carry an ad-choices line, and matching
+  // those dropped most real episodes.
   for (const keyword of FILTER_CONFIG.excludeKeywords) {
     const keywordLower = keyword.toLowerCase();
-    if (title.includes(keywordLower) || description.includes(keywordLower)) {
+    if (title.includes(keywordLower)) {
       console.log(`Filtered out: ${item.title} (keyword: ${keyword})`);
       return true;
     }
+  }
+  if (FILTER_CONFIG.excludeDescriptionPattern.test(description)) {
+    console.log(`Filtered out: ${item.title} (sponsored description)`);
+    return true;
   }
 
   // Check for excluded URL patterns
@@ -1896,7 +1912,6 @@ const RSS_FEEDS = {
       source: "The Guardian",
       priority: "high",
     },
-    { url: "http://rss.cnn.com/rss/cnn_topstories.rss", source: "CNN" },
     // Feeds omitted as dead as of 2026-11-11 (they only burned rotation slots):
     // Reuters (feeds.reuters.com no longer resolves), Associated Press (403),
     // Politico (403), Newsweek (406), USA Today (404), The Star Malaysia (404),
@@ -1995,13 +2010,13 @@ const RSS_FEEDS = {
       priority: "high",
     },
 
-    // RSS APP feeds (for more niche topics)
-    { url: "https://rss.app/feeds/tTWnpqRL1kY8uxZD.xml", source: "CNN" },
+    // The rss.app CNN feed (tTWnpqRL1kY8uxZD) was removed 2026-12-16: it
+    // served April 2023 stories as current news.
     // Bundle feed is prepended automatically by prependBundleFeed() at position 1
   ],
   politics: [
     {
-      url: "https://www.politico.com/rss/politicopicks.xml",
+      url: "https://rss.politico.com/politics-news.xml",
       source: "Politico",
       priority: "high",
     },
@@ -2022,10 +2037,6 @@ const RSS_FEEDS = {
       priority: "low",
     },
     {
-      url: "http://rss.cnn.com/rss/cnn_allpolitics.rss",
-      source: "CNN Politics",
-    },
-    {
       url: "http://feeds.foxnews.com/foxnews/politics",
       source: "Fox News Politics",
       priority: "high",
@@ -2040,12 +2051,11 @@ const RSS_FEEDS = {
       source: "The Daily Wire",
       priority: "high",
     },
-    { url: "https://www.npr.org/rss/rss.php?id=1014", source: "NPR Politics" },
+    { url: "https://feeds.npr.org/1014/rss.xml", source: "NPR Politics" },
     {
       url: "https://feeds.bbci.co.uk/news/politics/rss.xml",
       source: "BBC Politics",
     },
-    { url: "https://rss.app/feeds/tTWnpqRL1kY8uxZD.xml", source: "CNN" },
   ],
   opinions: [
     {
@@ -2095,11 +2105,6 @@ const RSS_FEEDS = {
       source: "The American Conservative",
       priority: "high",
     },
-    {
-      url: "https://feeds.a.dj.com/rss/RSSOpinion.xml",
-      source: "WSJ Opinion",
-      priority: "high",
-    },
     // RSS APP feeds (for more niche topics)
     {
       url: "https://rss.app/feeds/wGtHhwQaOwup8JQs.xml",
@@ -2125,61 +2130,35 @@ const RSS_FEEDS = {
       source: "Associated Press Video",
     },
     {
-      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCupvZG-dwjc-b5gqpDpMLEA",
+      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCupvZG-5ko_eiXAupbDfxWw",
       source: "CNN",
       disabled: true,
     },
     {
-      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UChqUTb1LzRh2qiKI7O-g1vQ",
-      source: "New York Times",
-      disabled: true,
-    },
-    {
-      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCH5YX9AEe82R-yz-EHqnVUA",
+      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC16niRr50-MSBwiO3YDb3RA",
       source: "BBC News",
       disabled: true,
     },
     {
-      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCoHnyF6otAH6D45KKcspd3g",
-      source: "Reuters TV",
-      disabled: true,
-    },
-    {
-      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCXMCrsqgcQIBN4UYnIZ51uA",
+      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCXIJgqnII2ZOINSWNOGFThA",
       source: "Fox News",
       disabled: true,
     },
     {
-      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCBi2mrWuNuyYy4tbNP5qpFQ",
+      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCBi2mrWuNuyYy4gbM6fU18Q",
       source: "ABC News",
       disabled: true,
     },
     {
-      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCYzhQ58Uw0aHAW2J1qHBVLQ",
+      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC8p1vwvWtl6T73JiExfWs1g",
       source: "CBS News",
     },
     {
-      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCQjzHeHnrz8ItchyNuSXe2A",
-      source: "AP News",
-    },
-    {
-      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCAl6sMQK7UGrN-_XNR5Faqg",
-      source: "The Guardian",
-    },
-    {
-      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCs7lxVk-yCAJta1j6_byrPw",
-      source: "Washington Post",
-    },
-    {
-      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCNLeXyNOC_-maxChBQOUQpQ",
+      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCNye-wNBqNL5ZzHSJj3l8Bg",
       source: "Al Jazeera English",
     },
     {
-      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCA5YwsTYQONMNp9ZNVUamcA",
-      source: "PBS",
-    },
-    {
-      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCaLlzGqiREWo1HWcxZ0-9Vg",
+      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCaXkIU1QidjPwiAYu6GcHjg",
       source: "MS NOW",
     },
   ],
@@ -2207,34 +2186,17 @@ const RSS_FEEDS = {
       tags: ["tech", "business", "ai", "innovation"],
     },
     {
-      url: "https://feeds.npr.org/432398906/podcast.xml",
-      source: "TED Radio Hour",
-      disabled: true,
-      tags: ["culture", "ideas", "innovation", "science"],
-    },
-    {
-      url: "https://www.thisamericanlife.org/podcast/feed.chtbl.com/thisamericanlife.rss",
-      source: "This American Life",
-      disabled: true,
-      tags: ["culture", "society", "stories"],
-    },
-    {
-      url: "https://feeds.megaphone.fm/ADL2638872911",
-      source: "Freakonomics Radio",
-      tags: ["business", "economy", "society"],
-    },
-    {
       url: "https://feeds.npr.org/510282/podcast.xml",
       source: "Pop Culture Happy Hour",
       tags: ["entertainment", "culture", "movies", "tv", "music"],
     },
     {
-      url: "https://feeds.megaphone.fm/WSJ2920671661",
+      url: "https://video-api.shdsvc.dowjones.io/api/podcasts/the%20journal/feed",
       source: "The Journal",
       tags: ["business", "markets", "economy", "daily"],
     },
     {
-      url: "https://feeds.megaphone.fm/the-world",
+      url: "https://latest-edition.feed.theworld.org/",
       source: "The World",
       tags: ["world", "international", "geopolitics"],
     },
@@ -2249,39 +2211,14 @@ const RSS_FEEDS = {
       tags: ["news", "politics", "business", "world"],
     },
     {
-      url: "https://feeds.npr.org/510202/podcast.xml",
-      source: "Weekend Edition Saturday",
-      tags: ["news", "culture", "world"],
-    },
-    {
       url: "https://feeds.npr.org/510200/podcast.xml",
       source: "Weekend Edition Sunday",
       tags: ["news", "culture", "world"],
     },
     {
-      url: "https://feeds.npr.org/510307/podcast.xml",
+      url: "https://feeds.npr.org/381444908/podcast.xml",
       source: "Fresh Air",
       tags: ["culture", "entertainment", "books", "music"],
-    },
-    {
-      url: "https://www.economist.com/podcasts/the-intelligence-rss",
-      source: "The Intelligence - Economist",
-      tags: ["world", "business", "politics", "economy"],
-    },
-    {
-      url: "https://podcasts.voanews.com/podcast/in-the-news/",
-      source: "VOA In The News",
-      tags: ["world", "politics", "international"],
-    },
-    {
-      url: "https://feeds.megaphone.fm/DW7903283160",
-      source: "Deutsche Welle - Global 3000",
-      tags: ["world", "climate", "development", "culture"],
-    },
-    {
-      url: "https://feeds.simplecast.com/1w6sy0bJ",
-      source: "Post Reports",
-      tags: ["politics", "world", "daily"],
     },
     {
       url: "https://feeds.megaphone.fm/VMP5705694065",
@@ -2289,22 +2226,12 @@ const RSS_FEEDS = {
       tags: ["politics", "culture", "tech", "ideas"],
     },
     {
-      url: "https://feeds.megaphone.fm/ESP9794874487",
+      url: "https://feeds.simplecast.com/kEKXbjuJ",
       source: "The Ezra Klein Show",
       tags: ["politics", "culture", "ideas", "policy"],
     },
     {
-      url: "https://feeds.acast.com/public/shows/the-daily-zeitgeist",
-      source: "The Daily Zeitgeist",
-      tags: ["culture", "entertainment", "politics", "music"],
-    },
-    {
-      url: "https://feeds.megaphone.fm/fivethirtyeightpolitics",
-      source: "FiveThirtyEight Politics",
-      tags: ["politics", "elections", "policy", "data"],
-    },
-    {
-      url: "https://feeds.megaphone.fm/slatepoliticalgabfest",
+      url: "https://my.slate.com/podcasts/feeds/political-gabfest/",
       source: "Slate Political Gabfest",
       tags: ["politics", "elections", "policy", "government"],
     },
@@ -2321,7 +2248,7 @@ const RSS_FEEDS = {
     // Major Sports Networks
     { url: "https://www.espn.com/espn/rss/news", source: "ESPN" },
     {
-      url: "https://www.si.com/rss/si_topstories.rss",
+      url: "https://www.si.com/feed",
       source: "Sports Illustrated",
     },
     { url: "https://www.cbssports.com/rss/headlines", source: "CBS Sports" },
@@ -2338,18 +2265,10 @@ const RSS_FEEDS = {
       url: "https://www.theguardian.com/sport/rss",
       source: "The Guardian Sports",
     },
-    {
-      url: "https://www.nytimes.com/svc/collections/v1/publish/https://www.nytimes.com/section/sports/rss.xml",
-      source: "NYT Sports",
-    },
 
     // Additional Sports Sources
     { url: "https://sports.yahoo.com/rss/", source: "Yahoo Sports" },
-    {
-      url: "https://bleacherreport.com/articles/feed",
-      source: "Bleacher Report",
-    },
-    { url: "https://www.foxsports.com/rss", source: "Fox Sports" },
+    { url: "https://www.foxsports.com/feedout/syndicatedContent?categoryId=0", source: "Fox Sports" },
     {
       url: "https://www.nbcsports.com/profootballtalk.rss",
       source: "ProFootballTalk",
@@ -2422,14 +2341,13 @@ const RSS_FEEDS = {
     { url: "https://arstechnica.com/feed/", source: "Ars Technica" },
     { url: "https://www.cnet.com/rss/news/", source: "CNET" },
     {
-      url: "https://www.theverge.com/tech/rss/index.xml",
+      url: "https://www.theverge.com/rss/tech/index.xml",
       source: "The Verge Tech",
     },
     {
       url: "https://www.theatlantic.com/feed/channel/technology/",
       source: "The Atlantic Tech",
     },
-    { url: "https://www.vox.com/rss/recode/index.xml", source: "Recode" },
     {
       url: "https://www.theguardian.com/technology/rss",
       source: "The Guardian Tech",
@@ -2456,10 +2374,6 @@ const RSS_FEEDS = {
       source: "Daring Fireball",
     },
     { url: "https://www.platformer.news/rss/", source: "Platformer" },
-    {
-      url: "https://www.ben-evans.com/benedictevans?format=rss",
-      source: "Benedict Evans",
-    },
     { url: "https://pluralistic.net/feed/", source: "Pluralistic" },
     { url: "https://www.techdirt.com/feed/", source: "Techdirt" },
     {
@@ -2516,7 +2430,7 @@ const RSS_FEEDS = {
 
     // Entertainment Publications
     { url: "https://variety.com/feed/", source: "Variety" },
-    { url: "https://ew.com/feed/", source: "Entertainment Weekly" },
+    { url: "https://feeds-api.dotdashmeredith.com/v1/rss/google/06e092d0-4dff-468a-93db-8d6a995730b4", source: "Entertainment Weekly" },
     {
       url: "https://www.hollywoodreporter.com/feed/",
       source: "Hollywood Reporter",
@@ -2552,10 +2466,6 @@ const RSS_FEEDS = {
     { url: "https://www.indiewire.com/feed/", source: "IndieWire" },
     { url: "https://www.avclub.com/rss", source: "The A.V. Club" },
     { url: "https://www.nme.com/feed", source: "NME" },
-    {
-      url: "https://www.metacritic.com/rss/movies",
-      source: "Metacritic Movies",
-    },
 
     // RSS APP feeds
     { url: "https://rss.app/feeds/NqNqG0vL6EpyGww2.xml", source: "PJ Media" },
@@ -2574,7 +2484,6 @@ const RSS_FEEDS = {
     { url: "https://uproxx.com/feed/", source: "Uproxx" },
     { url: "https://spinmagazine.com/feed/", source: "SPIN" },
     { url: "https://www.slantmagazine.com/feed/", source: "Slant Magazine" },
-    { url: "https://lwlies.com/feed/", source: "Little White Lies" },
     {
       url: "https://www.pastemagazine.com/music/feed",
       source: "Paste Music",
@@ -2584,14 +2493,6 @@ const RSS_FEEDS = {
     {
       url: "https://americansongwriter.com/feed/",
       source: "American Songwriter",
-    },
-    {
-      url: "https://www.undertheradarmag.com/rss",
-      source: "Under the Radar",
-    },
-    {
-      url: "https://www.thedailybeast.com/arc/outboundfeeds/rss/category/entertainment/?outputType=xml",
-      source: "The Daily Beast Entertainment",
     },
     { url: "http://feeds.feedburner.com/nymag/vulture", source: "Vulture" },
     {
@@ -2631,10 +2532,6 @@ const RSS_FEEDS = {
       source: "NME",
     },
     {
-      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCGJouxzoMeY1XyekAwzn8sg",
-      source: "Complex Music",
-    },
-    {
       url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC0fTbhgouDMneMzSluKaXAA",
       source: "Deadline",
     },
@@ -2646,12 +2543,7 @@ const RSS_FEEDS = {
       source: "Bloomberg",
     },
     { url: "https://www.fastcompany.com/latest/rss", source: "Fast Company" },
-    { url: "https://www.economist.com/rss", source: "The Economist" },
     { url: "https://www.ft.com/?format=rss", source: "Financial Times" },
-    {
-      url: "https://www.wsj.com/xml/rss/3_7014.xml",
-      source: "Wall Street Journal",
-    },
     { url: "https://fortune.com/feed/", source: "Fortune" },
     { url: "https://www.forbes.com/business/feed/", source: "Forbes Business" },
     {
@@ -2739,18 +2631,9 @@ const RSS_FEEDS = {
     },
 
     // Health & Wellness
-    { url: "https://www.self.com/feed/rss", source: "SELF" },
     {
       url: "https://www.sciencedaily.com/rss/health_medicine.xml",
       source: "ScienceDaily Health",
-    },
-    {
-      url: "https://www.webmd.com/rss/rss.aspx?RSSSource=RSS_PUBLIC",
-      source: "WebMD",
-    },
-    {
-      url: "https://www.betternutrition.com/feed/",
-      source: "Better Nutrition",
     },
     { url: "https://www.yogajournal.com/feed/", source: "Yoga Journal" },
     { url: "https://www.menshealth.com/rss/all.xml/", source: "Men's Health" },
@@ -2767,17 +2650,8 @@ const RSS_FEEDS = {
       url: "https://www.cntraveler.com/feed/rss",
       source: "Condé Nast Traveler",
     },
-    { url: "https://www.treehugger.com/rss", source: "Treehugger" },
-    {
-      url: "https://www.nationalgeographic.com/travel/rss/",
-      source: "National Geographic Travel",
-    },
     // Food & Cooking
     { url: "https://www.bonappetit.com/feed/rss", source: "Bon Appétit" },
-    {
-      url: "https://www.foodnetwork.com/feeds/all-recipes.rss",
-      source: "Food Network",
-    },
     { url: "https://www.thekitchn.com/main.rss", source: "The Kitchn" },
     { url: "https://www.eater.com/rss/index.xml", source: "Eater" },
     // Fashion & Style
@@ -2789,7 +2663,6 @@ const RSS_FEEDS = {
       url: "https://www.architecturaldigest.com/feed/rss",
       source: "Architectural Digest",
     },
-    { url: "https://www.hgtv.com/feeds/all-shows.rss", source: "HGTV" },
     {
       url: "https://www.apartmenttherapy.com/main.rss",
       source: "Apartment Therapy",
@@ -2869,7 +2742,6 @@ const RSS_FEEDS = {
       url: "https://www.smithsonianmag.com/rss/latest_articles/",
       source: "Smithsonian Magazine",
     },
-    { url: "https://hyperallergic.com/feed/", source: "Hyperallergic" },
     { url: "https://www.artnews.com/feed/", source: "ARTnews" },
     {
       url: "https://www.theguardian.com/culture/rss",
@@ -2884,7 +2756,7 @@ const RSS_FEEDS = {
       source: "NYT Books",
     },
     { url: "https://lithub.com/feed/", source: "Literary Hub" },
-    { url: "https://www.npr.org/rss/rss.php?id=1008", source: "NPR Books" },
+    { url: "https://feeds.npr.org/1008/rss.xml", source: "NPR Books" },
     {
       url: "https://www.atlasobscura.com/feeds/latest",
       source: "Atlas Obscura",
@@ -3315,13 +3187,51 @@ function extractImage(item) {
 }
 
 // Helper function to validate image URLs
+// Podcast and video enclosures are media files, not pictures. Feeds often put
+// the episode's MP3 where a photo would go, and without this check the card
+// showed a broken image (the audio URL) instead of the show's artwork.
+const MEDIA_FILE_PATTERN =
+  /\.(mp3|m4a|aac|wav|ogg|oga|opus|flac|mp4|m4v|mov|webm)(?:[?#]|$)|podtrac\.com|simplecastaudio\.com|traffic\.megaphone\.fm|byspotify\.com\/e\/|chrt\.fm|pdst\.fm|dts\.podtrac|audioboom\.com\/posts\/.+\.mp3/i;
+
+function isMediaFileUrl(url = "") {
+  return MEDIA_FILE_PATTERN.test(String(url || ""));
+}
+
 function isValidImageUrl(url) {
   if (!url || typeof url !== "string") return false;
 
-  // Keep validation permissive: only ensure we have a non-empty URL string.
+  // Keep validation permissive: only ensure we have a non-empty URL string
+  // that is not an audio/video file.
   if (url.trim().length === 0) return false;
+  if (isMediaFileUrl(url)) return false;
 
   return true;
+}
+
+// Some WordPress feeds (NY Post, Page Six) percent-encode the slashes in
+// image paths (wp-content%2Fuploads%2F...). Decode the path and query so the
+// image address is the canonical one.
+function normalizeImageUrl(url) {
+  const raw = toPlainText(url).trim();
+  if (!raw || !/%2F/i.test(raw)) return raw || null;
+  try {
+    const parsed = new URL(raw);
+    const path = decodeURIComponent(parsed.pathname);
+    const query = parsed.search ? decodeURIComponent(parsed.search) : "";
+    return `${parsed.origin}${path}${query}`;
+  } catch {
+    return raw;
+  }
+}
+
+function getFeedArtwork(feed = {}) {
+  const candidates = [
+    feed?.itunes?.image,
+    feed?.image?.url,
+    feed?.image?.link && /\.(jpe?g|png|webp)/i.test(feed.image.link) ? feed.image.link : null,
+  ];
+  const found = candidates.find((value) => typeof value === "string" && isValidImageUrl(value));
+  return found || null;
 }
 
 function extractAuthor(item) {
@@ -3490,8 +3400,14 @@ async function parseFeed(feedConfig, options = {}) {
     const rawItems = Array.isArray(feed.items)
       ? feed.items.slice(0, maxItems)
       : [];
+    const feedArtwork = getFeedArtwork(feed);
+    // The short-title spam rule is for news. Episodes and clips are often
+    // titled with just a guest or a song ("Ina Garten", "Hans Zimmer - Dune").
+    const isMediaFeed =
+      /podcast|video/i.test(String(options.feedKey || "")) || /youtube\.com\/feeds\//i.test(feedConfig.url || "");
+    const minTitleLength = isMediaFeed ? MEDIA_MIN_TITLE_LENGTH : FILTER_CONFIG.minTitleLength;
     const filteredItems = rawItems
-      .filter((item) => !shouldFilterOut(item)) // Apply filtering
+      .filter((item) => !shouldFilterOut(item, { minTitleLength })) // Apply filtering
       .map((item) => ({
         sourceId: buildManagedSourceId(options.feedKey || "news", feedConfig),
         sourceKey: buildManagedSourceKey(
@@ -3506,7 +3422,7 @@ async function parseFeed(feedConfig, options = {}) {
         url: toPlainText(item.link), // Use 'url' instead of 'link' for consistency with components
         link: toPlainText(item.link), // Keep 'link' for backward compatibility
         canonicalUrl: normalizeUrl(item.link) || "",
-        image: extractImage(item),
+        image: normalizeImageUrl(extractImage(item)) || feedArtwork,
         source: extractSource(item, feedConfig.source), // Outlet / publisher source
         author: extractAuthor(item),
         publishedAt: normalizePublishedAt(item.pubDate || item.isoDate),
@@ -3724,7 +3640,7 @@ function isCacheValid(cacheKey) {
   return Boolean(cached.data);
 }
 
-exports.handler = async (event, _context) => {
+async function handleRequest(event, _context) {
   const {
     type = "news",
     category,
@@ -4517,7 +4433,41 @@ exports.handler = async (event, _context) => {
   }
 };
 
+// Every response passes through the shared curation rules before it leaves
+// this function (content-curation.cjs): items past the age limit for their
+// type are dropped, promos and non-English items are removed, and no outlet
+// gets more than 3 of any 10 headlines. Cached and saved snapshots are
+// re-checked on every response, so an old snapshot can't resurface old news.
+const SLOW_CATEGORIES = new Set(["lifestyle", "culture"]);
+
+function curateResponse(event = {}, response = {}) {
+  if (!response || response.statusCode !== 200 || !response.body) return response;
+  let payload;
+  try {
+    payload = JSON.parse(response.body);
+  } catch {
+    return response;
+  }
+  if (!payload || !Array.isArray(payload.data)) return response;
+
+  const params = event.queryStringParameters || {};
+  const isSearch = Boolean(params.search && String(params.search).trim());
+  const requestedType = String(params.type || "news").toLowerCase();
+  const type = isSearch ? "search" : requestedType;
+  const slow = SLOW_CATEGORIES.has(String(params.category || "").toLowerCase());
+  const data = curateItems(payload.data, { type, slow });
+  return {
+    ...response,
+    body: JSON.stringify({ ...payload, data, count: data.length }),
+  };
+}
+
+exports.handler = async (event, context) => curateResponse(event, await handleRequest(event, context));
+
 exports.RSS_FEEDS = RSS_FEEDS;
+exports.parseFeed = parseFeed;
+exports.dedupeItems = dedupeItems;
+exports.isMediaFileUrl = isMediaFileUrl;
 exports.buildManagedSourceId = buildManagedSourceId;
 exports.buildManagedSourceKey = buildManagedSourceKey;
 exports.getManagedSources = getManagedSources;

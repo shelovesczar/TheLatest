@@ -137,10 +137,54 @@ const socialFeeds = [
     { platform: "Bluesky", source: "Artforum", category: "culture", url: "https://bsky.app/profile/artforum.com/rss" },
 ];
 
+// Accounts curated for a specific menu page (section-sources.json, e.g. NBA
+// reporters for Basketball). Each is tagged with the sections it belongs to;
+// a sub-page shows its own accounts' posts first, then posts from its
+// category's accounts that mention the topic. An account already listed above
+// just gains the section tag.
+const { listSections } = require("./section-config.cjs");
+
+// Section base catalogs → the social categories above.
+const SOCIAL_CATEGORY_FOR_BASE = {
+  news: "news",
+  politics: "politics",
+  tech: "tech",
+  business: "business",
+  sports: "sports",
+  entertainment: "entertainment",
+  lifestyle: "lifestyle",
+  culture: "culture",
+};
+
+const withSectionFeeds = (feeds = []) => {
+  const byUrl = new Map(feeds.map((feed) => [feed.url, { ...feed, sections: [...(feed.sections || [])] }]));
+  listSections().forEach((section) => {
+    const category = SOCIAL_CATEGORY_FOR_BASE[section.baseKey] || "news";
+    (section.sources?.social || []).forEach((entry) => {
+      if (!entry?.url) return;
+      const existing = byUrl.get(entry.url);
+      if (existing) {
+        if (!existing.sections.includes(section.slug)) existing.sections.push(section.slug);
+        return;
+      }
+      byUrl.set(entry.url, {
+        platform: entry.platform || "Bluesky",
+        source: entry.source,
+        category,
+        url: entry.url,
+        sections: [section.slug],
+        ...(entry.lean ? { lean: entry.lean } : {}),
+      });
+    });
+  });
+  return [...byUrl.values()];
+};
+
 module.exports = {
   CATEGORY_FEEDS,
   CATEGORY_TAGS,
-  socialFeeds: socialFeeds.map((feed) => ({
+  SOCIAL_CATEGORY_FOR_BASE,
+  socialFeeds: withSectionFeeds(socialFeeds).map((feed) => ({
     ...feed,
     tags: CATEGORY_TAGS[feed.category] || [],
   })),

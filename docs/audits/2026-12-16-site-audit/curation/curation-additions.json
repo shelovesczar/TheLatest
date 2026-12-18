@@ -1,0 +1,485 @@
+{
+ "home-garden": {
+  "keywords": [],
+  "news": [],
+  "opinions": [
+   {
+    "source": "Remodelista",
+    "url": "https://www.remodelista.com/feed/"
+   },
+   {
+    "source": "McMansion Hell",
+    "url": "https://mcmansionhell.com/rss"
+   },
+   {
+    "source": "Curbed",
+    "url": "https://www.curbed.com/rss/index.xml",
+    "match": true
+   }
+  ],
+  "videos": [
+   {
+    "source": "Apartment Therapy",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCY04Nk2nZkUkT4hqf_7suZA"
+   }
+  ],
+  "podcasts": [],
+  "social": []
+ },
+ "celebrities": {
+  "keywords": [],
+  "news": [],
+  "opinions": [
+   {
+    "source": "Jezebel",
+    "url": "https://www.jezebel.com/rss",
+    "match": true
+   },
+   {
+    "source": "Slate Culture",
+    "url": "https://slate.com/feeds/culture.rss",
+    "match": true
+   },
+   {
+    "source": "The Ankler",
+    "url": "https://theankler.com/feed",
+    "match": true
+   }
+  ],
+  "videos": [],
+  "podcasts": [
+   {
+    "source": "Who? Weekly",
+    "url": "https://rss.amperwave.net/v2/feed/audacynetwork/who-weekly"
+   },
+   {
+    "source": "Armchair Expert",
+    "url": "https://rss.art19.com/armchair-expert",
+    "match": true
+   },
+   {
+    "source": "Normal Gossip",
+    "url": "https://publicfeeds.net/f/3492/feed-rss.xml"
+   },
+   {
+    "source": "Celebrity Memoir Book Club",
+    "url": "https://feeds.megaphone.fm/GTLLC5365207749"
+   }
+  ],
+  "social": []
+ },
+ "tennis": {
+  "keywords": [],
+  "news": [],
+  "opinions": [
+   {
+    "source": "Bounces (Ben Rothenberg)",
+    "url": "https://benrothenberg.substack.com/feed"
+   },
+   {
+    "source": "Tennis Majors",
+    "url": "https://www.tennismajors.com/feed"
+   }
+  ],
+  "videos": [
+   {
+    "source": "ATP Tour",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCY_5h5zaSwN7Or4kIJDYNXA"
+   },
+   {
+    "source": "WTA",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaBIVVpHjq6j3tSyxwTE-8Q"
+   }
+  ],
+  "podcasts": [],
+  "social": []
+ },
+ "polls": {
+  "keywords": [],
+  "news": [],
+  "opinions": [
+   {
+    "source": "Pew Research Center",
+    "url": "https://www.pewresearch.org/feed/",
+    "lean": "center",
+    "match": true
+   },
+   {
+    "source": "Strength In Numbers (G. Elliott Morris)",
+    "url": "https://www.gelliottmorris.com/feed",
+    "lean": "left"
+   },
+   {
+    "source": "Good Authority",
+    "url": "https://goodauthority.org/feed/",
+    "lean": "center",
+    "match": true
+   },
+   {
+    "source": "The Downballot",
+    "url": "https://www.the-downballot.com/feed",
+    "lean": "left"
+   },
+   {
+    "source": "Silver Bulletin",
+    "url": "https://www.natesilver.net/feed",
+    "lean": "center",
+    "match": true
+   },
+   {
+    "source": "AEI",
+    "url": "https://www.aei.org/feed/",
+    "lean": "right",
+    "match": true
+   }
+  ],
+  "videos": [],
+  "podcasts": [],
+  "social": []
+ },
+ "music": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [],
+  "podcasts": [
+   {
+    "source": "Song Exploder",
+    "url": "https://feed.songexploder.net/SongExploder"
+   },
+   {
+    "source": "Sound Opinions",
+    "url": "https://feeds.simplecast.com/nvUUFpwZ"
+   },
+   {
+    "source": "Broken Record",
+    "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/ff0ba2f2-f33c-4193-aba2-ae32006cd633/11c188a1-cb86-4869-9c57-ae32006cd63c/podcast.rss"
+   },
+   {
+    "source": "Questlove Supreme",
+    "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/86918ee4-4aa4-497b-995a-ae32006cd4b7/ee132490-ba24-4965-b558-ae32006cd4c0/podcast.rss"
+   }
+  ],
+  "social": []
+ },
+ "ceos": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [
+   {
+    "source": "Stanford GSB",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCGwuxdEeCf0TIA2RbPOj-8g",
+    "match": true
+   }
+  ],
+  "podcasts": [
+   {
+    "source": "Masters of Scale",
+    "url": "https://rss.art19.com/masters-of-scale"
+   },
+   {
+    "source": "How I Built This",
+    "url": "https://feeds.megaphone.fm/VMP2035168248"
+   },
+   {
+    "source": "The Diary of a CEO",
+    "url": "https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn",
+    "match": true
+   }
+  ],
+  "social": []
+ },
+ "deals": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [],
+  "podcasts": [
+   {
+    "source": "Money Stuff",
+    "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/ee4336cb-155f-4488-90e0-b1400134e40e/77e6a3a7-290d-4a82-8164-b14001353ef2/podcast.rss"
+   },
+   {
+    "source": "Odd Lots",
+    "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/podcast.rss",
+    "match": true
+   },
+   {
+    "source": "Capital Allocators",
+    "url": "https://rss.libsyn.com/shows/94820/destinations/482814.xml"
+   }
+  ],
+  "social": []
+ },
+ "fashion": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [
+   {
+    "source": "Highsnobiety",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNe161YMUykW264kFe5PWxA"
+   }
+  ],
+  "podcasts": [
+   {
+    "source": "Fashion Neurosis",
+    "url": "https://feeds.megaphone.fm/fashionneurosis"
+   }
+  ],
+  "social": []
+ },
+ "books": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [
+   {
+    "source": "Barnes & Noble",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCu1GZXTV6izr6UPuHPrM41w"
+   },
+   {
+    "source": "BookTV (C-SPAN)",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCY-0eE6fX-tkicr2mh8e_kA"
+   },
+   {
+    "source": "New York Public Library",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxH6RUpdRmQhzgUQ_BlRQmA"
+   },
+   {
+    "source": "Politics and Prose",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCT83IOUtKdPUL9hOzYjxbcQ"
+   }
+  ],
+  "podcasts": [
+   {
+    "source": "Fated Mates",
+    "url": "https://feeds.captivate.fm/fatedmates/"
+   },
+   {
+    "source": "The Book Review (NYT)",
+    "url": "https://feeds.simplecast.com/zyaxg_KL"
+   },
+   {
+    "source": "What Should I Read Next?",
+    "url": "https://rss.pdrl.fm/009d1c/feeds.megaphone.fm/ARML2867767043"
+   },
+   {
+    "source": "Book Riot",
+    "url": "https://rss.pdrl.fm/bddf6c/feeds.megaphone.fm/RNMG7301081241"
+   }
+  ],
+  "social": []
+ },
+ "media-industry": {
+  "keywords": [],
+  "news": [],
+  "opinions": [
+   {
+    "source": "The Ankler",
+    "url": "https://theankler.com/feed"
+   }
+  ],
+  "videos": [
+   {
+    "source": "Ad Age",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrEDkq2oTzmghi63bivFyPA"
+   }
+  ],
+  "podcasts": [],
+  "social": []
+ },
+ "basketball": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [
+   {
+    "source": "WNBA",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCO9a_ryN_l7DIDS-VIt-zmw"
+   },
+   {
+    "source": "NBA",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWJ2lWNubArHWmf3FIHbfcQ"
+   }
+  ],
+  "podcasts": [],
+  "social": []
+ },
+ "baseball": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [
+   {
+    "source": "Jomboy Media",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCl9E4Zxa8CVr2LBLD0_TaNg",
+    "match": true
+   }
+  ],
+  "podcasts": [],
+  "social": []
+ },
+ "golf": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [
+   {
+    "source": "Golf Channel",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5igJFdBQVqg7hXFI7075OQ"
+   },
+   {
+    "source": "PGA TOUR",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKwGZZMrhNYKzucCtTPY2Nw"
+   }
+  ],
+  "podcasts": [],
+  "social": []
+ },
+ "family": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [
+   {
+    "source": "Child Mind Institute",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJWqhYTN2h00RsOBQSFEytg"
+   },
+   {
+    "source": "Understood",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbXMoF3-74hj2lhLCIp3C-A"
+   },
+   {
+    "source": "PBS KIDS for Parents",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCuKgGov3NifIuVhS3U3ZDbw"
+   }
+  ],
+  "podcasts": [],
+  "social": []
+ },
+ "cars": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [
+   {
+    "source": "Hagerty",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLgEVx4mzk3T3mzgbKG54Eg"
+   }
+  ],
+  "podcasts": [],
+  "social": []
+ },
+ "lifestyle": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [
+   {
+    "source": "Mayo Clinic",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8fQzKHIhSoZeSq3bwQx4mw",
+    "match": true
+   }
+  ],
+  "podcasts": [],
+  "social": []
+ },
+ "cybersecurity": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [],
+  "podcasts": [
+   {
+    "source": "Darknet Diaries",
+    "url": "https://feeds.megaphone.fm/darknetdiaries"
+   }
+  ],
+  "social": []
+ },
+ "gaming": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [],
+  "podcasts": [
+   {
+    "source": "Giant Bombcast",
+    "url": "https://www.spreaker.com/show/5928697/episodes/feed"
+   }
+  ],
+  "social": []
+ },
+ "movies": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [],
+  "podcasts": [
+   {
+    "source": "Awards Chatter (THR)",
+    "url": "https://feeds.megaphone.fm/awardschatter"
+   }
+  ],
+  "social": []
+ },
+ "supreme-court": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [],
+  "podcasts": [
+   {
+    "source": "Serious Trouble",
+    "url": "https://api.substack.com/feed/podcast/906465.rss"
+   }
+  ],
+  "social": []
+ },
+ "congress": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [
+   {
+    "source": "Roll Call",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEpx2l9WZ3jyCCcCKheKi4g"
+   }
+  ],
+  "podcasts": [],
+  "social": []
+ },
+ "soccer": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [
+   {
+    "source": "Men in Blazers",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCwWgXewMHxlPkP5FkxoZvKQ"
+   },
+   {
+    "source": "Sky Sports Football",
+    "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZ7wY7MRDSygp63HIEfdQZA"
+   }
+  ],
+  "podcasts": [],
+  "social": []
+ },
+ "streaming": {
+  "keywords": [],
+  "news": [],
+  "opinions": [],
+  "videos": [],
+  "podcasts": [
+   {
+    "source": "The Town with Matthew Belloni",
+    "url": "https://feeds.megaphone.fm/the-town-with-matthew-belloni"
+   }
+  ],
+  "social": []
+ },
+ "_note": "Added 12/17/2026 from candidates.json via discover.cjs (live-checked: newest item <=7 days, <=10 for podcasts; English by the site rule)."
+}

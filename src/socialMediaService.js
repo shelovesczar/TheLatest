@@ -107,6 +107,42 @@ export const fetchSocialFeedPosts = async (topic = '', limit = 12, category = ''
   }
 }
 
+/**
+ * Social posts for a menu category or sub-page. The server picks the page's
+ * own curated accounts, then on-topic posts from its category, in English and
+ * recent (netlify/functions/fetchSocialFeeds.js, buildSectionPosts). Never
+ * broadens to unrelated accounts. Falls back to the browser's last copy.
+ */
+export const getSectionSocialPosts = async (sectionSlug, count = 6) => {
+  if (!sectionSlug) return []
+  const cacheTopic = `section:${sectionSlug}`
+  const fetchSize = Math.max(count, 12)
+  const freshCached = getCachedSocialPosts(cacheTopic, fetchSize, false)
+  if (freshCached && freshCached.length > 0) {
+    return freshCached.slice(0, count)
+  }
+
+  if (socialFeedsAvailable) {
+    try {
+      const response = await axios.get(SOCIAL_FEEDS_API, {
+        params: { section: sectionSlug, limit: fetchSize },
+        timeout: 25000
+      })
+      const posts = normalizeSocialPosts(response?.data?.data || [])
+      if (posts.length > 0) {
+        cacheSocialPosts(cacheTopic, fetchSize, posts)
+        return posts.slice(0, count)
+      }
+    } catch (error) {
+      if (shouldDisableSocialFeeds(error)) socialFeedsAvailable = false
+      console.warn(`[Social] Section posts unavailable for ${sectionSlug}: ${error?.message || 'request failed'}`)
+    }
+  }
+
+  const staleCached = getCachedSocialPosts(cacheTopic, fetchSize, true)
+  return staleCached ? staleCached.slice(0, count) : []
+}
+
 export const getRandomTrendingPosts = async (count = 6, topic = '', category = '') => {
   // Posts are cached under the size they were fetched at (at least 12).
   const fetchSize = Math.max(count, 12)

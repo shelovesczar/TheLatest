@@ -1,0 +1,314 @@
+{
+  "entertainment": {
+    "keywords": ["hollywood", "box office", "film", "movie", "tv series", "television", "streaming", "netflix", "album", "singer", "rapper", "actor", "actress", "celebrity", "premiere", "trailer", "oscar", "grammy", "emmy", "golden globe", "late-night", "showrunner", "pop culture", "concert", "red carpet"],
+    "news": [
+      {"source": "Variety", "url": "https://variety.com/feed/"},
+      {"source": "The Hollywood Reporter", "url": "https://www.hollywoodreporter.com/feed/"},
+      {"source": "Deadline", "url": "https://deadline.com/feed/"},
+      {"source": "Entertainment Weekly", "url": "https://feeds-api.dotdashmeredith.com/v1/rss/google/06e092d0-4dff-468a-93db-8d6a995730b4"},
+      {"source": "Los Angeles Times Entertainment & Arts", "url": "https://www.latimes.com/entertainment-arts/rss2.0.xml"},
+      {"source": "TheWrap", "url": "https://www.thewrap.com/feed/"},
+      {"source": "Vulture", "url": "http://feeds.feedburner.com/nymag/vulture"}
+    ],
+    "opinions": [
+      {"source": "The New Yorker Culture", "url": "https://www.newyorker.com/feed/culture"},
+      {"source": "Slate Culture", "url": "https://slate.com/feeds/culture.rss"},
+      {"source": "RogerEbert.com", "url": "https://www.rogerebert.com/feed"},
+      {"source": "Vox Culture", "url": "https://www.vox.com/rss/culture/index.xml"},
+      {"source": "Slant Magazine", "url": "https://www.slantmagazine.com/feed/"}
+    ],
+    "videos": [
+      {"source": "Variety", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgRQHK8Ttr1j9xCEpCAlgbQ"},
+      {"source": "The Hollywood Reporter", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZ8Sxmkweh65HetaZfR8YuA"},
+      {"source": "Entertainment Tonight", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCdtXPiqI2cLorKaPrfpKc4g"},
+      {"source": "Deadline Hollywood", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0fTbhgouDMneMzSluKaXAA"},
+      {"source": "Vulture", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCG-cY3xD3S-oEkdM_5xHMxw"},
+      {"source": "Jimmy Kimmel Live", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCa6vGFO9ty8v5KZJXQxdhaw"},
+      {"source": "The Tonight Show Starring Jimmy Fallon", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8-Th83bH_thdKZDJCrn88g"}
+    ],
+    "podcasts": [
+      {"source": "Pop Culture Happy Hour (NPR)", "url": "https://feeds.npr.org/510282/podcast.xml"},
+      {"source": "The Big Picture (The Ringer)", "url": "https://feeds.megaphone.fm/the-big-picture"},
+      {"source": "The Watch (The Ringer)", "url": "https://feeds.megaphone.fm/the-watch"},
+      {"source": "The Town with Matthew Belloni", "url": "https://feeds.megaphone.fm/the-town-with-matthew-belloni"},
+      {"source": "Fresh Air (NPR)", "url": "https://feeds.npr.org/381444908/podcast.xml"},
+      {"source": "Las Culturistas", "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/f6816727-c503-47ac-a7ac-ae2700391b1e/935c500f-8bb0-436b-ba7f-ae2700391b49/podcast.rss"}
+    ],
+    "social": [
+      {"platform": "Bluesky", "source": "The Hollywood Reporter", "url": "https://bsky.app/profile/thr.com/rss"},
+      {"platform": "Bluesky", "source": "Deadline", "url": "https://bsky.app/profile/deadline.com/rss"},
+      {"platform": "Bluesky", "source": "Vulture", "url": "https://bsky.app/profile/vulture.com/rss"},
+      {"platform": "Bluesky", "source": "Entertainment Weekly", "url": "https://bsky.app/profile/ew.com/rss"},
+      {"platform": "Bluesky", "source": "The A.V. Club", "url": "https://bsky.app/profile/avclub.com/rss"},
+      {"platform": "Bluesky", "source": "IndieWire", "url": "https://bsky.app/profile/indiewire.com/rss"}
+    ],
+    "gaps": "Variety and Pitchfork Bluesky accounts dormant (>1 yr). Guardian feeds return 403 to the verifier. Fresh Air is general-interest (culture-heavy) - keyword filter it. Kimmel/Fallon channels include political monologue clips; keyword filter should drop those."
+  },
+  "tv": {
+    "keywords": ["tv series", "television", "season finale", "season premiere", "series premiere", "showrunner", "episode", "renewed", "canceled", "cancelled", "miniseries", "limited series", "sitcom", "tv network", "ratings", "nielsen", "emmy", "spinoff", "reboot", "recap", "late-night", "hbo", "new season", "cast as series regular", "pilot order"],
+    "news": [
+      {"source": "Variety TV", "url": "https://variety.com/v/tv/feed/"},
+      {"source": "The Hollywood Reporter TV", "url": "https://www.hollywoodreporter.com/c/tv/feed/"},
+      {"source": "Deadline TV", "url": "https://deadline.com/v/tv/feed/"},
+      {"source": "TVLine", "url": "https://tvline.com/feed/"},
+      {"source": "IndieWire TV", "url": "https://www.indiewire.com/t/tv/feed/"},
+      {"source": "NYT Television", "url": "https://rss.nytimes.com/services/xml/rss/nyt/Television.xml"}
+    ],
+    "opinions": [
+      {"source": "The Hollywood Reporter TV Reviews", "url": "https://www.hollywoodreporter.com/c/tv/tv-reviews/feed/"},
+      {"source": "Variety TV Reviews", "url": "https://variety.com/v/tv/reviews/feed/"},
+      {"source": "Decider (Stream It or Skip It)", "url": "https://decider.com/feed/"},
+      {"source": "Vulture (recaps & criticism)", "url": "http://feeds.feedburner.com/nymag/vulture"}
+    ],
+    "videos": [
+      {"source": "TV Insider", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPUiZbTPteSocU0GJNjzGgQ"},
+      {"source": "Vulture", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCG-cY3xD3S-oEkdM_5xHMxw"},
+      {"source": "HBO Max", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCx-KWLTKlB83hDI6UKECtJQ"},
+      {"source": "Peacock", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPgMAS8woHJ_o_OZdTR7kcQ"},
+      {"source": "The Tonight Show Starring Jimmy Fallon", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8-Th83bH_thdKZDJCrn88g"},
+      {"source": "Jimmy Kimmel Live", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCa6vGFO9ty8v5KZJXQxdhaw"}
+    ],
+    "podcasts": [
+      {"source": "The Watch (The Ringer)", "url": "https://feeds.megaphone.fm/the-watch"},
+      {"source": "The Prestige TV Podcast (The Ringer)", "url": "https://feeds.megaphone.fm/tvconcierge"},
+      {"source": "Watch What Crappens", "url": "https://feeds.acast.com/public/shows/6958077f1002b08bc8529c23"},
+      {"source": "Pop Culture Happy Hour (NPR)", "url": "https://feeds.npr.org/510282/podcast.xml"},
+      {"source": "Streaming Things", "url": "https://feeds.acast.com/public/shows/65df83fb542232001502084a"}
+    ],
+    "social": [
+      {"platform": "Bluesky", "source": "TVLine", "url": "https://bsky.app/profile/tvline.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Alan Sepinwall (Rolling Stone)", "url": "https://bsky.app/profile/sepinwall.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Daniel Fienberg (THR)", "url": "https://bsky.app/profile/thefienprint.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Eric Deggans (NPR)", "url": "https://bsky.app/profile/edeggans.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Joe Adalian (Vulture)", "url": "https://bsky.app/profile/tvmojoe.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Lesley Goldberg (THR)", "url": "https://bsky.app/profile/snoodit.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Rick Porter (THR)", "url": "https://bsky.app/profile/rickporter.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Mo Ryan", "url": "https://bsky.app/profile/moryan.bsky.social/rss"}
+    ],
+    "gaps": "AV Club RSS broken (malformed / dead 'Hello world' feed); Vulture TV-only feed 404 (use main Vulture feed + keywords). TVLine YouTube feed returned 503 on every attempt (unverified, excluded). Critic Bluesky accounts mix personal/political posts - keep keyword filter on."
+  },
+  "movies": {
+    "keywords": ["film", "movie", "box office", "director", "screenplay", "trailer", "sequel", "franchise", "oscar", "academy awards", "film festival", "cannes", "sundance", "venice", "premiere", "studio", "theatrical", "opening weekend", "biopic", "cinema", "marvel", "a24", "filmmaker"],
+    "news": [
+      {"source": "Variety Film", "url": "https://variety.com/v/film/feed/"},
+      {"source": "Deadline Film", "url": "https://deadline.com/v/film/feed/"},
+      {"source": "The Hollywood Reporter Movies", "url": "https://www.hollywoodreporter.com/c/movies/feed/"},
+      {"source": "IndieWire Film", "url": "https://www.indiewire.com/t/film/feed/"},
+      {"source": "/Film", "url": "https://www.slashfilm.com/feed/"},
+      {"source": "Collider Movies", "url": "https://collider.com/feed/category/movies/"},
+      {"source": "Deadline Box Office", "url": "https://deadline.com/v/box-office/feed/"},
+      {"source": "NYT Movies", "url": "https://rss.nytimes.com/services/xml/rss/nyt/Movies.xml"},
+      {"source": "Screen Rant Movies (cap 2)", "url": "https://screenrant.com/feed/movies/"}
+    ],
+    "opinions": [
+      {"source": "RogerEbert.com Reviews", "url": "https://www.rogerebert.com/reviews/feed"},
+      {"source": "The Hollywood Reporter Movie Reviews", "url": "https://www.hollywoodreporter.com/c/movies/movie-reviews/feed/"},
+      {"source": "Variety Film Reviews", "url": "https://variety.com/v/film/reviews/feed/"},
+      {"source": "IndieWire Reviews", "url": "https://www.indiewire.com/t/reviews/feed/"},
+      {"source": "Slant Magazine", "url": "https://www.slantmagazine.com/feed/"}
+    ],
+    "videos": [
+      {"source": "Rotten Tomatoes Trailers", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCi8e0iOVk1fEOogdfu4YgfA"},
+      {"source": "IndieWire", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCtHwCi9Em8nWcpyF4z3aTNw"},
+      {"source": "Ringer Movies", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCowq59Fx3ykFKujwDcisqPQ"},
+      {"source": "Deadline Hollywood", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0fTbhgouDMneMzSluKaXAA"},
+      {"source": "Variety", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgRQHK8Ttr1j9xCEpCAlgbQ"},
+      {"source": "Vanity Fair", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCIsbLox_y9dCIMLd8tdC6qg"},
+      {"source": "ScreenRant (cap 2)", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2iUwfYi_1FCGGqhOUNx-iA"}
+    ],
+    "podcasts": [
+      {"source": "The Big Picture (The Ringer)", "url": "https://feeds.megaphone.fm/the-big-picture"},
+      {"source": "Filmspotting", "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/d28227f8-56d8-46d9-b2c5-b3d3012db5ab/83c52568-54c6-438a-8751-b3d3012db5c3/podcast.rss"},
+      {"source": "The Rewatchables (The Ringer)", "url": "https://feeds.megaphone.fm/the-rewatchables"},
+      {"source": "Awards Circuit (Variety)", "url": "https://www.omnycontent.com/d/playlist/06637884-f948-4c29-b49f-b46601231148/20f45416-bc26-4c34-8c72-b480014779ed/5d441cdf-be2c-4584-8278-b480014779fb/podcast.rss"},
+      {"source": "The Next Picture Show", "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/81061d4f-3e05-4354-a8f2-b441013e0ddc/c493e4ba-8ddc-431b-af4f-b441013e0de6/podcast.rss"}
+    ],
+    "social": [
+      {"platform": "Bluesky", "source": "IndieWire", "url": "https://bsky.app/profile/indiewire.com/rss"},
+      {"platform": "Bluesky", "source": "RogerEbert.com", "url": "https://bsky.app/profile/ebertvoices.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "/Film", "url": "https://bsky.app/profile/slashfilm.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Letterboxd", "url": "https://bsky.app/profile/letterboxd.social/rss"},
+      {"platform": "Bluesky", "source": "Film Comment", "url": "https://bsky.app/profile/filmcomment.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Box Office Theory", "url": "https://bsky.app/profile/boxofficetheory.com/rss"},
+      {"platform": "Bluesky", "source": "Matt Zoller Seitz (RogerEbert.com/Vulture)", "url": "https://bsky.app/profile/mattzollerseitz.bsky.social/rss"}
+    ],
+    "gaps": "The Numbers / Box Office Mojo have no working news RSS (404); Boxoffice Pro 403 - Deadline Box Office feed covers it. Awards Chatter (THR, https://feeds.megaphone.fm/awardschatter) is live (1 day) but failed the verifier's English heuristic (titles are guest names) - plausible manual add. Kyle Buchanan, David Ehrlich, Alison Willmore, Scott Feinberg Bluesky accounts are dormant."
+  },
+  "music": {
+    "keywords": ["album", "single", "song", "singer", "rapper", "band", "tour", "concert", "billboard", "hot 100", "chart", "grammy", "music video", "record label", "festival lineup", "tiny desk", "mixtape", "setlist", "musician", "k-pop", "country music", "hip-hop", "new music"],
+    "news": [
+      {"source": "Billboard", "url": "https://www.billboard.com/c/music/feed/"},
+      {"source": "Pitchfork News", "url": "https://pitchfork.com/rss/news/"},
+      {"source": "Rolling Stone Music", "url": "https://www.rollingstone.com/music/feed/"},
+      {"source": "Stereogum", "url": "https://www.stereogum.com/feed/"},
+      {"source": "Consequence", "url": "https://consequence.net/feed/"},
+      {"source": "NME Music News", "url": "https://www.nme.com/news/music/feed"},
+      {"source": "NPR Music", "url": "https://feeds.npr.org/1039/rss.xml"},
+      {"source": "Variety Music", "url": "https://variety.com/v/music/feed/"},
+      {"source": "NYT Music", "url": "https://rss.nytimes.com/services/xml/rss/nyt/Music.xml"},
+      {"source": "SPIN", "url": "https://www.spin.com/feed/"}
+    ],
+    "opinions": [
+      {"source": "Pitchfork Album Reviews", "url": "https://pitchfork.com/feed/feed-album-reviews/rss"},
+      {"source": "Stereogum Reviews / Album of the Week", "url": "https://www.stereogum.com/category/reviews/feed/"},
+      {"source": "PopMatters", "url": "https://www.popmatters.com/feed"},
+      {"source": "The Quietus", "url": "https://thequietus.com/feed/"},
+      {"source": "Paste Music", "url": "https://www.pastemagazine.com/music/feed"}
+    ],
+    "videos": [
+      {"source": "Billboard", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsVcseUYbYjldc-XgcsiEbg"},
+      {"source": "Rolling Stone", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-JblcinswY50lrUdSaRNEg"},
+      {"source": "NPR Music (Tiny Desk)", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC4eYXhJI4-7wSWc8UNRwD4A"},
+      {"source": "KEXP", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3I2GFN_F8WudD_2jUZbojA"},
+      {"source": "COLORS", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2Qw1dzXDBAZPwS7zm37g8g"},
+      {"source": "NME", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiTFwf4VFGMyfg3cQlXP9JQ"},
+      {"source": "Pitchfork", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7kI8WjpCfFoMSNDuRh_4lA"}
+    ],
+    "podcasts": [
+      {"source": "Switched on Pop", "url": "https://feeds.megaphone.fm/switchedonpop"},
+      {"source": "Song Exploder", "url": "http://feed.songexploder.net/SongExploder"},
+      {"source": "NPR Music / All Songs Considered", "url": "https://feeds.npr.org/510019/podcast.xml"},
+      {"source": "Pop Shop Podcast (Billboard)", "url": "https://feeds.megaphone.fm/PMC1900238962"},
+      {"source": "Sound Opinions", "url": "https://rss.art19.com/sound-opinions"},
+      {"source": "Bandsplain (The Ringer)", "url": "https://feeds.megaphone.fm/GLT3365274141"}
+    ],
+    "social": [
+      {"platform": "Bluesky", "source": "Billboard", "url": "https://bsky.app/profile/billboard.com/rss"},
+      {"platform": "Bluesky", "source": "Rolling Stone", "url": "https://bsky.app/profile/rollingstone.com/rss"},
+      {"platform": "Bluesky", "source": "Stereogum", "url": "https://bsky.app/profile/stereogum.com/rss"},
+      {"platform": "Bluesky", "source": "Paste Magazine", "url": "https://bsky.app/profile/pastemagazine.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "NME", "url": "https://bsky.app/profile/nme.com/rss"},
+      {"platform": "Bluesky", "source": "Chris Willman (Variety)", "url": "https://bsky.app/profile/cwillman.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Ann Powers (NPR Music)", "url": "https://bsky.app/profile/annkpowers.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Stephen Thompson (NPR Music)", "url": "https://bsky.app/profile/idislikestephen.bsky.social/rss"}
+    ],
+    "gaps": "Popcast (NYT) last episode 12.8 days ago - excluded. Rolling Stone album-review and Consequence review feeds stale (>12 days). Pitchfork, Consequence, BrooklynVegan Bluesky accounts dormant. Pitchfork YouTube posts ~weekly (newest 5.5d). Variety Music feed mixes agency news - keyword filter needed."
+  },
+  "books": {
+    "keywords": ["book", "novel", "author", "novelist", "memoir", "publisher", "publishing", "bestseller", "fiction", "nonfiction", "poetry", "poet", "booker prize", "pulitzer", "national book award", "literary", "bookstore", "library", "audiobook", "book review", "book club", "debut novel", "imprint", "reading"],
+    "news": [
+      {"source": "Publishers Weekly", "url": "https://www.publishersweekly.com/pw/feeds/recent/index.xml"},
+      {"source": "NYT Books", "url": "https://rss.nytimes.com/services/xml/rss/nyt/Books.xml"},
+      {"source": "NPR Books", "url": "https://feeds.npr.org/1032/rss.xml"},
+      {"source": "Literary Hub", "url": "https://lithub.com/feed/"},
+      {"source": "Book Riot", "url": "https://bookriot.com/feed/"},
+      {"source": "Los Angeles Times Books", "url": "https://www.latimes.com/entertainment-arts/books/rss2.0.xml"}
+    ],
+    "opinions": [
+      {"source": "Electric Literature", "url": "https://electricliterature.com/feed/"},
+      {"source": "Literary Hub (essays & reviews)", "url": "https://lithub.com/feed/"},
+      {"source": "NYT Book Review", "url": "https://rss.nytimes.com/services/xml/rss/nyt/Books.xml"},
+      {"source": "The Paris Review Daily", "url": "https://www.theparisreview.org/blog/feed/"}
+    ],
+    "videos": [
+      {"source": "Penguin Random House", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC4OnzY1OgwUE0XPAHpqlcvQ"},
+      {"source": "Simon & Schuster Books", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC76b6XAkcfMLqgCV4xBuoTQ"},
+      {"source": "Kirkus Reviews (Fully Booked)", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCu3ijbKnyedhK7dk46hb_ng"}
+    ],
+    "podcasts": [
+      {"source": "The Book Review (NYT)", "url": "http://www.nytimes.com/services/xml/rss/nyt/podcasts/bookupdate.xml"},
+      {"source": "NPR's Book of the Day", "url": "https://feeds.npr.org/510364/podcast.xml"},
+      {"source": "What Should I Read Next?", "url": "https://rss.art19.com/what-should-i-read-next"},
+      {"source": "Otherppl with Brad Listi", "url": "https://feeds.megaphone.fm/LIT6027327548"},
+      {"source": "Book Club for Masochists", "url": "https://feeds.libsyn.com/79435/rss"}
+    ],
+    "social": [
+      {"platform": "Bluesky", "source": "Lit Hub", "url": "https://bsky.app/profile/literaryhub.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Publishers Weekly", "url": "https://bsky.app/profile/publisherswkly.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Electric Literature", "url": "https://bsky.app/profile/electricliterature.com/rss"},
+      {"platform": "Bluesky", "source": "The Paris Review", "url": "https://bsky.app/profile/parisreview.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "The New York Review of Books", "url": "https://bsky.app/profile/nybooks.com/rss"},
+      {"platform": "Bluesky", "source": "Granta", "url": "https://bsky.app/profile/grantamag.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Ron Charles (Washington Post)", "url": "https://bsky.app/profile/roncharles.bsky.social/rss"}
+    ],
+    "gaps": "VIDEOS short (3 of 5): Barnes & Noble (UCu1GZXTV6izr6UPuHPrM41w), Powell's, NYPL, Politics & Prose, Waterstones, Goodreads, BookTV (UCY-0eE6fX-tkicr2mh8e_kA), Macmillan USA, Little Brown, Reese's Book Club YouTube feeds all returned HTTP 503 on repeated attempts (YouTube throttling) - retry later. Guardian books + Guardian Books podcast 403; Kirkus RSS has no dates; LARB 403; NYRB site feed empty; Book Riot Bluesky dormant. Fated Mates (romance) podcast live but failed English heuristic."
+  },
+  "celebrities": {
+    "keywords": ["celebrity", "celebrities", "actress", "red carpet", "dating", "boyfriend", "girlfriend", "engaged", "engagement", "wedding", "divorce", "split", "pregnant", "relationship", "romance", "reality star", "kardashian", "royal family", "met gala", "instagram post", "feud", "breakup", "pop star", "hollywood couple"],
+    "news": [
+      {"source": "People", "url": "https://feeds-api.dotdashmeredith.com/v1/rss/google/6bb3396f-8157-4dc5-8fcf-c1bd9d415be8"},
+      {"source": "E! News", "url": "https://www.eonline.com/syndication/feeds/rssfeeds/topstories.xml"},
+      {"source": "Us Weekly", "url": "https://www.usmagazine.com/feed/"},
+      {"source": "Entertainment Weekly", "url": "https://feeds-api.dotdashmeredith.com/v1/rss/google/06e092d0-4dff-468a-93db-8d6a995730b4"},
+      {"source": "Just Jared", "url": "https://www.justjared.com/feed/"},
+      {"source": "Page Six (cap 2)", "url": "https://pagesix.com/feed/"},
+      {"source": "Entertainment Tonight", "url": "https://www.etonline.com/news/rss"}
+    ],
+    "opinions": [
+      {"source": "The Cut", "url": "http://feeds.feedburner.com/nymag/fashion"},
+      {"source": "Vanity Fair", "url": "https://www.vanityfair.com/feed/rss"},
+      {"source": "Vulture", "url": "http://feeds.feedburner.com/nymag/vulture"},
+      {"source": "Slate Culture", "url": "https://slate.com/feeds/culture.rss"}
+    ],
+    "videos": [
+      {"source": "People", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCGbQJy-531_5vfphay-rChQ"},
+      {"source": "E! Entertainment", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCj7V_ikJOXO9RC8at6kYfHQ"},
+      {"source": "Entertainment Tonight", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCdtXPiqI2cLorKaPrfpKc4g"},
+      {"source": "Us Weekly", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVxZlxikHMY8LzspzinH1ww"},
+      {"source": "Page Six", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNWsXxEbKkKXOYzw-SwaXoA"},
+      {"source": "Vanity Fair", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCIsbLox_y9dCIMLd8tdC6qg"}
+    ],
+    "podcasts": [
+      {"source": "Juicy Scoop with Heather McDonald", "url": "https://feeds.megaphone.fm/juicyscoopwithheathermcdonald"},
+      {"source": "SmartLess", "url": "https://rss.art19.com/smartless"},
+      {"source": "Las Culturistas", "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/f6816727-c503-47ac-a7ac-ae2700391b1e/935c500f-8bb0-436b-ba7f-ae2700391b49/podcast.rss"},
+      {"source": "Watch What Crappens", "url": "https://feeds.acast.com/public/shows/6958077f1002b08bc8529c23"},
+      {"source": "Pop Culture Happy Hour (NPR)", "url": "https://feeds.npr.org/510282/podcast.xml"}
+    ],
+    "social": [
+      {"platform": "Bluesky", "source": "People", "url": "https://bsky.app/profile/people.com/rss"},
+      {"platform": "Bluesky", "source": "E! News", "url": "https://bsky.app/profile/enews.eonline.com/rss"},
+      {"platform": "Bluesky", "source": "Us Weekly", "url": "https://bsky.app/profile/usweeklymag.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Entertainment Weekly", "url": "https://bsky.app/profile/ew.com/rss"},
+      {"platform": "Bluesky", "source": "Page Six", "url": "https://bsky.app/profile/pagesix.com/rss"},
+      {"platform": "Bluesky", "source": "Just Jared", "url": "https://bsky.app/profile/justjared.com/rss"},
+      {"platform": "Bluesky", "source": "Vanity Fair", "url": "https://bsky.app/profile/vanityfair.com/rss"}
+    ],
+    "gaps": "Who? Weekly (https://rss.amperwave.net/v2/feed/audacynetwork/who-weekly) and Armchair Expert (https://rss.art19.com/armchair-expert) are live (<2 days) but failed the verifier's English heuristic (titles are only names) - strong manual adds. Celebrity Memoir Book Club not found (iTunes search rate-limited). People feed and Vanity Fair include general/political news - keyword filter essential; People Bluesky posts ~weekly (newest 6.1d). Just Jared YouTube 503 (unverified). ET RSS only 5 items. The Cut opinions are partly fashion/lifestyle."
+  },
+  "streaming": {
+    "keywords": ["streaming", "streamer", "netflix", "disney+", "hbo max", "prime video", "amazon mgm", "hulu", "peacock", "paramount+", "apple tv", "youtube tv", "subscribers", "subscription", "price increase", "ad tier", "bundle", "cord cutting", "svod", "fast channels", "streaming wars", "warner bros. discovery", "skydance", "top 10", "binge"],
+    "news": [
+      {"source": "What's on Netflix", "url": "https://www.whats-on-netflix.com/news/feed/"},
+      {"source": "Cord Cutters News", "url": "https://cordcuttersnews.com/feed/"},
+      {"source": "The Ankler", "url": "https://theankler.com/feed"},
+      {"source": "Deadline (Netflix)", "url": "https://deadline.com/tag/netflix/feed/"},
+      {"source": "Deadline (Streaming)", "url": "https://deadline.com/tag/streaming/feed/"},
+      {"source": "Tom's Guide Streaming", "url": "https://www.tomsguide.com/feeds/tag/streaming"},
+      {"source": "Variety (Netflix)", "url": "https://variety.com/t/netflix/feed/"},
+      {"source": "TechCrunch Media & Entertainment", "url": "https://techcrunch.com/category/media-entertainment/feed/"}
+    ],
+    "opinions": [
+      {"source": "Decider (Stream It or Skip It)", "url": "https://decider.com/feed/"},
+      {"source": "Entertainment Strategy Guy", "url": "https://entertainmentstrategyguy.com/feed/"},
+      {"source": "The Ankler", "url": "https://theankler.com/feed"},
+      {"source": "The Verge Entertainment", "url": "https://www.theverge.com/rss/entertainment/index.xml"}
+    ],
+    "videos": [
+      {"source": "Netflix", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWOA1ZGywLbqmigxE4Qlvuw"},
+      {"source": "Prime Video", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQJWtTnAHhEG5w4uN0udnUQ"},
+      {"source": "HBO Max", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCx-KWLTKlB83hDI6UKECtJQ"},
+      {"source": "Disney+", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCIrgJInjLS2BhlHOMDW7v0g"},
+      {"source": "Apple TV", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC1Myj674wRVXB9I4c6Hm5zA"},
+      {"source": "Hulu", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCE5mQnNl8Q4H2qcv4ikaXeA"},
+      {"source": "Peacock", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPgMAS8woHJ_o_OZdTR7kcQ"}
+    ],
+    "podcasts": [
+      {"source": "The Town with Matthew Belloni", "url": "https://feeds.megaphone.fm/the-town-with-matthew-belloni"},
+      {"source": "Strictly Business (Variety)", "url": "https://www.omnycontent.com/d/playlist/06637884-f948-4c29-b49f-b46601231148/af00478e-5682-494d-b211-b496010189ac/d981bbfe-c771-4737-9828-b496010189b8/podcast.rss"},
+      {"source": "Filmspotting: Streaming Video Unit", "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/4c8c6932-8105-467b-b755-b441013e0e00/b79146bb-f9df-49a4-a258-b441013e0e12/podcast.rss"},
+      {"source": "The Watch (The Ringer)", "url": "https://feeds.megaphone.fm/the-watch"},
+      {"source": "Streaming Things", "url": "https://feeds.acast.com/public/shows/65df83fb542232001502084a"},
+      {"source": "Decoder with Nilay Patel", "url": "https://feeds.megaphone.fm/recodedecode"}
+    ],
+    "social": [
+      {"platform": "Bluesky", "source": "The Ankler", "url": "https://bsky.app/profile/theankler.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Matt Belloni (Puck/The Town)", "url": "https://bsky.app/profile/mattbelloni.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Entertainment Strategy Guy", "url": "https://bsky.app/profile/entstrategyguy.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Joe Adalian (Vulture)", "url": "https://bsky.app/profile/tvmojoe.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Lesley Goldberg (THR)", "url": "https://bsky.app/profile/snoodit.bsky.social/rss"},
+      {"platform": "Bluesky", "source": "Tim Baysinger", "url": "https://bsky.app/profile/timbays.bsky.social/rss"}
+    ],
+    "gaps": "The Streamable RSS malformed; Variety streaming tag stale; Deadline /v/streaming feed empty; StreamTV Insider breaks parser; NextTV stale. Bluesky accounts for What's on Netflix, Cord Cutters, Netflix, Variety, Lucas Shaw, Julia Alexander, The Streamable, Puck are dormant. What's on Netflix and Paramount+ YouTube returned 503 (unverified). Decoder is general tech business - keyword filter needed. Deadline streaming tag is low-volume (2/week). Tim Baysinger posts are mixed/personal."
+  }
+}

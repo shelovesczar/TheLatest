@@ -1,0 +1,1350 @@
+[
+ {
+  "slug": "home-garden",
+  "type": "opinions",
+  "source": "Garden Rant",
+  "url": "https://gardenrant.com/feed",
+  "ok": false,
+  "error": "socket hang up"
+ },
+ {
+  "slug": "home-garden",
+  "type": "opinions",
+  "source": "A Way to Garden",
+  "url": "https://awaytogarden.com/feed/",
+  "ok": false,
+  "error": "socket hang up"
+ },
+ {
+  "slug": "home-garden",
+  "type": "opinions",
+  "source": "Remodelista",
+  "url": "https://www.remodelista.com/feed/",
+  "feedTitle": "Remodelista",
+  "newestDays": 0.6,
+  "last7": 11,
+  "englishShare": 1,
+  "sample": [
+   "Kitchen of the Week: A Harmonious New Kitchen for a 1970s A-Frame",
+   "Object of Desire: Towering Hand-Dipped Tapers from Eska in Paris",
+   "Meanwhile on Gardenista: Gifts for the Garden Appreciator Who Would Ra"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "home-garden",
+  "type": "opinions",
+  "source": "Gardenista",
+  "url": "https://www.gardenista.com/feed/",
+  "ok": false,
+  "error": "timeout of 15000ms exceeded"
+ },
+ {
+  "slug": "home-garden",
+  "type": "opinions",
+  "source": "McMansion Hell",
+  "url": "https://mcmansionhell.com/rss",
+  "feedTitle": "McMansion Hell",
+  "newestDays": 6.5,
+  "last7": 1,
+  "englishShare": 1,
+  "sample": [
+   "the great baron of inverness",
+   "what is going on with ceiling fans",
+   "mcmodernslopcore"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "home-garden",
+  "type": "opinions",
+  "source": "Curbed",
+  "url": "https://www.curbed.com/rss/index.xml",
+  "feedTitle": "Curbed",
+  "newestDays": 0.3,
+  "last7": 16,
+  "englishShare": 1,
+  "sample": [
+   "The Super-Skinny Tower Blocking the Empire State Building Finds its Fi",
+   "A Vibrating Sanctuary for the Lonely in Morningside Heights",
+   "Curbed’s 20 Most-Read Stories of 2026"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "home-garden",
+  "type": "videos",
+  "source": "Apartment Therapy",
+  "yt": "UCY04Nk2nZkUkT4hqf_7suZA",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCY04Nk2nZkUkT4hqf_7suZA",
+  "feedTitle": "Apartment Therapy",
+  "newestDays": 2.3,
+  "last7": 2,
+  "englishShare": 1,
+  "sample": [
+   "Why buyers skip dated kitchens in real estate",
+   "She Skipped the Mortgage for an $85K Luxury Tiny House | House Tours |",
+   "A $20 budget DIY entry closet hack"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "celebrities",
+  "type": "opinions",
+  "source": "Jezebel",
+  "url": "https://www.jezebel.com/rss",
+  "feedTitle": "Jezebel",
+  "newestDays": 0.4,
+  "last7": 35,
+  "englishShare": 1,
+  "sample": [
+   "The Jezebel Staff Picks: Christmas Movies to Watch Before the New Year",
+   "Not Even ICE’s Own Watchdog Can Ignore the Mistreatment of Pregnant De",
+   "Khloe Kardashian’s Clothing Brand to Cough Up $9 Mil. for Wrongful Ter"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "celebrities",
+  "type": "opinions",
+  "source": "Slate Culture",
+  "url": "https://slate.com/feeds/culture.rss",
+  "feedTitle": "Culture - Slate Magazine",
+  "newestDays": 0.2,
+  "last7": 15,
+  "englishShare": 1,
+  "sample": [
+   "<em>Dune: Part Three</em> Is an Astonishing Spectacle That Forgets Som",
+   "Netflix’s New Show Is Beautiful and Humanistic. It’s Also Extremely Se",
+   "She Built a Global Business Beloved by the Rich and Famous. It Landed "
+  ],
+  "ok": true
+ },
+ {
+  "slug": "celebrities",
+  "type": "opinions",
+  "source": "The Ankler",
+  "url": "https://theankler.com/feed",
+  "feedTitle": "The Ankler",
+  "newestDays": 0.1,
+  "last7": 10,
+  "englishShare": 1,
+  "sample": [
+   "Exclusive: YouTube Plots 5-State Lobbying Blitz; Night’s Prez Exits",
+   "7 Hard Lessons From 2026 (aka, Let’s Not Do This Again)",
+   "Hollywood Won’t Quit Tom Cruise’s ‘Digger’"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "celebrities",
+  "type": "opinions",
+  "source": "Pajiba",
+  "url": "https://www.pajiba.com/index.xml",
+  "ok": false,
+  "error": "HTTP 403"
+ },
+ {
+  "slug": "celebrities",
+  "type": "podcasts",
+  "source": "Who? Weekly",
+  "url": "https://rss.amperwave.net/v2/feed/audacynetwork/who-weekly",
+  "feedTitle": "Who? Weekly",
+  "newestDays": 2.8,
+  "last7": 2,
+  "englishShare": 1,
+  "sample": [
+   "David Dorfman, Patrick Labyorteaux & Luenell?",
+   "Nicky Hilton Rothschild, Rylee Arnold & Nakoa-Wolf Momoa?",
+   "Diego Calva, & Whitney Leavitt & The 40th Annual Footwear News Achieve"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "celebrities",
+  "type": "podcasts",
+  "source": "Armchair Expert",
+  "url": "https://rss.art19.com/armchair-expert",
+  "feedTitle": "Armchair Expert with Dax Shepard",
+  "newestDays": 1.7,
+  "last7": 4,
+  "englishShare": 1,
+  "sample": [
+   "Ina Garten",
+   "Mom's Car: Aaron Tyrell",
+   "Freida Pinto"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "celebrities",
+  "type": "podcasts",
+  "source": "Normal Gossip",
+  "podcast": "Normal Gossip",
+  "url": "https://publicfeeds.net/f/3492/feed-rss.xml",
+  "feedTitle": "Normal Gossip",
+  "newestDays": 1.8,
+  "last7": 1,
+  "englishShare": 1,
+  "sample": [
+   "Royal Gossip: Elizabeth Woodville",
+   "Royal Gossip: Margaret of Anjou",
+   "Introducing Royal Gossip (Teaser)"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "celebrities",
+  "type": "podcasts",
+  "source": "Celebrity Memoir Book Club",
+  "podcast": "Celebrity Memoir Book Club",
+  "url": "https://feeds.megaphone.fm/GTLLC5365207749",
+  "feedTitle": "Glamorous Trash: A Celebrity Memoir Podcast",
+  "newestDays": 2.8,
+  "last7": 1,
+  "englishShare": 1,
+  "sample": [
+   "Justin Timberlake’s New Documentary, Britney Spears, Janet Jackson, an",
+   "Michael Douglas’ Memoir One Helluva Ride (with Wes Perry)",
+   "Trisha Paytas’ Memoir Crying On The Kitchen Floor (with Caitie Rosen)"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "tennis",
+  "type": "opinions",
+  "source": "Bounces (Ben Rothenberg)",
+  "url": "https://benrothenberg.substack.com/feed",
+  "feedTitle": "Bounces",
+  "newestDays": 6.1,
+  "last7": 1,
+  "englishShare": 1,
+  "sample": [
+   "Six New Rules for Playing Austrian Tennis",
+   "Austria vs. Anastasia Potapova (AUT)",
+   "Elina Svitolina’s Stunning Soundbites"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "tennis",
+  "type": "opinions",
+  "source": "Tennis Majors",
+  "url": "https://www.tennismajors.com/feed",
+  "feedTitle": "Tennis Majors",
+  "newestDays": -0.2,
+  "last7": 21,
+  "englishShare": 1,
+  "sample": [
+   "December 18, 1982: The day Chris Evert double-bagelled Tracy Austin",
+   "December 17, 1984: The day McEnroe and Fleming were defeated for the f",
+   "December 16, 1984: The day Sweden upended John McEnroe and Jimmy Conno"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "tennis",
+  "type": "opinions",
+  "source": "Tennis World USA",
+  "url": "https://www.tennisworldusa.org/rss/news.xml",
+  "ok": false,
+  "error": "HTTP 403"
+ },
+ {
+  "slug": "tennis",
+  "type": "videos",
+  "source": "ATP Tour",
+  "handle": "@ATPTour",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCY_5h5zaSwN7Or4kIJDYNXA",
+  "feedTitle": "ATP Tour",
+  "newestDays": 0.3,
+  "last7": 15,
+  "englishShare": 1,
+  "sample": [
+   "They understood the assignment! 👏",
+   "Top 10? Grand Slam Titles? Where Will The Next Gen ATP Players Be Next",
+   "Who did it best? 👇🤭"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "tennis",
+  "type": "videos",
+  "source": "WTA",
+  "handle": "@WTA",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaBIVVpHjq6j3tSyxwTE-8Q",
+  "feedTitle": "WTA",
+  "newestDays": 1.5,
+  "last7": 5,
+  "englishShare": 1,
+  "sample": [
+   "Three Set Thriller 🤯 | Coco Gauff vs. Mirra Andreeva 2026 Rome Quarte",
+   "Katerina Siniakova & Taylor Townsend are crowned the 2026 Doubles Team",
+   "Introducing the 2026 Player of the Year! 👏 #WTAAwards"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "polls",
+  "type": "opinions",
+  "source": "Pew Research Center",
+  "url": "https://www.pewresearch.org/feed/",
+  "lean": "center",
+  "feedTitle": "Pew Research Center",
+  "newestDays": 0.2,
+  "last7": 10,
+  "englishShare": 1,
+  "sample": [
+   "Our last newsletter of 2026",
+   "Our Favorite Data Visualizations of 2026",
+   "Stay-at-home moms and dads in America"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "polls",
+  "type": "opinions",
+  "source": "Strength In Numbers (G. Elliott Morris)",
+  "url": "https://www.gelliottmorris.com/feed",
+  "lean": "left",
+  "feedTitle": "Strength In Numbers",
+  "newestDays": 0.2,
+  "last7": 10,
+  "englishShare": 1,
+  "sample": [
+   "Annual Holiday Special Ask-Us-Anything!",
+   "Voters want Democrats to do much more than \"just\" oppose Trump",
+   "2028 primary polls: Who’s leading the Democratic and Republican races"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "polls",
+  "type": "opinions",
+  "source": "Good Authority",
+  "url": "https://goodauthority.org/feed/",
+  "lean": "center",
+  "feedTitle": "Good Authority",
+  "newestDays": 1.2,
+  "last7": 3,
+  "englishShare": 1,
+  "sample": [
+   "Gambians just elected their president for a third term",
+   "AI is more likely to cite a challenger’s campaign website",
+   "Jimi Hendrix Experience, ‘Stone Free’: The Week In One Song"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "polls",
+  "type": "opinions",
+  "source": "The Downballot",
+  "url": "https://www.the-downballot.com/feed",
+  "lean": "left",
+  "feedTitle": "The Downballot",
+  "newestDays": 0.5,
+  "last7": 7,
+  "englishShare": 1,
+  "sample": [
+   "Morning Digest: As Democrats gear up for North Carolina’s Supreme Cour",
+   "Presenting the Fourth Annual Downballot Awards!",
+   "Morning Digest: A Democrat who won as a Republican draws another chall"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "polls",
+  "type": "opinions",
+  "source": "Silver Bulletin",
+  "url": "https://www.natesilver.net/feed",
+  "lean": "center",
+  "feedTitle": "Silver Bulletin",
+  "newestDays": 0.3,
+  "last7": 9,
+  "englishShare": 1,
+  "sample": [
+   "COOPER college basketball rankings, 2026-27",
+   "A guide to COOPER and SBPM",
+   "How popular is Donald Trump?"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "polls",
+  "type": "opinions",
+  "source": "AEI",
+  "url": "https://www.aei.org/feed/",
+  "lean": "right",
+  "feedTitle": "American Enterprise Institute – AEI",
+  "newestDays": 0.2,
+  "last7": 13,
+  "englishShare": 1,
+  "sample": [
+   "The Wrap-up Healthcare Bill Is a Mixed Bag",
+   "A Few Friendly Amendments to the Frontier Model Visibility Act",
+   "When the New School Got It Right"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "polls",
+  "type": "videos",
+  "source": "Pew Research Center",
+  "handle": "@PewResearchCenter",
+  "ok": false,
+  "error": "HTTP 404"
+ },
+ {
+  "slug": "music",
+  "type": "podcasts",
+  "source": "Song Exploder",
+  "podcast": "Song Exploder",
+  "url": "https://feed.songexploder.net/SongExploder",
+  "feedTitle": "Song Exploder",
+  "newestDays": 1.5,
+  "last7": 1,
+  "englishShare": 1,
+  "sample": [
+   "Hans Zimmer - Dune",
+   "Madison Cunningham - My Full Name",
+   "Erykah Badu and The Alchemist - I Just Play a Part"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "music",
+  "type": "podcasts",
+  "source": "Sound Opinions",
+  "podcast": "Sound Opinions",
+  "url": "https://feeds.simplecast.com/nvUUFpwZ",
+  "feedTitle": "Sound Opinions",
+  "newestDays": 1.8,
+  "last7": 2,
+  "englishShare": 1,
+  "sample": [
+   "Before Dry Cleaning and Wet Leg",
+   "Sound Opinions' Holiday Spectacular 2026",
+   "RIP Country Singer John Anderson"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "music",
+  "type": "podcasts",
+  "source": "Broken Record",
+  "podcast": "Broken Record with Rick Rubin",
+  "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/ff0ba2f2-f33c-4193-aba2-ae32006cd633/11c188a1-cb86-4869-9c57-ae32006cd63c/podcast.rss",
+  "feedTitle": "Broken Record with Rick Rubin, Malcolm Gladwell, Bruce Headl",
+  "newestDays": 0.7,
+  "last7": 2,
+  "englishShare": 1,
+  "sample": [
+   "Me & Mrs. Jones | Heavyweight",
+   "A Very Broken Record Christmas with You'll Hear It",
+   "Revisiting: Serj Tankian"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "music",
+  "type": "podcasts",
+  "source": "Questlove Supreme",
+  "podcast": "Questlove Supreme",
+  "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/86918ee4-4aa4-497b-995a-ae32006cd4b7/ee132490-ba24-4965-b558-ae32006cd4c0/podcast.rss",
+  "feedTitle": "The Questlove Show",
+  "newestDays": 3.9,
+  "last7": 3,
+  "englishShare": 1,
+  "sample": [
+   "Susanna Hoffs",
+   "QLS Classic: Alan Leeds Part 3",
+   "Questlove Reaches Into The Mailbag & Answers - December 12"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "music",
+  "type": "podcasts",
+  "source": "Pitchfork Review",
+  "podcast": "The Pitchfork Review",
+  "url": "https://feeds.megaphone.fm/CNE7678775057",
+  "feedTitle": "The Pitchfork Review",
+  "newestDays": 50.7,
+  "last7": 0,
+  "englishShare": 1,
+  "sample": [
+   "From One More Question: Ashley Padilla",
+   "From One More Question: Prince Harry",
+   "From One More Question: Ethan Hawke"
+  ],
+  "ok": false
+ },
+ {
+  "slug": "ceos",
+  "type": "podcasts",
+  "source": "Masters of Scale",
+  "podcast": "Masters of Scale",
+  "url": "https://rss.art19.com/masters-of-scale",
+  "feedTitle": "Masters of Scale",
+  "newestDays": 0.7,
+  "last7": 3,
+  "englishShare": 1,
+  "sample": [
+   "How smart leaders use social media, with Sprout Social CEO Ryan Barret",
+   "Southwest's Bob Jordan on seating shake-ups, $1B fuel bills, and groun",
+   "Business History: How Warren Buffett Found Value No One Else Saw"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "ceos",
+  "type": "podcasts",
+  "source": "How I Built This",
+  "podcast": "How I Built This with Guy Raz",
+  "url": "https://feeds.megaphone.fm/VMP2035168248",
+  "feedTitle": "How I Built This with Guy Raz",
+  "newestDays": 0.7,
+  "last7": 2,
+  "englishShare": 1,
+  "sample": [
+   "Whole Foods Market: John Mackey. The Hippie Who Took Organic Food Main",
+   "Zynga: Mark Pincus. How FarmVille took over Facebook",
+   "Lady Gaga & Atom Factory: Troy Carter. How a Down-and-Out Manager Buil"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "ceos",
+  "type": "podcasts",
+  "source": "The Diary of a CEO",
+  "podcast": "The Diary Of A CEO",
+  "url": "https://rss2.flightcast.com/xmsftuzjjykcmqwolaqn6mdn",
+  "feedTitle": "The Diary Of A CEO with Steven Bartlett",
+  "newestDays": 0.8,
+  "last7": 3,
+  "englishShare": 1,
+  "sample": [
+   "Sam Altman's Coach: How Silicon Valley's Top Minds Actually Transform ",
+   "No.1 Christianity Expert: They're Lying About Jesus, I Have The Eviden",
+   "Most Replayed Moment: How To Get Ahead Before The New Year Even Starts"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "ceos",
+  "type": "podcasts",
+  "source": "Leadership Next (Fortune)",
+  "podcast": "Leadership Next",
+  "url": "https://feeds.megaphone.fm/fortuneleadershipnext",
+  "feedTitle": "Leadership Next",
+  "newestDays": 352.7,
+  "last7": 0,
+  "englishShare": 1,
+  "sample": [
+   "2025 Recap: CEOs discuss embracing AI, tracking wellness, and marketin",
+   "Expedia’s CEO on the U.S. tourism slowdown, AI, and 2026 travel predic",
+   "Ad legend Dani Richa on AI, risk taking, and how advertising has chang"
+  ],
+  "ok": false
+ },
+ {
+  "slug": "ceos",
+  "type": "videos",
+  "source": "Masters of Scale",
+  "handle": "@MastersofScale",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQDXdr8B2Ou72uNZynnAt3A",
+  "feedTitle": "Masters of scale",
+  "newestDays": null,
+  "last7": 0,
+  "englishShare": 0,
+  "sample": [],
+  "ok": false
+ },
+ {
+  "slug": "ceos",
+  "type": "videos",
+  "source": "Stanford GSB",
+  "handle": "@stanfordgsb",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCGwuxdEeCf0TIA2RbPOj-8g",
+  "feedTitle": "Stanford Graduate School of Business",
+  "newestDays": 0.2,
+  "last7": 7,
+  "englishShare": 1,
+  "sample": [
+   "Executive Challenge 2026 | Social Short",
+   "How Finance Can Create Peace #Podcast #StanfordGSB",
+   "Executive Challenge 2026"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "deals",
+  "type": "podcasts",
+  "source": "Money Stuff",
+  "podcast": "Money Stuff: The Podcast",
+  "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/ee4336cb-155f-4488-90e0-b1400134e40e/77e6a3a7-290d-4a82-8164-b14001353ef2/podcast.rss",
+  "feedTitle": "Money Stuff: The Podcast",
+  "newestDays": 6.4,
+  "last7": 1,
+  "englishShare": 1,
+  "sample": [
+   "Lunch With Levine",
+   "Alpha Never Sleeps ",
+   "Mary in America: Adriana Robertson"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "deals",
+  "type": "podcasts",
+  "source": "Odd Lots",
+  "podcast": "Odd Lots",
+  "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/982f5071-765c-403d-969d-ae27003a8d83/podcast.rss",
+  "feedTitle": "Odd Lots",
+  "newestDays": 0.7,
+  "last7": 3,
+  "englishShare": 1,
+  "sample": [
+   "What a Major Compute Buyer Is Seeing in the Market Right Now",
+   "Lina Khan on the Right Way to Regulate AI",
+   "How Expropriation Is Creating a New Age of State Capitalism"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "deals",
+  "type": "podcasts",
+  "source": "Acquired",
+  "podcast": "Acquired",
+  "url": "https://feeds.transistor.fm/acquired",
+  "feedTitle": "Acquired",
+  "newestDays": 11,
+  "last7": 0,
+  "englishShare": 1,
+  "sample": [
+   "LEGO",
+   "Seinfeld",
+   "The Home Depot"
+  ],
+  "ok": false
+ },
+ {
+  "slug": "deals",
+  "type": "podcasts",
+  "source": "Capital Allocators",
+  "podcast": "Capital Allocators",
+  "url": "https://rss.libsyn.com/shows/94820/destinations/482814.xml",
+  "feedTitle": "Capital Allocators – Inside the Institutional Investment Ind",
+  "newestDays": 3.7,
+  "last7": 1,
+  "englishShare": 1,
+  "sample": [
+   "Inside LP-GP Relationships from Siblings – Dan Rasmussen and Lisa Murr",
+   "Powering the Future at LS Power - Darpan Kapadia (EP.531)",
+   "CalPERS $250 Billion Private Equity Turnaround – Anton Orlich (EP.530)"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "fashion",
+  "type": "podcasts",
+  "source": "Fashion Neurosis",
+  "podcast": "Fashion Neurosis with Bella Freud",
+  "url": "https://feeds.megaphone.fm/fashionneurosis",
+  "feedTitle": "Fashion Neurosis with Bella Freud",
+  "newestDays": 1.8,
+  "last7": 1,
+  "englishShare": 1,
+  "sample": [
+   "Sofia Coppola",
+   "Ayra Starr",
+   "Marlon James"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "fashion",
+  "type": "podcasts",
+  "source": "Fashion No Filter",
+  "podcast": "Fashion No Filter",
+  "url": "https://feeds.acast.com/public/shows/f6124bd6-a97f-43cf-b708-b851858bcabd",
+  "feedTitle": "Fashion No Filter",
+  "newestDays": 2281.5,
+  "last7": 0,
+  "englishShare": 1,
+  "sample": [
+   "A BACK-TO-SCHOOL SPECIAL",
+   "An honest conversation about race and fashion: Pass the Mic to Henriet",
+   "An honest conversation about race and fashion: Pass the Mic to Henriet"
+  ],
+  "ok": false
+ },
+ {
+  "slug": "fashion",
+  "type": "podcasts",
+  "source": "Dressed: The History of Fashion",
+  "podcast": "Dressed: The History of Fashion",
+  "url": "https://rss.pdrl.fm/64b449/feeds.megaphone.fm/ARML9655034287",
+  "feedTitle": "Dressed: The History of Fashion",
+  "newestDays": 141.7,
+  "last7": 0,
+  "englishShare": 1,
+  "sample": [
+   "A Fond and Fashionable Farewell to Dressed",
+   "Finding Beauty, an Interview with Photographer Tony Vaccaro (Dressed C",
+   "The Swimsuit, a Revealing History, Part II (Dressed Classic)"
+  ],
+  "ok": false
+ },
+ {
+  "slug": "fashion",
+  "type": "videos",
+  "source": "GQ",
+  "yt": "UCYQpzRfsIS975untuYLapbw",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCYQpzRfsIS975untuYLapbw",
+  "ok": false,
+  "error": "Error"
+ },
+ {
+  "slug": "fashion",
+  "type": "videos",
+  "source": "Highsnobiety",
+  "yt": "UCNe161YMUykW264kFe5PWxA",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNe161YMUykW264kFe5PWxA",
+  "feedTitle": "Highsnobiety",
+  "newestDays": 1.5,
+  "last7": 5,
+  "englishShare": 1,
+  "sample": [
+   "Greatness Comes Knocking",
+   "Greatness Comes Knocking",
+   "Greatness Comes Knocking"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "books",
+  "type": "podcasts",
+  "source": "Fated Mates",
+  "podcast": "Fated Mates",
+  "url": "https://feeds.captivate.fm/fatedmates/",
+  "feedTitle": "Fated Mates - Romance Books for Novel People",
+  "newestDays": 1.5,
+  "last7": 2,
+  "englishShare": 1,
+  "sample": [
+   "S09.16: Delicious 2026 Romance Debuts: We Can't Wait for What's Next!",
+   "RERUN: Holiday Romance 2023",
+   "S09.15: Romance Crime"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "books",
+  "type": "podcasts",
+  "source": "The Book Review (NYT)",
+  "podcast": "The Book Review New York Times",
+  "url": "https://feeds.simplecast.com/zyaxg_KL",
+  "feedTitle": "The Book Review",
+  "newestDays": 6.7,
+  "last7": 1,
+  "englishShare": 1,
+  "sample": [
+   "The Best TV of the 21st Century: Zach Cherry on ‘The Rehearsal’",
+   "Talking About Our 10 Best Books of 2026",
+   "The Interview: Sylvester Stallone Hid His Struggles for Decades. Now H"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "books",
+  "type": "podcasts",
+  "source": "What Should I Read Next?",
+  "podcast": "What Should I Read Next",
+  "url": "https://rss.pdrl.fm/009d1c/feeds.megaphone.fm/ARML2867767043",
+  "feedTitle": "What Should I Read Next?",
+  "newestDays": 2.6,
+  "last7": 1,
+  "englishShare": 1,
+  "sample": [
+   "Ep 554: Choosing themes to shape your 2027 TBR",
+   "Ep 553: Books with a strong sense of winter",
+   "Ep 552: Reading with an eye for craft"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "books",
+  "type": "podcasts",
+  "source": "Book Riot",
+  "podcast": "Book Riot - The Podcast",
+  "url": "https://rss.pdrl.fm/bddf6c/feeds.megaphone.fm/RNMG7301081241",
+  "feedTitle": "Book Riot - The Podcast",
+  "newestDays": 1.7,
+  "last7": 2,
+  "englishShare": 1,
+  "sample": [
+   "The Hot List for December 2026",
+   "Our Favorite Books of 2026",
+   "The Rise of Historical Fiction, with Alexander Manshel"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "books",
+  "type": "videos",
+  "source": "Barnes & Noble",
+  "yt": "UCu1GZXTV6izr6UPuHPrM41w",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCu1GZXTV6izr6UPuHPrM41w",
+  "feedTitle": "Barnes & Noble",
+  "newestDays": 0.4,
+  "last7": 5,
+  "englishShare": 1,
+  "sample": [
+   "#BNEvents: Sara Paretsky discusses BAD COMPANY with Melissa Larsen",
+   "#PouredOver: Lucy Feldman on TIME The 100 Must-Read Books of 2026",
+   "Literature has a space for you: MJ Franklin & Joumana Khatib of the NY"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "books",
+  "type": "videos",
+  "source": "BookTV (C-SPAN)",
+  "yt": "UCY-0eE6fX-tkicr2mh8e_kA",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCY-0eE6fX-tkicr2mh8e_kA",
+  "feedTitle": "C-SPAN's Book TV",
+  "newestDays": 1.1,
+  "last7": 4,
+  "englishShare": 1,
+  "sample": [
+   "How An Author Went From Religious \"Zealot\" to Journalist",
+   "\"Patton at the Battle of the Bulge\"",
+   "From Smuggling Drugs Undercover to Helping Refugees"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "books",
+  "type": "videos",
+  "source": "New York Public Library",
+  "handle": "@nypl",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxH6RUpdRmQhzgUQ_BlRQmA",
+  "feedTitle": "The New York Public Library",
+  "newestDays": 0.6,
+  "last7": 3,
+  "englishShare": 1,
+  "sample": [
+   "American Bread: A History | Andrew Coe with Paul Freedman",
+   "Jane Austen's Letters",
+   "Angela Sclafani Live at NYPL | Studio40 Unplugged (Fall 2026 TechConne"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "books",
+  "type": "videos",
+  "source": "Politics and Prose",
+  "handle": "@politicsprose",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCT83IOUtKdPUL9hOzYjxbcQ",
+  "feedTitle": "Politics and Prose",
+  "newestDays": 0.5,
+  "last7": 15,
+  "englishShare": 1,
+  "sample": [
+   "Elevator Pitch: Daniel Nayeri",
+   "'Tis the Season for Ghost Stories, plus the Ebook Renaissance",
+   "Brad Recommends Kids Books pt. 3"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "media-industry",
+  "type": "videos",
+  "source": "Reliable Sources (CNN)",
+  "handle": "@ReliableSources",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC57AfrYHcfSKLikKV_Hqe_A",
+  "feedTitle": "ReliableSources",
+  "newestDays": 5492.7,
+  "last7": 0,
+  "englishShare": 1,
+  "sample": [
+   "SWTOR Museum Easter Egg"
+  ],
+  "ok": false
+ },
+ {
+  "slug": "media-industry",
+  "type": "videos",
+  "source": "The Ankler",
+  "handle": "@TheAnkler",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCM95038IqtQiKL2D8-0g9PA",
+  "feedTitle": "Anne Claire Bautista",
+  "newestDays": 2063,
+  "last7": 0,
+  "englishShare": 0.8,
+  "sample": [
+   "Hachimantai Jukai and Aspite Line.. #driving #snowWall #iwate",
+   "BautistaFamily",
+   "ProShow Slideshow"
+  ],
+  "ok": false
+ },
+ {
+  "slug": "media-industry",
+  "type": "videos",
+  "source": "Ad Age",
+  "handle": "@AdAge",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrEDkq2oTzmghi63bivFyPA",
+  "feedTitle": "AdAge",
+  "newestDays": 8.7,
+  "last7": 0,
+  "englishShare": 1,
+  "sample": [
+   "Lessons from 2026's best holiday ads: deals, emotion and an early star",
+   "Equity and brand building—an alternate agency model beyond fees, with ",
+   "CMOs on CMOs: Building products and brands for virality, with SharkNin"
+  ],
+  "ok": false
+ },
+ {
+  "slug": "media-industry",
+  "type": "videos",
+  "source": "Press Gazette",
+  "handle": "@PressGazette",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8P6YObZZuP8ITJCUgTrK0g",
+  "feedTitle": "pressgazette",
+  "newestDays": 6531.4,
+  "last7": 0,
+  "englishShare": 1,
+  "sample": [
+   "Radio FiveLive promo for new breakfast phone-in",
+   "The Sun ad campaign",
+   "British Press Awards 2007"
+  ],
+  "ok": false
+ },
+ {
+  "slug": "basketball",
+  "type": "videos",
+  "source": "WNBA",
+  "handle": "@WNBA",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCO9a_ryN_l7DIDS-VIt-zmw",
+  "feedTitle": "WNBA",
+  "newestDays": 0.3,
+  "last7": 15,
+  "englishShare": 1,
+  "sample": [
+   "Inspired by the Bay, designed for the stars 🌉⭐",
+   "The mics were ON and the personalities were out 🤣",
+   "10 MADE THREES. WNBA HISTORY. 🔥"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "basketball",
+  "type": "videos",
+  "source": "NBA on Prime",
+  "handle": "@NBAonPrime",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCelJn8OI283lFpgqRHoj7sg",
+  "feedTitle": "NBA on Prime",
+  "newestDays": null,
+  "last7": 0,
+  "englishShare": 0,
+  "sample": [],
+  "ok": false
+ },
+ {
+  "slug": "basketball",
+  "type": "videos",
+  "source": "NBA",
+  "handle": "@NBA",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWJ2lWNubArHWmf3FIHbfcQ",
+  "feedTitle": "NBA",
+  "newestDays": 0,
+  "last7": 15,
+  "englishShare": 1,
+  "sample": [
+   "LeBron's signature shrug takes over the bench after a tough finish😤",
+   "HOW DID THAT GO IN?! Ja Morant pulls off a circus layup",
+   "Cooper Flagg THROWS IT DOWN! LeBron answers with an AND-ONE!"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "baseball",
+  "type": "videos",
+  "source": "Jomboy Media",
+  "handle": "@JomboyMedia",
+  "match": true,
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCl9E4Zxa8CVr2LBLD0_TaNg",
+  "feedTitle": "Jomboy Media",
+  "newestDays": 0.4,
+  "last7": 10,
+  "englishShare": 1,
+  "sample": [
+   "Sumo wrestler exhausted after match lasts longer than usual, a breakdo",
+   "10 wildest lip readings of 2026, a breakdown",
+   "Girls flag football spin move and lateral in traffic, a breakdown"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "baseball",
+  "type": "videos",
+  "source": "MLB Network",
+  "handle": "@MLBNetwork",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCnfdlSStduhKXE9Qp9-edsA",
+  "feedTitle": "MLB Network",
+  "newestDays": 10.4,
+  "last7": 0,
+  "englishShare": 1,
+  "sample": [
+   "Bruce Bochy reacts to his Hall of Fame election!",
+   "Dusty Baker is Hall of Fame bound!",
+   "When flipping between your legs is the only option 🤷"
+  ],
+  "ok": false
+ },
+ {
+  "slug": "golf",
+  "type": "videos",
+  "source": "Golf Channel",
+  "handle": "@GolfChannel",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC5igJFdBQVqg7hXFI7075OQ",
+  "feedTitle": "Golf Channel",
+  "newestDays": 0.2,
+  "last7": 15,
+  "englishShare": 1,
+  "sample": [
+   "Si Woo Kim Said Good Night 😤",
+   "Rory's \"Putt\" Took The Internet by Storm 🤯",
+   "Rory McIlroy INSANE Shot with Putter from 150yds | 2026 Optum Golf Cha"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "golf",
+  "type": "videos",
+  "source": "PGA TOUR",
+  "handle": "@PGATOUR",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKwGZZMrhNYKzucCtTPY2Nw",
+  "feedTitle": "PGA Tour",
+  "newestDays": 0.2,
+  "last7": 15,
+  "englishShare": 1,
+  "sample": [
+   "Scottie Scheffler swings but they increasingly get WILDER",
+   "We promise this is not AI",
+   "\"World No. 1, but still hurts\" 😈"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "family",
+  "type": "videos",
+  "source": "Big Little Feelings",
+  "yt": "UCkbL2KEOt9sinFmc36utNVQ",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCkbL2KEOt9sinFmc36utNVQ",
+  "feedTitle": "mees",
+  "newestDays": null,
+  "last7": 0,
+  "englishShare": 0,
+  "sample": [],
+  "ok": false
+ },
+ {
+  "slug": "family",
+  "type": "videos",
+  "source": "Child Mind Institute",
+  "yt": "UCJWqhYTN2h00RsOBQSFEytg",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJWqhYTN2h00RsOBQSFEytg",
+  "feedTitle": "Child Mind Institute",
+  "newestDays": 0,
+  "last7": 15,
+  "englishShare": 1,
+  "sample": [
+   "Emotional doesn't mean fragile | Thriving Kids Podcast",
+   "Why teens can feel lonely in a crowd | Thriving Kids Podcast",
+   "How to really listen to your child"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "family",
+  "type": "videos",
+  "source": "Parents",
+  "yt": "UCvw7rZIoXbNTFBc987hjS6Q",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvw7rZIoXbNTFBc987hjS6Q",
+  "feedTitle": "Parents",
+  "newestDays": 1039.4,
+  "last7": 0,
+  "englishShare": 1,
+  "sample": [
+   "Climate Disruption, Air Pollution, and Young People's Health",
+   "| Parents",
+   "Mom Hacks: Try This Go to Bed Alarm"
+  ],
+  "ok": false
+ },
+ {
+  "slug": "family",
+  "type": "videos",
+  "source": "What to Expect",
+  "yt": "UCKW-VNeakjm6-qEkgc0LSQA",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKW-VNeakjm6-qEkgc0LSQA",
+  "feedTitle": "What To Expect",
+  "newestDays": 148.5,
+  "last7": 0,
+  "englishShare": 1,
+  "sample": [
+   "Is My Baby's Poop Normal?",
+   "How Do I Introduce Peanut Products to My Baby | Ad Content for Nationa",
+   "Mom to Mom: What Does Morning Sickness Feel Like"
+  ],
+  "ok": false
+ },
+ {
+  "slug": "family",
+  "type": "videos",
+  "source": "Understood",
+  "yt": "UCbXMoF3-74hj2lhLCIp3C-A",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbXMoF3-74hj2lhLCIp3C-A",
+  "feedTitle": "Understood",
+  "newestDays": 0.3,
+  "last7": 15,
+  "englishShare": 1,
+  "sample": [
+   "Do kids outgrow ADHD? What a major new review says",
+   "Why ADHD makes conflict so hard? | Experts Answer",
+   "Why time actually doesn't feel real with ADHD"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "family",
+  "type": "videos",
+  "source": "Janet Lansbury",
+  "yt": "UCaICuB_dNMBliDawMmoYaaQ",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaICuB_dNMBliDawMmoYaaQ",
+  "feedTitle": "Janet Lansbury",
+  "newestDays": 134.1,
+  "last7": 0,
+  "englishShare": 1,
+  "sample": [
+   "Times your child WISHES you'd put down your phone...",
+   "The Secret to Setting Limits",
+   "The hardest, most helpful way to support kids through change."
+  ],
+  "ok": false
+ },
+ {
+  "slug": "family",
+  "type": "videos",
+  "source": "PBS KIDS for Parents",
+  "yt": "UCuKgGov3NifIuVhS3U3ZDbw",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCuKgGov3NifIuVhS3U3ZDbw",
+  "feedTitle": "PBS KIDS for Parents",
+  "newestDays": 1.4,
+  "last7": 4,
+  "englishShare": 1,
+  "sample": [
+   "Pentatonix Grew up on PBS KIDS! 🎶 | PBS KIDS for Parents",
+   "Parents vs. Kids Play-Along: The Sound Detective Game! 🔊🕵️‍♀️ | PBS ",
+   "Mr. G Talks About Creative Forms of Measurement  📐 | PBS KIDS for Par"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "cars",
+  "type": "videos",
+  "source": "Hagerty",
+  "yt": "UCLgEVx4mzk3T3mzgbKG54Eg",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLgEVx4mzk3T3mzgbKG54Eg",
+  "feedTitle": "Hagerty",
+  "newestDays": 2.5,
+  "last7": 1,
+  "englishShare": 1,
+  "sample": [
+   "He Builds Cars. His Wife Buys and Sells Them | Barn Find Hunter",
+   "The Pajero Evo Was Peak Homologation Cool. Then Mitsubishi Lost Its Wa",
+   "Buried in rats, trash, and tires! We saved this '69 Dodge Dart Swinger"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "lifestyle",
+  "type": "videos",
+  "source": "Mayo Clinic",
+  "yt": "UC8fQzKHIhSoZeSq3bwQx4mw",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8fQzKHIhSoZeSq3bwQx4mw",
+  "feedTitle": "Mayo Clinic",
+  "newestDays": 0.1,
+  "last7": 10,
+  "englishShare": 1,
+  "sample": [
+   "Think before you toss: Making the right choice easier in healthcare wa",
+   "CME Preview: Wound Care Symposium with Primer on Vascular Disease 2027",
+   "From Everest to Eye Care with Dr. Geoff Tabin Part 2: Sutureless Extra"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "cybersecurity",
+  "type": "podcasts",
+  "source": "Darknet Diaries",
+  "url": "https://feeds.megaphone.fm/darknetdiaries",
+  "feedTitle": "Darknet Diaries",
+  "newestDays": 2.8,
+  "last7": 1,
+  "englishShare": 1,
+  "sample": [
+   "184: NoirNet 2",
+   "183: S1REN",
+   "182: Blackshades"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "gaming",
+  "type": "podcasts",
+  "source": "Giant Bombcast",
+  "url": "https://www.spreaker.com/show/5928697/episodes/feed",
+  "feedTitle": "Giant Bombcast",
+  "newestDays": 2.2,
+  "last7": 1,
+  "englishShare": 1,
+  "sample": [
+   "Giant Bombcast 971: Butter Chicken Chalupa",
+   "Giant Bombcast 970: Terror Instinct",
+   "Giant Bombcast 969: Family Trauma Biome"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "movies",
+  "type": "podcasts",
+  "source": "Awards Chatter (THR)",
+  "url": "https://feeds.megaphone.fm/awardschatter",
+  "feedTitle": "Awards Chatter",
+  "newestDays": 1.8,
+  "last7": 1,
+  "englishShare": 1,
+  "sample": [
+   "Ludwig Göransson - 'The Odyssey' [LIVE]",
+   "Miles Teller - 'Paper Tiger' [LIVE]",
+   "Caleb Deschanel - 'Wildwood' [LIVE]"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "supreme-court",
+  "type": "podcasts",
+  "source": "Serious Trouble",
+  "podcast": "Serious Trouble",
+  "url": "https://api.substack.com/feed/podcast/906465.rss",
+  "feedTitle": "Serious Trouble",
+  "newestDays": 0.4,
+  "last7": 1,
+  "englishShare": 1,
+  "sample": [
+   "Podcast / Military Complex",
+   "Et Tu, Chirayu?",
+   "Boutros Boutros, Golly!"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "congress",
+  "type": "videos",
+  "source": "Roll Call",
+  "handle": "@rollcall",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEpx2l9WZ3jyCCcCKheKi4g",
+  "feedTitle": "Roll Call",
+  "newestDays": 0.3,
+  "last7": 3,
+  "englishShare": 1,
+  "sample": [
+   "Political Theater 429: The Library of Congress wants you to watch thes",
+   "Political Theater 428: Ch-ch-changes: Congressional ground shifts as o",
+   "‘Time is expiring’ — Congressional Hits and Misses"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "soccer",
+  "type": "videos",
+  "source": "Men in Blazers",
+  "handle": "@MenInBlazers",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCwWgXewMHxlPkP5FkxoZvKQ",
+  "feedTitle": "Men in Blazers",
+  "newestDays": 0.3,
+  "last7": 15,
+  "englishShare": 1,
+  "sample": [
+   "HOW MANCHESTER UNITED CAN BEAT ARSENAL AT THE EMIRATES 👀",
+   "INSIDE THE MIND OF DAVID RAYA DURING ARSENAL MATCHES 🧠🔥",
+   "Will Man United Hit ROCK BOTTOM vs Arsenal? What Pochettino Can Do To "
+  ],
+  "ok": true
+ },
+ {
+  "slug": "soccer",
+  "type": "videos",
+  "source": "Sky Sports Football",
+  "handle": "@SkySportsFootball",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZ7wY7MRDSygp63HIEfdQZA",
+  "feedTitle": "Sky Sports Football",
+  "newestDays": 0.1,
+  "last7": 15,
+  "englishShare": 1,
+  "sample": [
+   "How crucial has Barry been for the Toffees? | Analysis as Everton thro",
+   "Carabao Cup semi-final draw! 🏆",
+   "Thierno Barry hopes everyone enjoyed that second goal 😉"
+  ],
+  "ok": true
+ },
+ {
+  "slug": "soccer",
+  "type": "podcasts",
+  "source": "Football Weekly (The Guardian)",
+  "url": "https://www.theguardian.com/football/series/footballweekly/podcast.xml",
+  "ok": false,
+  "error": "HTTP 403"
+ },
+ {
+  "slug": "streaming",
+  "type": "videos",
+  "source": "What's on Netflix",
+  "handle": "@WhatsonNetflix",
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCBcRU-yw2EBSNxoOKeuvo4Q",
+  "feedTitle": "Whats-On-Netflix",
+  "newestDays": 4845.6,
+  "last7": 0,
+  "englishShare": 1,
+  "sample": [
+   "50 First Dates - Now on Netflix",
+   "New on Netflix - Beowulf (2007) Trailer",
+   "New to Netflix - Abduction Trailer"
+  ],
+  "ok": false
+ },
+ {
+  "slug": "streaming",
+  "type": "podcasts",
+  "source": "The Town with Matthew Belloni",
+  "podcast": "The Town with Matthew Belloni",
+  "url": "https://feeds.megaphone.fm/the-town-with-matthew-belloni",
+  "feedTitle": "The Town with Matthew Belloni",
+  "newestDays": 0.7,
+  "last7": 4,
+  "englishShare": 1,
+  "sample": [
+   "A Top Dealmaker's Media M&A Predictions for 2027 (Part 2)",
+   "A Top Dealmaker’s Media M&A Predictions for 2027 (Part 1)",
+   "James Cameron to Skydance, World Cup to Netflix, Fox’s Tantrum, and Pe"
+  ],
+  "ok": true
+ }
+]

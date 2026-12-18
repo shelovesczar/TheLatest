@@ -1,0 +1,176 @@
+top-stories    news      n=20 outlets=8 maxPerOutlet=2 maxAge=0.0d borrowed=0 9264ms
+top-stories    opinions  n=12 outlets=4 maxPerOutlet=4 maxAge=0.4d borrowed=0 8385ms
+top-stories    videos    n=12 outlets=5 maxPerOutlet=3 maxAge=0.0d borrowed=0 1891ms
+top-stories    podcasts  n=12 outlets=6 maxPerOutlet=3 maxAge=0.7d borrowed=0 4176ms
+politics       news      n=20 outlets=6 maxPerOutlet=3 maxAge=0.0d borrowed=0 8968ms
+politics       opinions  n=12 outlets=4 maxPerOutlet=3 maxAge=0.2d borrowed=0 1824ms
+politics       videos    n=12 outlets=6 maxPerOutlet=2 maxAge=0.0d borrowed=0 1626ms
+politics       podcasts  n=12 outlets=8 maxPerOutlet=3 maxAge=0.7d borrowed=0 3995ms
+tech           news      n=20 outlets=6 maxPerOutlet=3 maxAge=0.1d borrowed=0 2731ms
+tech           opinions  n=12 outlets=8 maxPerOutlet=2 maxAge=1.1d borrowed=0 1975ms
+tech           videos    n=12 outlets=5 maxPerOutlet=3 maxAge=0.5d borrowed=0 1441ms
+tech           podcasts  n=12 outlets=6 maxPerOutlet=3 maxAge=1.7d borrowed=0 2407ms
+business       news      n=20 outlets=6 maxPerOutlet=3 maxAge=0.1d borrowed=0 2008ms
+business       opinions  n=12 outlets=3 maxPerOutlet=4 maxAge=0.5d borrowed=0 1722ms
+business       videos    n=12 outlets=4 maxPerOutlet=4 maxAge=0.1d borrowed=0 1345ms
+business       podcasts  n=12 outlets=6 maxPerOutlet=3 maxAge=1.2d borrowed=0 3406ms
+sports         news      n=20 outlets=6 maxPerOutlet=3 maxAge=0.0d borrowed=0 2920ms
+sports         opinions  n=12 outlets=4 maxPerOutlet=4 maxAge=0.3d borrowed=0 2282ms
+sports         videos    n=12 outlets=3 maxPerOutlet=4 maxAge=0.1d borrowed=0 1573ms
+sports         podcasts  n=12 outlets=3 maxPerOutlet=4 maxAge=1.2d borrowed=0 8061ms
+entertainment  news      n=20 outlets=7 maxPerOutlet=3 maxAge=0.0d borrowed=0 1972ms
+entertainment  opinions  n=12 outlets=4 maxPerOutlet=4 maxAge=1.2d borrowed=0 1454ms
+entertainment  videos    n=12 outlets=3 maxPerOutlet=4 maxAge=0.2d borrowed=0 1198ms
+entertainment  podcasts  n= 8 outlets=5 maxPerOutlet=3 maxAge=2.8d borrowed=0 1637ms
+lifestyle      news      n=20 outlets=10 maxPerOutlet=1 maxAge=0.1d borrowed=0 3910ms
+lifestyle      opinions  n=12 outlets=4 maxPerOutlet=4 maxAge=2.6d borrowed=0 1566ms
+lifestyle      videos    n=12 outlets=5 maxPerOutlet=4 maxAge=3.4d borrowed=0 1710ms
+lifestyle      podcasts  n=12 outlets=7 maxPerOutlet=2 maxAge=3.8d borrowed=0 2985ms
+culture        news      n=20 outlets=6 maxPerOutlet=3 maxAge=0.2d borrowed=0 1682ms
+culture        opinions  n=12 outlets=5 maxPerOutlet=4 maxAge=1.6d borrowed=0 1310ms
+culture        videos    n=12 outlets=5 maxPerOutlet=4 maxAge=3.5d borrowed=0 1418ms
+culture        podcasts  n=12 outlets=5 maxPerOutlet=3 maxAge=3.8d borrowed=0 450ms
+us-news        news      n=20 outlets=7 maxPerOutlet=3 maxAge=0.0d borrowed=0 1329ms
+us-news        opinions  n=12 outlets=6 maxPerOutlet=3 maxAge=1.2d borrowed=0 1350ms
+us-news        videos    n=12 outlets=5 maxPerOutlet=4 maxAge=0.1d borrowed=0 1124ms
+us-news        podcasts  n=11 outlets=5 maxPerOutlet=4 maxAge=2.3d borrowed=0 520ms
+world-news     news      n=20 outlets=6 maxPerOutlet=3 maxAge=0.1d borrowed=0 1276ms
+world-news     opinions  n=12 outlets=5 maxPerOutlet=3 maxAge=0.6d borrowed=0 8364ms
+world-news     videos    n=12 outlets=5 maxPerOutlet=4 maxAge=0.1d borrowed=0 1681ms
+world-news     podcasts  n=12 outlets=6 maxPerOutlet=2 maxAge=1.4d borrowed=0 4177ms
+media-industry news      n=20 outlets=5 maxPerOutlet=3 maxAge=0.5d borrowed=0 1862ms
+media-industry opinions  n= 7 outlets=3 maxPerOutlet=5 maxAge=1.0d borrowed=0 1658ms
+media-industry videos    n=12 outlets=4 maxPerOutlet=4 maxAge=3.4d borrowed=0 1213ms
+media-industry podcasts  n= 9 outlets=6 maxPerOutlet=3 maxAge=4.8d borrowed=0 2146ms
+trump          news      n=20 outlets=7 maxPerOutlet=2 maxAge=0.1d borrowed=0 1443ms
+trump          opinions  n=12 outlets=5 maxPerOutlet=3 maxAge=0.3d borrowed=0 1267ms
+trump          videos    n=12 outlets=5 maxPerOutlet=4 maxAge=0.0d borrowed=0 1251ms
+trump          podcasts  n=12 outlets=8 maxPerOutlet=2 maxAge=0.7d borrowed=0 5417ms
+congress       news      n=20 outlets=6 maxPerOutlet=3 maxAge=0.1d borrowed=0 1542ms
+congress       opinions  n=12 outlets=6 maxPerOutlet=3 maxAge=0.5d borrowed=0 1733ms
+congress       videos    n=12 outlets=6 maxPerOutlet=4 maxAge=0.1d borrowed=0 1266ms
+congress       podcasts  n= 6 outlets=5 maxPerOutlet=2 maxAge=1.3d borrowed=0 1976ms
+supreme-court  news      n=20 outlets=7 maxPerOutlet=2 maxAge=0.2d borrowed=0 2689ms
+supreme-court  opinions  n=12 outlets=7 maxPerOutlet=4 maxAge=0.6d borrowed=0 1564ms
+supreme-court  videos    n=12 outlets=4 maxPerOutlet=4 maxAge=1.5d borrowed=0 1456ms
+supreme-court  podcasts  n= 6 outlets=4 maxPerOutlet=2 maxAge=2.8d borrowed=0 1996ms
+elections      news      n=20 outlets=6 maxPerOutlet=2 maxAge=0.2d borrowed=0 2126ms
+elections      opinions  n=10 outlets=5 maxPerOutlet=5 maxAge=2.6d borrowed=0 1422ms
+elections      videos    n= 5 outlets=5 maxPerOutlet=1 maxAge=0.3d borrowed=0 973ms
+elections      podcasts  n= 4 outlets=3 maxPerOutlet=2 maxAge=3.7d borrowed=0 1323ms
+polls          news      n=12 outlets=5 maxPerOutlet=3 maxAge=4.5d borrowed=0 2400ms
+polls          opinions  n=12 outlets=4 maxPerOutlet=7 maxAge=4.6d borrowed=3 1253ms
+polls          videos    n=11 outlets=5 maxPerOutlet=5 maxAge=3.5d borrowed=0 1009ms
+polls          podcasts  n= 6 outlets=4 maxPerOutlet=3 maxAge=2.7d borrowed=5 539ms
+technology     news      n=20 outlets=8 maxPerOutlet=2 maxAge=0.1d borrowed=0 2063ms
+technology     opinions  n=11 outlets=5 maxPerOutlet=6 maxAge=2.3d borrowed=0 1639ms
+technology     videos    n=12 outlets=5 maxPerOutlet=3 maxAge=1.1d borrowed=0 1268ms
+technology     podcasts  n=10 outlets=9 maxPerOutlet=2 maxAge=2.6d borrowed=0 2008ms
+ai             news      n=20 outlets=8 maxPerOutlet=3 maxAge=0.1d borrowed=0 1724ms
+ai             opinions  n=12 outlets=6 maxPerOutlet=4 maxAge=1.3d borrowed=0 1718ms
+ai             videos    n=12 outlets=7 maxPerOutlet=2 maxAge=1.0d borrowed=0 1206ms
+ai             podcasts  n=12 outlets=8 maxPerOutlet=2 maxAge=1.2d borrowed=0 2401ms
+gadgets        news      n=20 outlets=6 maxPerOutlet=3 maxAge=0.2d borrowed=0 2114ms
+gadgets        opinions  n= 5 outlets=4 maxPerOutlet=2 maxAge=2.6d borrowed=0 1711ms
+gadgets        videos    n=12 outlets=7 maxPerOutlet=3 maxAge=1.2d borrowed=0 1629ms
+gadgets        podcasts  n= 5 outlets=5 maxPerOutlet=1 maxAge=2.2d borrowed=0 1957ms
+cybersecurity  news      n=20 outlets=9 maxPerOutlet=2 maxAge=0.3d borrowed=0 1742ms
+cybersecurity  opinions  n= 5 outlets=4 maxPerOutlet=2 maxAge=2.4d borrowed=0 1309ms
+cybersecurity  videos    n=12 outlets=5 maxPerOutlet=4 maxAge=1.6d borrowed=0 1305ms
+cybersecurity  podcasts  n=11 outlets=6 maxPerOutlet=3 maxAge=2.8d borrowed=0 3179ms
+gaming         news      n=20 outlets=7 maxPerOutlet=3 maxAge=0.2d borrowed=0 2040ms
+gaming         opinions  n= 6 outlets=5 maxPerOutlet=2 maxAge=2.1d borrowed=4 1679ms
+gaming         videos    n=12 outlets=7 maxPerOutlet=4 maxAge=0.4d borrowed=0 1449ms
+gaming         podcasts  n= 8 outlets=4 maxPerOutlet=4 maxAge=6.8d borrowed=0 2569ms
+economy        news      n=20 outlets=8 maxPerOutlet=3 maxAge=0.4d borrowed=0 1907ms
+economy        opinions  n= 6 outlets=4 maxPerOutlet=2 maxAge=2.4d borrowed=0 1485ms
+economy        videos    n= 9 outlets=3 maxPerOutlet=7 maxAge=6.8d borrowed=0 1260ms
+economy        podcasts  n=12 outlets=4 maxPerOutlet=4 maxAge=2.8d borrowed=0 2032ms
+markets        news      n=20 outlets=4 maxPerOutlet=3 maxAge=0.2d borrowed=0 1735ms
+markets        opinions  n= 8 outlets=4 maxPerOutlet=3 maxAge=1.6d borrowed=0 1229ms
+markets        videos    n=12 outlets=5 maxPerOutlet=4 maxAge=0.2d borrowed=0 1035ms
+markets        podcasts  n=12 outlets=6 maxPerOutlet=4 maxAge=1.6d borrowed=0 6169ms
+companies      news      n=20 outlets=5 maxPerOutlet=3 maxAge=0.1d borrowed=0 1541ms
+companies      opinions  n= 4 outlets=3 maxPerOutlet=2 maxAge=2.6d borrowed=0 1289ms
+companies      videos    n=12 outlets=5 maxPerOutlet=4 maxAge=0.2d borrowed=0 1184ms
+companies      podcasts  n= 6 outlets=5 maxPerOutlet=2 maxAge=6.2d borrowed=4 1170ms
+ceos           news      n=18 outlets=8 maxPerOutlet=2 maxAge=0.5d borrowed=0 2959ms
+ceos           opinions  n=12 outlets=6 maxPerOutlet=3 maxAge=2.4d borrowed=0 1110ms
+ceos           videos    n=12 outlets=6 maxPerOutlet=4 maxAge=0.5d borrowed=0 1399ms
+ceos           podcasts  n= 6 outlets=4 maxPerOutlet=2 maxAge=2.7d borrowed=0 2967ms
+deals          news      n=20 outlets=5 maxPerOutlet=3 maxAge=1.3d borrowed=0 8712ms
+deals          opinions  n= 6 outlets=3 maxPerOutlet=3 maxAge=1.6d borrowed=4 1540ms
+deals          videos    n= 4 outlets=3 maxPerOutlet=2 maxAge=5.5d borrowed=0 406ms
+deals          podcasts  n= 8 outlets=5 maxPerOutlet=4 maxAge=6.4d borrowed=0 4140ms
+football       news      n=20 outlets=5 maxPerOutlet=3 maxAge=0.0d borrowed=0 3127ms
+football       opinions  n=12 outlets=4 maxPerOutlet=4 maxAge=0.3d borrowed=0 1263ms
+football       videos    n=12 outlets=6 maxPerOutlet=4 maxAge=0.1d borrowed=0 1047ms
+football       podcasts  n=12 outlets=7 maxPerOutlet=4 maxAge=1.7d borrowed=0 2277ms
+soccer         news      n=20 outlets=7 maxPerOutlet=3 maxAge=0.1d borrowed=0 1547ms
+soccer         opinions  n=12 outlets=3 maxPerOutlet=4 maxAge=0.2d borrowed=0 1230ms
+soccer         videos    n=12 outlets=4 maxPerOutlet=4 maxAge=0.1d borrowed=0 1616ms
+soccer         podcasts  n=11 outlets=7 maxPerOutlet=2 maxAge=2.6d borrowed=0 2952ms
+basketball     news      n=20 outlets=6 maxPerOutlet=3 maxAge=0.1d borrowed=0 1454ms
+basketball     opinions  n=12 outlets=4 maxPerOutlet=4 maxAge=1.3d borrowed=0 1372ms
+basketball     videos    n=12 outlets=5 maxPerOutlet=4 maxAge=0.2d borrowed=0 1141ms
+basketball     podcasts  n=10 outlets=9 maxPerOutlet=2 maxAge=2.5d borrowed=0 2079ms
+baseball       news      n=20 outlets=7 maxPerOutlet=3 maxAge=0.1d borrowed=0 1465ms
+baseball       opinions  n=10 outlets=4 maxPerOutlet=4 maxAge=1.6d borrowed=2 9653ms
+baseball       videos    n=12 outlets=4 maxPerOutlet=4 maxAge=4.1d borrowed=0 1610ms
+baseball       podcasts  n=12 outlets=4 maxPerOutlet=7 maxAge=1.9d borrowed=0 2812ms
+tennis         news      n=20 outlets=4 maxPerOutlet=3 maxAge=1.8d borrowed=0 2374ms
+tennis         opinions  n=12 outlets=3 maxPerOutlet=5 maxAge=6.1d borrowed=0 2939ms
+tennis         videos    n=12 outlets=4 maxPerOutlet=4 maxAge=0.6d borrowed=0 1957ms
+tennis         podcasts  n=12 outlets=5 maxPerOutlet=3 maxAge=4.4d borrowed=0 2095ms
+golf           news      n=20 outlets=6 maxPerOutlet=3 maxAge=0.5d borrowed=0 2108ms
+golf           opinions  n=12 outlets=3 maxPerOutlet=4 maxAge=0.6d borrowed=0 405ms
+golf           videos    n=12 outlets=4 maxPerOutlet=4 maxAge=1.0d borrowed=0 1994ms
+golf           podcasts  n= 8 outlets=7 maxPerOutlet=2 maxAge=4.0d borrowed=0 2010ms
+tv             news      n=20 outlets=7 maxPerOutlet=2 maxAge=0.1d borrowed=0 1651ms
+tv             opinions  n= 7 outlets=5 maxPerOutlet=2 maxAge=2.5d borrowed=0 1178ms
+tv             videos    n=12 outlets=4 maxPerOutlet=7 maxAge=1.9d borrowed=0 1757ms
+tv             podcasts  n= 4 outlets=3 maxPerOutlet=2 maxAge=4.0d borrowed=0 2681ms
+movies         news      n=20 outlets=6 maxPerOutlet=3 maxAge=0.1d borrowed=0 1685ms
+movies         opinions  n=11 outlets=5 maxPerOutlet=5 maxAge=2.4d borrowed=0 1092ms
+movies         videos    n=12 outlets=6 maxPerOutlet=4 maxAge=0.4d borrowed=0 1887ms
+movies         podcasts  n= 7 outlets=5 maxPerOutlet=3 maxAge=2.8d borrowed=0 1715ms
+music          news      n=20 outlets=7 maxPerOutlet=3 maxAge=0.2d borrowed=0 2043ms
+music          opinions  n=12 outlets=4 maxPerOutlet=4 maxAge=1.3d borrowed=0 1749ms
+music          videos    n=12 outlets=6 maxPerOutlet=3 maxAge=0.6d borrowed=0 1212ms
+music          podcasts  n= 9 outlets=7 maxPerOutlet=2 maxAge=2.8d borrowed=0 2811ms
+books          news      n=20 outlets=5 maxPerOutlet=3 maxAge=0.6d borrowed=0 1429ms
+books          opinions  n=12 outlets=4 maxPerOutlet=4 maxAge=1.6d borrowed=0 1117ms
+books          videos    n=12 outlets=6 maxPerOutlet=3 maxAge=0.6d borrowed=0 1490ms
+books          podcasts  n=12 outlets=6 maxPerOutlet=3 maxAge=3.4d borrowed=0 3147ms
+celebrities    news      n=20 outlets=8 maxPerOutlet=3 maxAge=0.1d borrowed=0 1633ms
+celebrities    opinions  n= 7 outlets=3 maxPerOutlet=3 maxAge=0.6d borrowed=0 1481ms
+celebrities    videos    n=12 outlets=4 maxPerOutlet=4 maxAge=0.4d borrowed=0 1222ms
+celebrities    podcasts  n= 6 outlets=5 maxPerOutlet=2 maxAge=2.8d borrowed=0 2549ms
+streaming      news      n=20 outlets=6 maxPerOutlet=3 maxAge=0.1d borrowed=0 1887ms
+streaming      opinions  n= 8 outlets=5 maxPerOutlet=3 maxAge=1.4d borrowed=0 1167ms
+streaming      videos    n=12 outlets=4 maxPerOutlet=4 maxAge=0.4d borrowed=0 1835ms
+streaming      podcasts  n= 6 outlets=3 maxPerOutlet=4 maxAge=6.5d borrowed=1 1418ms
+cars           news      n=20 outlets=10 maxPerOutlet=1 maxAge=0.1d borrowed=0 1804ms
+cars           opinions  n=12 outlets=3 maxPerOutlet=4 maxAge=1.3d borrowed=0 1580ms
+cars           videos    n=12 outlets=4 maxPerOutlet=4 maxAge=2.5d borrowed=0 1246ms
+cars           podcasts  n= 6 outlets=5 maxPerOutlet=2 maxAge=6.6d borrowed=0 1724ms
+travel         news      n=20 outlets=5 maxPerOutlet=3 maxAge=0.5d borrowed=0 1653ms
+travel         opinions  n=12 outlets=4 maxPerOutlet=4 maxAge=3.6d borrowed=0 1317ms
+travel         videos    n=12 outlets=6 maxPerOutlet=4 maxAge=5.4d borrowed=0 1983ms
+travel         podcasts  n= 6 outlets=6 maxPerOutlet=1 maxAge=6.4d borrowed=0 1688ms
+fashion        news      n=20 outlets=9 maxPerOutlet=2 maxAge=0.3d borrowed=0 1399ms
+fashion        opinions  n=12 outlets=3 maxPerOutlet=4 maxAge=0.6d borrowed=0 1504ms
+fashion        videos    n= 9 outlets=4 maxPerOutlet=5 maxAge=6.3d borrowed=0 1144ms
+fashion        podcasts  n= 9 outlets=5 maxPerOutlet=3 maxAge=6.9d borrowed=0 2054ms
+food-drink     news      n=20 outlets=8 maxPerOutlet=2 maxAge=0.5d borrowed=0 8584ms
+food-drink     opinions  n= 4 outlets=3 maxPerOutlet=2 maxAge=6.7d borrowed=0 1482ms
+food-drink     videos    n=12 outlets=5 maxPerOutlet=4 maxAge=1.4d borrowed=0 1593ms
+food-drink     podcasts  n=11 outlets=7 maxPerOutlet=3 maxAge=6.7d borrowed=0 1992ms
+home-garden    news      n=20 outlets=7 maxPerOutlet=2 maxAge=0.8d borrowed=0 8515ms
+home-garden    opinions  n= 9 outlets=4 maxPerOutlet=6 maxAge=6.7d borrowed=3 1775ms
+home-garden    videos    n=12 outlets=5 maxPerOutlet=3 maxAge=1.6d borrowed=0 1483ms
+home-garden    podcasts  n= 6 outlets=5 maxPerOutlet=2 maxAge=6.4d borrowed=0 2470ms
+family         news      n=20 outlets=8 maxPerOutlet=3 maxAge=0.3d borrowed=0 2062ms
+family         opinions  n= 7 outlets=3 maxPerOutlet=4 maxAge=4.6d borrowed=0 1440ms
+family         videos    n=12 outlets=3 maxPerOutlet=4 maxAge=1.0d borrowed=0 1440ms
+family         podcasts  n=11 outlets=7 maxPerOutlet=3 maxAge=6.7d borrowed=0 1961ms

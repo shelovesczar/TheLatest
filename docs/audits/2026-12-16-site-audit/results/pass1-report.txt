@@ -1,0 +1,83 @@
+
+######## pass1.json
+page            hl out topOutlet(of10)          maxAge  badImg thum audio  op so vi po  order  issues
+home             8   5 New York Times 2              0.1      0    0     0  3  3  3  3  DIFF  
+politics         0   0 -                               ?      0    0     0  3  3  3  3  ok    
+top-stories      7   4 New York Post 4               0.0      0    0     0  3  3  3  3  ok    
+tech             7   3 Engadget 3                    0.5      0    0     0  3  3  3  3  ok    
+business         7   2 Fastcompany 6                 0.2      0    0     0  3  3  3  3  ok    
+sports           7   5 Bleacherreport 2              1.3      0    0     0  3  3  3  0  ok    empty:podcasts
+us-news          0   0 -                               ?      0    0     0  3  3  3  3  ok    
+entertainment    7   2 The Guardian 5               81.2      0    0     0  3  3  3  3  ok    
+lifestyle        7   5 Wcvb 2                      243.3      0    0     0  3  3  2  3  ok    
+trump            0   0 -                               ?      0    0     0  3  3  3  3  ok    
+world-news       7   2 BBC News 4                   28.8      0    0     2  3  3  3  3  ok    
+media-industry   7   6 NPR 2                        19.9      0    0     1  3  3  1  3  ok    
+congress         0   0 -                               ?      0    0     0  3  3  3  3  ok    
+supreme-court    0   0 -                               ?      0    0     0  3  3  3  3  ok    
+elections        3   3 Fox News 1                    0.3      0    0     0  3  3  2  0  ok    empty:podcasts
+polls            5   4 Fox News 2                    1.9      0    0     0  3  3  0  0  ok    empty:videos/podcasts
+technology       2   2 Marketplace 1                 5.7      0    0     0  3  3  1  3  ok    
+ai               7   5 Latimes 3                  1338.4      0    0     0  3  3  2  3  ok    
+gadgets          1   1 TechCrunch 1                  0.3      0    0     0  1  3  2  0  ok    empty:podcasts
+cybersecurity    4   2 The Guardian 3                1.1      0    0     0  0  3  0  1  ok    empty:opinion articles/videos
+gaming           2   1 The Verge 2                   0.5      0    0     0  0  3  1  0  ok    empty:opinion articles/podcasts
+economy          2   2 Nationalreview 1              1.2      0    0     0  3  3  3  3  ok    
+markets          5   3 Marketplace 3                13.2      0    0     0  3  3  1  3  ok    
+companies        4   4 Latimes 1                     0.6      1    0     0  3  3  1  3  ok    
+ceos             1   1 NPR 1                        13.7      0    0     1  1  3  2  0  ok    empty:podcasts
+deals            3   2 Wired 2                       1.7      0    0     0  3  3  2  1  ok    
+football         3   3 CBS Sports 1                  0.5      0    0     0  3  3  3  0  ok    empty:podcasts
+soccer           5   2 The Guardian 4                2.8      0    0     0  3  3  0  0  ok    empty:videos/podcasts
+baseball         1   1 Webbcity 1                    0.1      0    0     0  2  3  0  0  ok    empty:videos/podcasts
+basketball       3   2 Latimes 2                     1.9      0    0     0  3  3  1  0  ok    empty:podcasts
+tennis           3   3 Latimes 1                     2.5      0    0     1  3  3  3  0  ok    empty:podcasts
+golf             1   1 Awfulannouncing 1             0.3      0    0     0  2  3  1  3  ok    
+tv               2   2 Ars Technica 1                0.5      0    0     0  3  3  3  3  ok    
+movies           1   1 NPR 1                         1.9      0    0     0  3  3  2  3  ok    
+books            1   1 The Guardian 1                5.6      0    0     0  3  3  3  2  ok    
+music            6   1 NPR 6                        28.8      0    0     0  3  3  3  3  ok    
+celebrities      3   1 The Latest Editorial fallb    0.1      0    0     0  3  3  3  0  ok    empty:podcasts
+streaming        1   1 Collider 1                    0.0      0    0     0  3  3  2  0  ok    empty:podcasts
+cars             1   1 Newsmax 1                     0.2      0    0     0  3  3  3  2  ok    
+travel           1   1 Self 1                      236.4      0    0     0  3  3  1  1  ok    
+fashion          1   1 Ew 1                          0.1      0    0     0  3  3  0  1  ok    empty:videos
+food-drink       7   6 The Guardian 2               22.8      0    0     0  3  3  1  2  ok    
+home-garden      7   4 The Guardian 4               15.8      0    0     0  3  3  1  3  ok    
+family           2   2 Pagesix 1                     0.7      0    0     0  3  3  2  0  ok    empty:podcasts
+
+-- blank pages: none
+-- empty sections:
+   No podcasts available at this time.: sports, elections, polls, gadgets, gaming, ceos, football, soccer, baseball, basketball, tennis, celebrities, streaming, family
+   No videos available at this time.: polls, cybersecurity, soccer, baseball, fashion
+   No opinion articles available at this time.: cybersecurity, gaming
+-- function errors:
+-- fewer than 10 headlines: home(8), politics(0), top-stories(7), tech(7), business(7), sports(7), us-news(0), entertainment(7), lifestyle(7), trump(0), world-news(7), media-industry(7), congress(0), supreme-court(0), elections(3), polls(5), technology(2), ai(7), gadgets(1), cybersecurity(4), gaming(2), economy(2), markets(5), companies(4), ceos(1), deals(3), football(3), soccer(5), baseball(1), basketball(3), tennis(3), golf(1), tv(2), movies(1), books(1), music(6), celebrities(3), streaming(1), cars(1), travel(1), fashion(1), food-drink(7), home-garden(7), family(2)
+-- fewer than 4 outlets: politics(0), tech(3), business(2), us-news(0), entertainment(2), trump(0), world-news(2), congress(0), supreme-court(0), elections(3), technology(2), gadgets(1), cybersecurity(2), gaming(1), economy(2), markets(3), ceos(1), deals(2), football(3), soccer(2), baseball(1), basketball(2), tennis(3), golf(1), tv(2), movies(1), books(1), music(1), celebrities(1), streaming(1), cars(1), travel(1), fashion(1), family(2)
+-- one outlet >3 of 10:
+   top-stories: New York Post 4/7
+   business: Fastcompany 6/7
+   entertainment: The Guardian 5/7
+   world-news: BBC News 4/7
+   soccer: The Guardian 4/5
+   music: NPR 6/6
+   home-garden: The Guardian 4/7
+-- headlines older than 3 days:
+   entertainment: 81d (The Guardian 41d, The Guardian 42d, The Guardian 81d)
+   lifestyle: 243d (Self 243d)
+   world-news: 29d (BBC News 5d, NPR 6d, NPR 29d, BBC News 6d)
+   media-industry: 20d (The Guardian 6d, NPR 20d, NPR 6d, Marketplace 16d)
+   technology: 6d (Stratechery 6d)
+   ai: 1338d (Marketplace 10d, CNN 1338d)
+   markets: 13d (Marketplace 5d, Marketplace 12d, Marketplace 13d)
+   ceos: 14d (NPR 14d)
+   books: 6d (The Guardian 6d)
+   music: 29d (NPR 20d, NPR 6d, NPR 13d, NPR 27d, NPR 29d)
+   travel: 236d (Self 236d)
+   food-drink: 23d (Marketplace 21d, NPR 23d, The Guardian 4d)
+   home-garden: 16d (NPR 16d, The Guardian 6d)
+-- section order differs:
+   home: summary>news>opinions>videos>podcasts>social-media
+-- all images: 1/501 not loaded; 0 empty alt; 346 %2F urls
+-- HTML entities in titles: none
+-- ad/promo links: none

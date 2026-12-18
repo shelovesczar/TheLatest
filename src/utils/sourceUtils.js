@@ -97,6 +97,17 @@ const looksLikeByline = (value) => {
 };
 
 export const deriveMediaOutlet = (itemOrSource, maybeUrl) => {
+  // Curated items name their outlet exactly (the show or channel, not the
+  // audio host or "YouTube"), so that wins over guessing from the link.
+  if (
+    typeof itemOrSource === "object" &&
+    itemOrSource !== null &&
+    typeof itemOrSource.outlet === "string" &&
+    itemOrSource.outlet.trim()
+  ) {
+    return cleanText(itemOrSource.outlet);
+  }
+
   const source =
     typeof itemOrSource === "object" && itemOrSource !== null
       ? itemOrSource.source

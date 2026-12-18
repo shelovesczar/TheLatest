@@ -1,5 +1,5 @@
 THE LATEST PROJECT WORK SUMMARY
-Updated: 2026-12-12
+Updated: 2026-12-17
 
 PROJECT OVERVIEW
 The Latest has been built into a multi-surface news aggregation product focused on live news, opinions, podcasts, videos, social signals, source trust context, and side-by-side perspective comparison. The project has evolved from a basic RSS-driven frontend into a broader editorial product with source governance, server-side enrichment, search UX improvements, analytics, and deployment-readiness tooling.
@@ -696,7 +696,178 @@ VALIDATION COMPLETED (section F)
 - npm run build: clean, 245 route shells prerendered.
 - Social handler run locally against the real feeds: homepage mixed 5 platforms and most categories; Sports showed all 5 platforms; Tech showed Bluesky, Facebook, Instagram and TikTok; images load (HTTP 200) for Instagram, Facebook, TikTok and X. A Playwright screenshot showed the icons and images rendering.
 
-E. STILL MISSING (as of 12/12/2026, updated after section F)
+G. FIX-LIST AUDIT, CURATED SECTION FEEDS AND MEDIA COVERAGE (12/16/2026 - 12/17/2026, not yet committed)
+Trigger: Jeff Hall's "THE LATEST website: fix list for interns" (Dec 16, 2026; PDF attachment plus pasted text, written about another team's version of the site). It lists 12 site-wide problems and a 44-page checklist. Every page must show, in order: AI summary, about 10 headlines from 4+ outlets with photos, opinions, social posts, videos, podcasts. "Good" means: no "No ... right now" or "Loading" sections, no headline more than a few days old, no outlet over 3 of 10 headlines, a photo on every headline, and every section on the page's topic.
+All times below are Pacific (UTC-08:00) and come from the artifacts' file timestamps.
+
+1. AUDIT OF OUR SITE AGAINST THE FIX LIST (12/16/2026, 20:12 - 22:19)
+- Code audit: compared each of Jeff's 12 problems with our code and ran our news function locally against the live feeds for all 8 categories and 36 topic pages.
+- Production audit: a Playwright script loaded the home page and all 44 menu pages on https://the-latest-demo.netlify.app (thelatest.news is a parked domain, not our site), scrolled to the bottom and recorded section order, item counts, outlets, ages, photos and errors.
+  - Pass 1 (three pages at a time, finished 20:36:58): all 44 pages loaded, none blank, no function errors. Only 1 of 501 images failed to load and no image had empty alt text.
+  - Pass 2 (one page at a time): 37 of 44 pages loaded without errors before the 50-minute time limit (log at 22:19:18). Its detailed results were lost because the script only saved at the end; it now saves after every page.
+- Main findings on production:
+  - 40 of 44 AI summaries were placeholder templates built from general headlines. Topic pages sent their slug as a "category" the server did not recognize, so it summarized general news.
+  - Podcasts were empty on 14 pages (Sports, Elections, Polls, Gadgets, Gaming, CEOs, Football, Soccer, Baseball, Basketball, Tennis, Celebrities, Streaming, Family).
+  - Videos were empty on 5 pages and Opinions on 2.
+  - Old items: a CNN story 1,338 days old (AI), Self 243 days (Lifestyle, Travel), Guardian 81 days (Entertainment), NPR 29 days (Music).
+  - One outlet dominating: Fast Company 6 of 7 (Business), Guardian 5 of 7 (Entertainment), NY Post 4 of 7 (Top Stories).
+  - Made-up "AI fallback briefing" cards in Opinions and Videos (Tennis, Celebrities), and news articles shown as videos.
+  - The home page shows Social after Podcasts instead of before Videos.
+- Not applicable to our site: we have no Hockey, Theater, Humor, Money or Startups pages and no "Live" page; there is no "VERSION Dive Skim" label; Log In opens a sign-in window; HTML characters in titles were already decoded.
+
+2. PER-SECTION FEED ENGINE (new files in netlify/functions)
+- section-config.cjs: one entry per menu page (8 categories, 36 sub-pages) with its parent, keywords and "slow" flag (books, travel and similar topics get 7 days instead of 3). Ambiguous words ("justice", "home", "game", "deal" and others) are never matched on their own.
+- section-sources.json: the curated feeds for each page (news, opinions, videos, podcasts, social), built from the curation files in item 4.
+- content-curation.cjs: shared rules for every list.
+  - Age limits: headlines, opinions and social 3 days (7 for slow topics); videos and podcasts 7 days.
+  - No more than 3 of the top 10 headlines from one outlet.
+  - English only. Duplicate titles are removed even when the punctuation differs.
+  - Ads and promos are blocked: iPlayer and tracked campaign links, sponsored posts, credit-card and deal posts, betting odds and promo codes, horoscopes.
+- section-feed-core.cjs: builds each page's lists.
+  - A page's own curated feeds are used whole. Its parent's feeds, the old shared catalogs and any feed several pages share are kept only when the item mentions the page's keywords. An outlet naming itself does not count as a match.
+  - When a sub-page has enough on-topic items, it drops its own off-topic ones. A thin section tops up to 6 items from its parent page, never more.
+  - Results are cached for 15 minutes in memory and saved to Netlify Blobs. If a refresh fails, the page serves the last good copy, up to 48 hours old (Jeff's #1: pages going blank when busy).
+- sectionFeed.cjs: GET /.netlify/functions/sectionFeed?section=<slug>&type=news|opinions|videos|podcasts.
+- warmSections.cjs (every 10 minutes) refreshes pages in rotation, so visitors get saved copies.
+- warmSectionSummaries.cjs (minutes 5, 15, ... 55) rewrites missing, placeholder or old AI summaries, 4 pages per run: about 24 Claude calls an hour. Set SECTION_SUMMARIES_PER_RUN to change it; 0 turns it off.
+- netlify.toml: schedules for both warm-up functions.
+
+3. CHANGES TO EXISTING FILES
+- sharedSummary.cjs: a topic page's summary is now built from that topic's own headlines (task 1). If a sub-page has none, it uses what it has instead of falling back to general news.
+- rss-aggregator-impl.cjs:
+  - Removed the stale CNN rss.app feed.
+  - Rejects audio and video files as photos and uses the feed's artwork instead.
+  - Decodes NY Post / Page Six %2F photo links.
+  - Applies the shared age, outlet-cap and promo rules to every response.
+  - The old keyword filter dropped any item whose description said "sponsored" or "advertisement", which removed most podcast episodes. It now checks titles for those words and descriptions only for wording that marks the item itself as paid.
+- fetchSocialFeeds.js and social-feed-config.cjs: social posts per page. The page's own curated accounts are used whole, and the category's other accounts only when a post mentions the topic. Posts must be in English and recent. A thin page tops up from its parent with on-topic posts first, then off-topic ones only up to 3 posts, so Golf no longer shows NBA posts.
+- Client:
+  - New src/services/sectionService.js.
+  - TopicPage.jsx and CategoryPage.jsx load each section from sectionFeed and the per-page social feed, and each section loads on its own.
+  - newsService.js no longer returns made-up opinion, video or social items when a fetch fails.
+  - aiService.js uses the page's own headlines for sub-page summaries.
+  - sourceUtils.js shows the curated outlet name, so videos are no longer labeled "Youtube".
+- eslint.config.js: ignores docs/audits (evidence files, not app code).
+
+4. SOURCE CURATION (12/16/2026 22:18 - 12/17/2026 08:00)
+- Seven research agents, one per menu, each built a source list for its pages. Every feed URL was checked live with verify-feed.cjs (reachable, English, newest item within 7 days, or 10 days for weekly podcasts), and sample titles were read for topic fit.
+- Political pages mix left, center and right outlets, tagged "lean".
+- About 1,400 entries across the 44 pages. Culture (the Books parent) had no curator and shares Entertainment's podcasts.
+- Merged with merge-curation.cjs, which also marks mixed-topic outlets as keyword-only: Mediaite, Polygon, Kotaku, Fortune, Business Insider, People, Kimmel, Fallon, Electrek, Apartment Therapy and others.
+
+ARTIFACTS USED (copied to docs/audits/2026-12-16-site-audit/; originals were in a temporary session folder)
+Source document
+- "THE LATEST website: fix list for interns", Jeff Hall, Dec 16, 2026 (PDF and pasted text in the working session; not stored in the repo).
+Scripts (scripts/)
+- audit.cjs (12/16 20:12:10) and inspect.cjs (12/16 20:14:53): local audit of our news function against live feeds.
+- report.cjs (12/16 20:21:36): scores each page against Jeff's "good" test.
+- verify-feed.cjs (12/16 21:52:45): checks one feed URL (reachable, newest item age, English, sample titles). Used by every curation agent.
+- patch-social.cjs (12/16 22:06:40): applied the social-feed changes.
+- build-tech.cjs (12/16 22:18:35) and build-politics.cjs (12/16 22:23:45): agent scripts that wrote two of the curation files.
+- prod-audit.mjs (12/16 22:20:34): Playwright audit of the production site.
+- section-smoke.cjs (12/16 22:22:55): builds a page's lists fresh from live feeds and prints counts, outlets, maximum per outlet, oldest item and borrowing.
+- merge-curation.cjs (12/17 08:07:49): merges the curation files into netlify/functions/section-sources.json.
+Curation files (curation/)
+- curation-tech.json 12/16 22:18:36; curation-news.json 12/16 22:20:54; curation-politics.json 12/16 22:23:45; curation-business.json 12/16 22:29:35; curation-lifestyle.json 12/16 22:33:05; curation-entertainment.json 12/16 22:33:50; curation-sports.json 12/17 08:00:37.
+- Each lists, per page: keywords, news, opinions, videos, podcasts, social and a gaps note.
+Results (results/)
+- pass1.json and pass1.log (12/16 20:36:58): production audit, pass 1, all 44 pages plus home.
+- pass1-report.txt (generated 12/17 17:55 from pass1.json): the scored table.
+- relevance.txt (12/16 20:37:30): headline-to-topic relevance check from the code audit.
+- pass2.log (12/16 22:19:18): production audit, pass 2, 37 pages loaded with no errors.
+- full-smoke.txt and full-smoke-summary.txt (12/17 08:07:28 / 08:07:32): all 44 pages x 4 sections (176 combinations) built from live feeds after the curated sources were merged.
+Repository files written (file timestamps)
+- 12/16: section-config.cjs 22:27:14; sectionFeed.cjs 22:01:35; warmSections.cjs 22:02:08; warmSectionSummaries.cjs 22:02:12; sharedSummary.cjs 22:02:48; social-feed-config.cjs 22:05:29; contentCuration.test.js 22:12:23; rss-aggregator-impl.cjs 22:20:16; sectionService.js 22:04:06; sourceUtils.js 22:03:58; socialMediaService.js 22:07:05; TopicPage.jsx 22:07:34; CategoryPage.jsx 22:07:50; newsService.js 22:08:14; aiService.js 22:08:38; netlify.toml 22:08:44.
+- 12/17: section-feed-core.cjs 07:57:43; fetchSocialFeeds.js 08:01:31; sectionFeed.test.js and fetchSocialFeeds.test.js 08:03:12; section-sources.json 08:07:49; content-curation.cjs 08:08:18.
+
+RESULTS AFTER THE FIXES (local run against live feeds, 12/17/2026 08:07; see results/full-smoke.txt)
+- All 176 page-and-section combinations had content.
+- Headlines: 20 per page (Polls 12), from 4-10 outlets, never more than 3 from one outlet. The newest headline on every page was under a day old; the oldest items were 4.1 days, on Polls (allowed 7).
+- Every page has videos and podcasts, including the 14 pages that had no podcasts in production.
+- Social, checked on Golf, Basketball, Congress, Food & Drink, AI and Family: 10 on-topic posts from 5-10 accounts each.
+- Sub-pages no longer repeat their parent: Congress, Elections, Polls and the six Business pages lead with their own stories.
+- Opinions now come from curated opinion feeds only (columns and reviews), not recipes, listings or shopping posts.
+
+VALIDATION COMPLETED (section G, 12/17/2026)
+- npm test: 201 tests passing across 26 files. New: contentCuration.test.js (11) and sectionFeed.test.js (9). Two fetchSocialFeeds tests were updated for the larger curated account list.
+- eslint on every changed file: clean. The one warning in TopicPage.jsx (setState in an effect) was already there before.
+- npm run build: clean, 245 route shells prerendered.
+- Not yet checked on the live site; it needs a deploy, then a re-run of scripts/prod-audit.mjs.
+
+H. FOLLOW-UP ON THE SECTION G GAPS (12/17/2026, 18:05 - 18:32 Pacific, not yet committed)
+This works through items 19-23 of the list below, as they stood after section G.
+
+1. THIN SECTIONS (item 19)
+- Checked 85 new sources for the thin pages with scripts/discover.cjs, which looks up podcasts by name through Apple's podcast search and YouTube channels by handle. Each feed was then checked live with the site's own parser: newest item within 7 days (10 for podcasts), titles in English by the site's rule.
+- 60 passed and were added through curation/curation-additions.json. Two more were added by hand: Ad Age (videos, 8.7 days old, posts occasionally) and The Ankler (Media opinions).
+- The rest failed because they were stale or ended (Pitchfork Review, Fashion No Filter, Leadership Next, Acquired, MLB Network), resolved to the wrong YouTube channel (Reliable Sources, Press Gazette, What's on Netflix) or blocked us (Pajiba, Tennis World USA, Guardian Football Weekly).
+- Added, among others:
+  - Opinions: Curbed, McMansion Hell and Remodelista (Home & Garden); Jezebel, Slate Culture and The Ankler (Celebrities); Bounces and Tennis Majors (Tennis); Pew, Strength In Numbers, The Downballot, Silver Bulletin and AEI (Polls).
+  - Podcasts: Song Exploder, Sound Opinions, Broken Record and Questlove Supreme (Music); Who? Weekly, Armchair Expert, Normal Gossip and Glamorous Trash (Celebrities); Masters of Scale, How I Built This and The Diary of a CEO (CEOs); Money Stuff, Odd Lots and Capital Allocators (Deals); Fated Mates, The Book Review, What Should I Read Next? and Book Riot (Books); Fashion Neurosis (Fashion); Darknet Diaries (Cybersecurity); Giant Bombcast (Gaming); Awards Chatter (Movies); Serious Trouble (Supreme Court).
+  - Videos: Barnes & Noble, BookTV, NYPL and Politics and Prose (Books); NBA and WNBA (Basketball); Golf Channel and PGA TOUR (Golf); ATP Tour and WTA (Tennis); Child Mind Institute, Understood and PBS KIDS for Parents (Family); Men in Blazers and Sky Sports Football (Soccer); Roll Call (Congress); Stanford GSB (CEOs); Highsnobiety (Fashion); Apartment Therapy (Home & Garden); Hagerty (Cars); Mayo Clinic (Lifestyle); Jomboy Media (Baseball, keyword-filtered because it covers every sport).
+- Two code bugs had been hiding good sources:
+  - rss-aggregator-impl.cjs dropped any item with a title under 20 characters, which removed episodes named after a guest or song ("Ina Garten", "Hans Zimmer - Dune"). That rule now applies to news only; podcast and video feeds keep titles of 3 characters or more (MEDIA_MIN_TITLE_LENGTH).
+  - section-feed-core.cjs kept only keyword-matching items on a sub-page once it had enough of them. Episode titles rarely name the topic, so this dropped the dedicated shows. It now applies to headlines and opinions only.
+- One-note sections: a sub-page's opinions, videos or podcasts from fewer than 3 outlets now borrow up to 3 items from other outlets on the parent page, on-topic ones first. Its own items stay in front (MIN_OUTLETS, BORROW_FOR_VARIETY in section-feed-core.cjs).
+
+2. SHOWS REJECTED BY THE ENGLISH CHECK (item 20)
+- The site's own English rule (content-curation.cjs) already accepts these titles. Only the curators' checker was stricter. Who? Weekly, Armchair Expert, Money Stuff, Darknet Diaries and Giant Bombcast are now on the site (item 1), as are Fated Mates, Fashion Neurosis, Awards Chatter, Serious Trouble, Golf Channel and WNBA.
+- The YouTube channels that were throttled on 12/16 were re-checked on 12/17 and most are now included (item 1).
+- The Guardian (403) and ESPN (bot challenge) still refuse automated requests and are not used.
+
+3. DEAD AND STALE FEEDS IN RSS_FEEDS (item 21)
+- scripts/check-catalog.cjs checked all 293 feed URLs in the old shared lists: 232 worked, 50 failed, 8 were stale and 3 were empty (results/catalog-check.json).
+- The old news video list had mistyped YouTube channel IDs for CNN, BBC, Fox News, ABC, CBS, Al Jazeera and MS NOW. So any page without curated videos had been missing these channels.
+- scripts/fix-catalog.cjs replaced 17 dead feeds with the curators' checked URL for the same outlet: the seven video channels above, Politico, SI, Fox Sports, The Verge Tech, Entertainment Weekly, Fresh Air, The Journal, The World, Ezra Klein and Slate Political Gabfest.
+- It removed 38 feeds that are gone or more than 60 days stale and have no replacement, including:
+  - the CNN top-stories and politics RSS (stale since 2023 and 2024);
+  - WSJ Opinion and WSJ 3_7014;
+  - The Economist;
+  - the NYT, Reuters TV, AP, Guardian, Washington Post and PBS video IDs;
+  - podcasts TED Radio Hour, This American Life, Freakonomics, Post Reports, FiveThirtyEight Politics, Daily Zeitgeist and VOA;
+  - Bleacher Report, NYT Sports, Recode, Benedict Evans, Metacritic, SELF, WebMD, Food Network, HGTV and Hyperallergic.
+- NPR Politics and NPR Books moved from the old rss.php addresses to feeds.npr.org.
+- After the fix: 255 feeds, 249 working. The 6 left are 4 timeouts that may be temporary (Newsmax, CBC, Public Books, and NPR Politics before its new address) plus Dave2D, which posts rarely (results/catalog-check-after.json).
+
+4. HOME PAGE SECTION ORDER (item 22)
+- src/pages/HomePage.jsx now runs: summary, headlines, Opinions, Social, Videos, Podcasts. This matches the category and topic pages and Jeff's target order.
+
+5. PODCAST AGE RULE (item 23)
+- Decision: follow Jeff's rule (podcasts up to 3 days old, 7 for slow topics), but a page that would show fewer than 4 episodes extends to 7 days instead of looking empty.
+- content-curation.cjs: MAX_AGE_DAYS.podcasts is now 3/7, plus AGE_FALLBACK and curateWithAgeFallback.
+- Each page reports the limit it used (maxAgeDays), and the saved-copy check and the browser follow it.
+- In the 12/17 18:32 run, 26 of 44 podcast sections met the 3-day rule. Of the 18 that extended, 12 are slow topics where 7 days is the normal limit. The other 6 are Elections, Gaming, Companies, Deals, TV and Streaming.
+
+ARTIFACTS (docs/audits/2026-12-16-site-audit/, times Pacific)
+- results/candidates.json 12/17 18:05:54: the 85 sources tried.
+- scripts/discover.cjs 12/17 18:05:55: looks up and checks the candidates.
+- results/discovered.json 12/17 18:10:31: the check result for each candidate.
+- curation/curation-additions.json 12/17 18:10:44: the accepted additions.
+- scripts/merge-curation.cjs 12/17 18:10:53: updated to include the additions file.
+- netlify/functions/section-sources.json 12/17 18:10:57: regenerated.
+- scripts/check-catalog.cjs 12/17 18:19:12: checks every RSS_FEEDS URL.
+- results/catalog-check.json 12/17 18:20:40: before the fix.
+- scripts/fix-catalog.cjs 12/17 18:21:17: replaces or removes dead feeds.
+- results/catalog-check-after.json 12/17 18:22:45: after the fix.
+- results/full-smoke-2.txt and full-smoke-2-summary.txt 12/17 18:32:06: all 44 pages x 4 sections after these changes.
+- Repository files changed (last written): content-curation.cjs 18:15:42; section-feed-core.cjs 18:18:28; rss-aggregator-impl.cjs 18:23:19; HomePage.jsx 18:23:31; contentCuration.test.js 18:23:50; sectionFeed.test.js 18:24:45.
+
+RESULTS (12/17/2026 18:32 run, results/full-smoke-2-summary.txt)
+- All 176 page-and-section combinations have content, and none comes from fewer than 3 outlets. Before this round, opinions on Home & Garden (all Domino), Celebrities, Tennis and Polls came from 1-2 outlets.
+- Headlines: at least 12 per page, never more than 3 from one outlet; the oldest item was 4.5 days, on a slow page.
+- Smallest sections, all from 3 or more outlets:
+  - Opinions: Companies and Food & Drink 4, Gadgets and Cybersecurity 5.
+  - Videos: Deals 4, Elections 5.
+  - Podcasts: Elections and TV 4, Gadgets 5.
+- Music podcasts went from 4 to 9 (7 shows), Books from 4 to 12 (6 shows), Celebrities from 4 to 6 (5 shows), Fashion from 4 to 9.
+- Books, Basketball, Baseball, Family and Golf videos went to 12 each, from 4-7 channels.
+
+VALIDATION COMPLETED (section H, 12/17/2026)
+- npm test: 206 tests passing across 26 files. New tests: 3 for the podcast age rule (contentCuration.test.js), and 2 in sectionFeed.test.js for short episode titles and borrowing for variety.
+- eslint on the changed files: clean.
+- npm run build: clean, 245 route shells prerendered.
+
+E. STILL MISSING (as of 12/17/2026, updated after section H)
 Items marked "carried over" come from earlier entries and were not re-checked this pass.
 1. COMMIT AND DEPLOY: sections C, D and F need to be pushed and deployed before they are live. After deploying, run: npm run smoke:netlify-preview -- <live URL>
 2. DOMAIN MISMATCH: .env.example and the fallback in src/utils/seoMetadata.js use https://thelatest.com, while index.html, the sitemap, robots.txt and the prerender script use https://thelatest.news. The live site reads its address from the browser so it works today, but the real domain should be decided and used everywhere.
@@ -715,3 +886,10 @@ Items marked "carried over" come from earlier entries and were not re-checked th
 15. FAKE SOCIAL FALLBACK: if the social feed fails, the Social page falls back to made-up posts with placeholder links (src/socialMediaPosts.js). It should show an empty state instead.
 16. UNUSED RSS.APP FEED: Facebook Politico (stale since July 2025) sits in the RSS.app account unused; delete it or revisit later.
 17. PRODUCTION BLOB WRITE FROM A LOCAL TEST: local runs with --env-file=.env use the live Netlify Blobs credentials. One test run wrote the current Tech summary and one Tech "Earlier briefings" entry to production. Both are real, on-topic summaries; delete the history entry if the history should start empty. Check for NETLIFY_BLOBS_* before running local tests against .env.
+18. SECTION G NOT DEPLOYED: the fix-list work (section G) is local only. Commit it, deploy a preview, and re-run docs/audits/2026-12-16-site-audit/scripts/prod-audit.mjs against it to confirm the results on the live site.
+19. THIN SECTIONS: done in section H. Smallest left (12/17 18:32 run): Opinions on Companies and Food & Drink (4), Videos on Deals (4), Podcasts on Elections and TV (4), all from 3+ outlets. Golf social is still only 4 small Bluesky accounts; golf X or Instagram accounts through RSS.app would help.
+20. SOURCES TO RETRY OR ADD BY HAND: done in section H. Still blocked: the Guardian (403) and ESPN (bot challenge). Good Authority returned 403 to the site's feed reader after passing the check, and Remodelista sometimes times out; watch both.
+21. OLD FEEDS IN RSS_FEEDS: done in section H (17 replaced, 38 removed, 249 of 255 working). Re-check Newsmax, CBC and Public Books, which timed out; if they keep failing, remove them.
+22. HOME PAGE SECTION ORDER: done in section H.
+23. PODCAST AGE RULE: done in section H (3 days, extended to 7 when a page would have fewer than 4 episodes). Tell Jeff, since it differs slightly from his list.
+24. CLAUDE COST: the summary warm-up adds about 24 Claude calls an hour (SECTION_SUMMARIES_PER_RUN, default 4 per run).

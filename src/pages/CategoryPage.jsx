@@ -10,7 +10,8 @@ import AdBreak from '../components/common/AdBreak'
 import PageBackBar from '../components/common/PageBackBar'
 
 import { fetchRSSNews, fetchOpinions, fetchVideos, fetchTrendingContent } from '../newsService'
-import { getRandomTrendingPosts } from '../socialMediaService'
+import { getRandomTrendingPosts, getSectionSocialPosts } from '../socialMediaService'
+import { fetchSectionFeed } from '../services/sectionService'
 import { fetchStoryClusters } from '../services/clusterService'
 import { isCompassHiddenForCategory } from '../utils/compassVisibility'
 import { filterContentByCategory } from '../utils/categoryFiltering'
@@ -304,25 +305,40 @@ function CategoryPage({ category }) {
         }
       )
 
-      settle(fetchOpinions(rssCategory, '', fetchOptions), 'Opinion', (value) => {
-        setOpinions(toSection(value, SECTION_ITEM_COUNT))
+      // Opinions, videos, podcasts and social come from the category's curated
+      // section feed (fresh, on-topic, mixed outlets). The older fetchers are
+      // only a fallback for when that comes back empty.
+      const sectionSlug = category || 'top-stories'
+      const curatedOr = (type, fallback) =>
+        fetchSectionFeed(sectionSlug, type).then((items) =>
+          items.length > 0 ? items : Promise.resolve(fallback()).then((value) => toSection(value, SECTION_ITEM_COUNT))
+        )
+
+      settle(curatedOr('opinions', () => fetchOpinions(rssCategory, '', fetchOptions)), 'Opinion', (value) => {
+        setOpinions(dedupeContentItems(value || []).slice(0, SECTION_ITEM_COUNT))
         setLoadingOpinions(false)
       })
 
-      settle(fetchVideos(rssCategory, '', fetchOptions), 'Video', (value) => {
-        setVideos(toSection(value, SECTION_ITEM_COUNT))
+      settle(curatedOr('videos', () => fetchVideos(rssCategory, '', fetchOptions)), 'Video', (value) => {
+        setVideos(dedupeContentItems(value || []).slice(0, SECTION_ITEM_COUNT))
         setLoadingVideos(false)
       })
 
-      settle(fetchTrendingContent(rssCategory, '', fetchOptions), 'Podcast', (value) => {
-        setPodcasts(toSection(value, SECTION_ITEM_COUNT))
+      settle(curatedOr('podcasts', () => fetchTrendingContent(rssCategory, '', fetchOptions)), 'Podcast', (value) => {
+        setPodcasts(dedupeContentItems(value || []).slice(0, SECTION_ITEM_COUNT))
         setLoadingPodcasts(false)
       })
 
-      settle(getRandomTrendingPosts(6, '', category), 'Social', (value) => {
-        setSocialPosts(Array.isArray(value) ? value : [])
-        setLoadingSocial(false)
-      })
+      settle(
+        getSectionSocialPosts(sectionSlug, 6).then((posts) =>
+          posts.length > 0 ? posts : getRandomTrendingPosts(6, '', category)
+        ),
+        'Social',
+        (value) => {
+          setSocialPosts(Array.isArray(value) ? value : [])
+          setLoadingSocial(false)
+        }
+      )
     }
 
     loadCategoryContent()

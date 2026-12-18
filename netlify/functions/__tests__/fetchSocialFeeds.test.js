@@ -76,8 +76,11 @@ describe('handler mixes outlets', () => {
     const response = await handler({ queryStringParameters: { category: 'lifestyle', limit: '12' } });
     const posts = JSON.parse(response.body).data;
     const outlets = new Set(feeds.filter((feed) => feed.category === 'lifestyle').map((feed) => feed.source));
-    const firstRound = posts.slice(0, outlets.size).map((post) => post.source);
-    expect(new Set(firstRound)).toEqual(outlets);
+    // Every post comes from a lifestyle outlet, and no outlet repeats until
+    // each one has appeared (or the page is full).
+    const firstRound = posts.slice(0, Math.min(outlets.size, posts.length)).map((post) => post.source);
+    expect(firstRound.every((source) => outlets.has(source))).toBe(true);
+    expect(new Set(firstRound).size).toBe(firstRound.length);
     expect(posts.every((post) => post.category === 'lifestyle')).toBe(true);
     // A single <media:content> becomes the post's image.
     expect(posts.every((post) => /^https:\/\/cdn\.example\.com\//.test(post.image))).toBe(true);

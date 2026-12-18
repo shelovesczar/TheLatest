@@ -9,6 +9,8 @@ export default defineConfig([
     "dist",
     ".netlify/**",
     "netlify/functions/FEED_ROTATION_GUIDE.js",
+    // One-off audit scripts kept as evidence, not part of the app.
+    "docs/audits/**",
   ]),
   {
     files: ["src/**/*.{js,jsx}"],

@@ -1,0 +1,1765 @@
+{
+  "politics": {
+    "keywords": [
+      "white house",
+      "congress",
+      "senate",
+      "house of representatives",
+      "supreme court",
+      "president trump",
+      "administration",
+      "republicans",
+      "democrats",
+      "gop",
+      "campaign",
+      "election",
+      "lawmakers",
+      "legislation",
+      "speaker",
+      "governor",
+      "midterms",
+      "2028",
+      "veto",
+      "filibuster",
+      "cabinet",
+      "federal judge"
+    ],
+    "news": [
+      {
+        "source": "Politico",
+        "url": "https://rss.politico.com/politics-news.xml",
+        "lean": "center"
+      },
+      {
+        "source": "The Hill",
+        "url": "https://thehill.com/homenews/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "NPR Politics",
+        "url": "https://feeds.npr.org/1014/rss.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Axios",
+        "url": "https://api.axios.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Roll Call",
+        "url": "https://rollcall.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Fox News Politics",
+        "url": "https://moxie.foxnews.com/google-publisher/politics.xml",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Examiner",
+        "url": "https://www.washingtonexaminer.com/section/news/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Times Politics",
+        "url": "https://www.washingtontimes.com/rss/headlines/news/politics/",
+        "lean": "right"
+      },
+      {
+        "source": "New York Post Politics",
+        "url": "https://nypost.com/politics/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "CBS News Politics",
+        "url": "https://www.cbsnews.com/latest/rss/politics",
+        "lean": "left"
+      },
+      {
+        "source": "NBC News Politics",
+        "url": "https://feeds.nbcnews.com/nbcnews/public/politics",
+        "lean": "left"
+      },
+      {
+        "source": "New York Times Politics",
+        "url": "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml",
+        "lean": "left"
+      },
+      {
+        "source": "ABC News Politics",
+        "url": "https://abcnews.go.com/abcnews/politicsheadlines",
+        "lean": "left"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "New York Times Opinion",
+        "url": "https://rss.nytimes.com/services/xml/rss/nyt/Opinion.xml",
+        "lean": "left"
+      },
+      {
+        "source": "Washington Post Opinions",
+        "url": "https://feeds.washingtonpost.com/rss/opinions",
+        "lean": "left"
+      },
+      {
+        "source": "The Atlantic Politics",
+        "url": "https://www.theatlantic.com/feed/channel/politics/",
+        "lean": "left"
+      },
+      {
+        "source": "Slate News & Politics",
+        "url": "https://slate.com/feeds/news-and-politics.rss",
+        "lean": "left"
+      },
+      {
+        "source": "The Hill Opinion",
+        "url": "https://thehill.com/opinion/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Politico Magazine",
+        "url": "https://rss.politico.com/magazine.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Persuasion",
+        "url": "https://www.persuasion.community/feed",
+        "lean": "center"
+      },
+      {
+        "source": "National Review",
+        "url": "https://www.nationalreview.com/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "The Dispatch",
+        "url": "https://thedispatch.com/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Examiner Opinion",
+        "url": "https://www.washingtonexaminer.com/section/opinion/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Fox News Opinion",
+        "url": "https://moxie.foxnews.com/google-publisher/opinion.xml",
+        "lean": "right"
+      },
+      {
+        "source": "Reason",
+        "url": "https://reason.com/feed/",
+        "lean": "right"
+      }
+    ],
+    "videos": [
+      {
+        "source": "C-SPAN",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCb--64Gl51jIEVE-GLDAVTg"
+      },
+      {
+        "source": "PBS NewsHour",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6ZFN9Tx6xh-skXCuRHCDpQ"
+      },
+      {
+        "source": "NBC News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeY0bbntWzzVIaj2z3QigXg"
+      },
+      {
+        "source": "CBS News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8p1vwvWtl6T73JiExfWs1g"
+      },
+      {
+        "source": "ABC News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCBi2mrWuNuyYy4gbM6fU18Q"
+      },
+      {
+        "source": "Fox News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXIJgqnII2ZOINSWNOGFThA"
+      },
+      {
+        "source": "CNN",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCupvZG-5ko_eiXAupbDfxWw"
+      },
+      {
+        "source": "The Hill",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPWXiRWZ29zrxPFIQT7eHSA"
+      },
+      {
+        "source": "POLITICO",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgjtvMmHXbutALaw9XzRkAg"
+      },
+      {
+        "source": "NewsNation",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCjG8NtOig0USdrT5D1FpxQ"
+      },
+      {
+        "source": "Face the Nation",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2x_qNZXKDxNP1j4jvHATRQ"
+      },
+      {
+        "source": "National Review",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCun4tg1BecN4PuxwZ6mL3NA"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "The NPR Politics Podcast",
+        "url": "https://feeds.npr.org/510310/podcast.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Decoded by POLITICO",
+        "url": "https://feeds.megaphone.fm/ASD1382456044",
+        "lean": "center"
+      },
+      {
+        "source": "Hacks On Tap (Axelrod & Murphy)",
+        "url": "https://feeds.megaphone.fm/VMP7545057845",
+        "lean": "center"
+      },
+      {
+        "source": "The Ezra Klein Show",
+        "url": "https://feeds.simplecast.com/kEKXbjuJ",
+        "lean": "left"
+      },
+      {
+        "source": "Pod Save America",
+        "url": "https://audioboom.com/channels/5166624.rss",
+        "lean": "left"
+      },
+      {
+        "source": "Slate Political Gabfest",
+        "url": "https://my.slate.com/podcasts/feeds/political-gabfest/",
+        "lean": "left"
+      },
+      {
+        "source": "The Dispatch Podcast",
+        "url": "https://feeds.megaphone.fm/DISPME9513417677",
+        "lean": "right"
+      },
+      {
+        "source": "The Editors (National Review)",
+        "url": "https://feeds.simplecast.com/bAMj0tiC",
+        "lean": "right"
+      },
+      {
+        "source": "WSJ Opinion: Potomac Watch",
+        "url": "https://video-api.shdsvc.dowjones.io/api/podcasts/wsj%20opinion%20potomac%20watch/feed",
+        "lean": "right"
+      },
+      {
+        "source": "The Ben Shapiro Show",
+        "url": "https://feeds.megaphone.fm/BVDWV5370667266",
+        "lean": "right"
+      },
+      {
+        "source": "The Commentary Magazine Podcast",
+        "url": "https://feeds.megaphone.fm/GEMINIMEDIA2783214431",
+        "lean": "right"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Politico",
+        "url": "https://bsky.app/profile/politico.com/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Hill",
+        "url": "https://bsky.app/profile/thehill.com/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Axios",
+        "url": "https://bsky.app/profile/axios.com/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "C-SPAN",
+        "url": "https://bsky.app/profile/c-span.bsky.social/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Semafor",
+        "url": "https://bsky.app/profile/semafor.com/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Peter Baker (NYT)",
+        "url": "https://bsky.app/profile/peterbakernyt.bsky.social/rss",
+        "lean": "left"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Manu Raju (CNN)",
+        "url": "https://bsky.app/profile/mkraju.bsky.social/rss",
+        "lean": "left"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "National Review",
+        "url": "https://bsky.app/profile/nationalreview.bsky.social/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Reason",
+        "url": "https://bsky.app/profile/reason.com/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Free Press",
+        "url": "https://bsky.app/profile/thefp.com/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Washington Times",
+        "url": "https://bsky.app/profile/washtimes.bsky.social/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "New York Post",
+        "url": "https://bsky.app/profile/nypost.com/rss",
+        "lean": "right"
+      }
+    ],
+    "gaps": "Balanced. Guardian US politics, CNN politics RSS (stale since 2024) and politicopicks (403) are dead/blocked; Politico politics-news.xml replaces politicopicks. Left-leaning social is thinner among outlets (major left outlets already in the general news social pool); Peter Baker and Manu Raju added."
+  },
+  "trump": {
+    "keywords": [
+      "trump",
+      "white house",
+      "president trump",
+      "trump administration",
+      "executive order",
+      "oval office",
+      "vance",
+      "cabinet",
+      "pardon",
+      "tariff",
+      "veto",
+      "press secretary",
+      "mar-a-lago",
+      "maga",
+      "hegseth",
+      "rubio",
+      "doj",
+      "west wing"
+    ],
+    "news": [
+      {
+        "source": "The Hill (Administration)",
+        "url": "https://thehill.com/homenews/administration/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Politico",
+        "url": "https://rss.politico.com/politics-news.xml",
+        "lean": "center"
+      },
+      {
+        "source": "NPR Politics",
+        "url": "https://feeds.npr.org/1014/rss.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Axios",
+        "url": "https://api.axios.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Semafor",
+        "url": "https://www.semafor.com/rss.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Fox News Politics",
+        "url": "https://moxie.foxnews.com/google-publisher/politics.xml",
+        "lean": "right"
+      },
+      {
+        "source": "New York Post Politics",
+        "url": "https://nypost.com/politics/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Examiner",
+        "url": "https://www.washingtonexaminer.com/section/news/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Times Politics",
+        "url": "https://www.washingtontimes.com/rss/headlines/news/politics/",
+        "lean": "right"
+      },
+      {
+        "source": "NBC News Politics",
+        "url": "https://feeds.nbcnews.com/nbcnews/public/politics",
+        "lean": "left"
+      },
+      {
+        "source": "CBS News Politics",
+        "url": "https://www.cbsnews.com/latest/rss/politics",
+        "lean": "left"
+      },
+      {
+        "source": "New York Times Politics",
+        "url": "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml",
+        "lean": "left"
+      },
+      {
+        "source": "HuffPost Politics",
+        "url": "https://www.huffpost.com/section/politics/feed",
+        "lean": "left"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "The Atlantic Politics",
+        "url": "https://www.theatlantic.com/feed/channel/politics/",
+        "lean": "left"
+      },
+      {
+        "source": "The Bulwark",
+        "url": "https://www.thebulwark.com/feed",
+        "lean": "left"
+      },
+      {
+        "source": "Talking Points Memo",
+        "url": "https://talkingpointsmemo.com/feed",
+        "lean": "left"
+      },
+      {
+        "source": "Washington Post Opinions",
+        "url": "https://feeds.washingtonpost.com/rss/opinions",
+        "lean": "left"
+      },
+      {
+        "source": "The Hill Opinion",
+        "url": "https://thehill.com/opinion/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Persuasion",
+        "url": "https://www.persuasion.community/feed",
+        "lean": "center"
+      },
+      {
+        "source": "Politico Magazine",
+        "url": "https://rss.politico.com/magazine.xml",
+        "lean": "center"
+      },
+      {
+        "source": "National Review",
+        "url": "https://www.nationalreview.com/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Examiner Opinion",
+        "url": "https://www.washingtonexaminer.com/section/opinion/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Fox News Opinion",
+        "url": "https://moxie.foxnews.com/google-publisher/opinion.xml",
+        "lean": "right"
+      },
+      {
+        "source": "New York Post Opinion",
+        "url": "https://nypost.com/opinion/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "The Dispatch",
+        "url": "https://thedispatch.com/feed/",
+        "lean": "right"
+      }
+    ],
+    "videos": [
+      {
+        "source": "Forbes Breaking News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCg40OxZ1GYh3u3jBntB6DLg"
+      },
+      {
+        "source": "C-SPAN",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCb--64Gl51jIEVE-GLDAVTg"
+      },
+      {
+        "source": "Fox News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXIJgqnII2ZOINSWNOGFThA"
+      },
+      {
+        "source": "CNN",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCupvZG-5ko_eiXAupbDfxWw"
+      },
+      {
+        "source": "NBC News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeY0bbntWzzVIaj2z3QigXg"
+      },
+      {
+        "source": "MS NOW",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaXkIU1QidjPwiAYu6GcHjg"
+      },
+      {
+        "source": "NewsNation",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCjG8NtOig0USdrT5D1FpxQ"
+      },
+      {
+        "source": "The Hill",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPWXiRWZ29zrxPFIQT7eHSA"
+      },
+      {
+        "source": "PBS NewsHour",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6ZFN9Tx6xh-skXCuRHCDpQ"
+      },
+      {
+        "source": "Megyn Kelly",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCzJXNzqz6VMHSNInQt_7q6w"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "The NPR Politics Podcast",
+        "url": "https://feeds.npr.org/510310/podcast.xml",
+        "lean": "center"
+      },
+      {
+        "source": "GD Politics (Galen Druke)",
+        "url": "https://api.substack.com/feed/podcast/1603893/s/200151.rss",
+        "lean": "center"
+      },
+      {
+        "source": "The Daily (NYT)",
+        "url": "https://feeds.simplecast.com/54nAGcIl",
+        "lean": "left"
+      },
+      {
+        "source": "Breaking News from Pod Save America",
+        "url": "https://feeds.megaphone.fm/CROOKEDMEDIAINC9307272170",
+        "lean": "left"
+      },
+      {
+        "source": "The Bulwark Daily",
+        "url": "https://audioboom.com/channels/5114286.rss",
+        "lean": "left"
+      },
+      {
+        "source": "The Megyn Kelly Show",
+        "url": "https://feeds.simplecast.com/RV1USAfC",
+        "lean": "right"
+      },
+      {
+        "source": "The Fox News Rundown",
+        "url": "https://feeds.megaphone.fm/FOXM1880458659",
+        "lean": "right"
+      },
+      {
+        "source": "The Ben Shapiro Show",
+        "url": "https://feeds.megaphone.fm/BVDWV5370667266",
+        "lean": "right"
+      },
+      {
+        "source": "The Remnant with Jonah Goldberg",
+        "url": "https://feeds.megaphone.fm/DISPME4897766830",
+        "lean": "right"
+      },
+      {
+        "source": "The McCarthy Report (National Review)",
+        "url": "https://feeds.simplecast.com/l1ER8FMy",
+        "lean": "right"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Peter Baker (NYT)",
+        "url": "https://bsky.app/profile/peterbakernyt.bsky.social/rss",
+        "lean": "left"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Chris Geidner (Law Dork)",
+        "url": "https://bsky.app/profile/chrisgeidner.bsky.social/rss",
+        "lean": "left"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Hill",
+        "url": "https://bsky.app/profile/thehill.com/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Axios",
+        "url": "https://bsky.app/profile/axios.com/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Semafor",
+        "url": "https://bsky.app/profile/semafor.com/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Kyle Cheney (Politico)",
+        "url": "https://bsky.app/profile/kyledcheney.bsky.social/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "National Review",
+        "url": "https://bsky.app/profile/nationalreview.bsky.social/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "New York Post",
+        "url": "https://bsky.app/profile/nypost.com/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Washington Times",
+        "url": "https://bsky.app/profile/washtimes.bsky.social/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Free Press",
+        "url": "https://bsky.app/profile/thefp.com/rss",
+        "lean": "right"
+      }
+    ],
+    "gaps": "No Trump-dedicated feed exists, so every feed is broad politics and needs the keyword filter; The Hill Administration feed is the closest dedicated source. Official White House feeds were not included (not news). Balanced 4L/6C/4R+ in news, opinions 4L/3C/5R+."
+  },
+  "congress": {
+    "keywords": [
+      "congress",
+      "senate",
+      "house of representatives",
+      "house speaker",
+      "speaker johnson",
+      "majority leader",
+      "minority leader",
+      "thune",
+      "jeffries",
+      "schumer",
+      "lawmakers",
+      "appropriations",
+      "spending bill",
+      "government shutdown",
+      "filibuster",
+      "ndaa",
+      "continuing resolution",
+      "reconciliation",
+      "committee hearing",
+      "floor vote",
+      "capitol hill",
+      "senator",
+      "congressman",
+      "congresswoman",
+      "caucus"
+    ],
+    "news": [
+      {
+        "source": "Roll Call",
+        "url": "https://rollcall.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Politico Congress",
+        "url": "https://rss.politico.com/congress.xml",
+        "lean": "center"
+      },
+      {
+        "source": "The Hill (House)",
+        "url": "https://thehill.com/homenews/house/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "The Hill (Senate)",
+        "url": "https://thehill.com/homenews/senate/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "NPR Politics",
+        "url": "https://feeds.npr.org/1014/rss.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Axios",
+        "url": "https://api.axios.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Washington Times Politics",
+        "url": "https://www.washingtontimes.com/rss/headlines/news/politics/",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Examiner (Policy)",
+        "url": "https://www.washingtonexaminer.com/section/policy/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Fox News Politics",
+        "url": "https://moxie.foxnews.com/google-publisher/politics.xml",
+        "lean": "right"
+      },
+      {
+        "source": "National Review News",
+        "url": "https://www.nationalreview.com/news/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "CBS News Politics",
+        "url": "https://www.cbsnews.com/latest/rss/politics",
+        "lean": "left"
+      },
+      {
+        "source": "ABC News Politics",
+        "url": "https://abcnews.go.com/abcnews/politicsheadlines",
+        "lean": "left"
+      },
+      {
+        "source": "New York Times Politics",
+        "url": "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml",
+        "lean": "left"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "The Hill Opinion",
+        "url": "https://thehill.com/opinion/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Politico Magazine",
+        "url": "https://rss.politico.com/magazine.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Washington Monthly",
+        "url": "https://washingtonmonthly.com/feed/",
+        "lean": "left"
+      },
+      {
+        "source": "Slate News & Politics",
+        "url": "https://slate.com/feeds/news-and-politics.rss",
+        "lean": "left"
+      },
+      {
+        "source": "Washington Post Opinions",
+        "url": "https://feeds.washingtonpost.com/rss/opinions",
+        "lean": "left"
+      },
+      {
+        "source": "National Review",
+        "url": "https://www.nationalreview.com/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Examiner Opinion",
+        "url": "https://www.washingtonexaminer.com/section/opinion/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Times Opinion",
+        "url": "https://www.washingtontimes.com/rss/headlines/opinion/",
+        "lean": "right"
+      },
+      {
+        "source": "Cato at Liberty",
+        "url": "https://www.cato.org/rss/blog",
+        "lean": "right"
+      },
+      {
+        "source": "The Dispatch",
+        "url": "https://thedispatch.com/feed/",
+        "lean": "right"
+      }
+    ],
+    "videos": [
+      {
+        "source": "C-SPAN",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCb--64Gl51jIEVE-GLDAVTg"
+      },
+      {
+        "source": "Forbes Breaking News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCg40OxZ1GYh3u3jBntB6DLg"
+      },
+      {
+        "source": "Punchbowl News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmagDxvmbBpjzKg09LmBSow"
+      },
+      {
+        "source": "POLITICO",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgjtvMmHXbutALaw9XzRkAg"
+      },
+      {
+        "source": "The Hill",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPWXiRWZ29zrxPFIQT7eHSA"
+      },
+      {
+        "source": "PBS NewsHour",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6ZFN9Tx6xh-skXCuRHCDpQ"
+      },
+      {
+        "source": "Face the Nation",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2x_qNZXKDxNP1j4jvHATRQ"
+      },
+      {
+        "source": "CBS News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8p1vwvWtl6T73JiExfWs1g"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "The NPR Politics Podcast",
+        "url": "https://feeds.npr.org/510310/podcast.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Understanding Congress (AEI)",
+        "url": "https://feeds.captivate.fm/understanding-congress/",
+        "lean": "center"
+      },
+      {
+        "source": "Decoded by POLITICO",
+        "url": "https://feeds.megaphone.fm/ASD1382456044",
+        "lean": "center"
+      },
+      {
+        "source": "Slate Political Gabfest",
+        "url": "https://my.slate.com/podcasts/feeds/political-gabfest/",
+        "lean": "left"
+      },
+      {
+        "source": "Pod Save America",
+        "url": "https://audioboom.com/channels/5166624.rss",
+        "lean": "left"
+      },
+      {
+        "source": "WSJ Opinion: Potomac Watch",
+        "url": "https://video-api.shdsvc.dowjones.io/api/podcasts/wsj%20opinion%20potomac%20watch/feed",
+        "lean": "right"
+      },
+      {
+        "source": "The Dispatch Podcast",
+        "url": "https://feeds.megaphone.fm/DISPME9513417677",
+        "lean": "right"
+      },
+      {
+        "source": "The Editors (National Review)",
+        "url": "https://feeds.simplecast.com/bAMj0tiC",
+        "lean": "right"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Jamie Dupree",
+        "url": "https://bsky.app/profile/jamiedupree.bsky.social/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Paul Kane",
+        "url": "https://bsky.app/profile/pkcapitol.bsky.social/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "C-SPAN",
+        "url": "https://bsky.app/profile/c-span.bsky.social/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Hill",
+        "url": "https://bsky.app/profile/thehill.com/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Politico",
+        "url": "https://bsky.app/profile/politico.com/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Manu Raju (CNN)",
+        "url": "https://bsky.app/profile/mkraju.bsky.social/rss",
+        "lean": "left"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Kevin R. Kosar (AEI)",
+        "url": "https://bsky.app/profile/kevinrkosar.bsky.social/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Washington Times",
+        "url": "https://bsky.app/profile/washtimes.bsky.social/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "National Review",
+        "url": "https://bsky.app/profile/nationalreview.bsky.social/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Cato Institute",
+        "url": "https://bsky.app/profile/cato.org/rss",
+        "lean": "right"
+      }
+    ],
+    "gaps": "Punchbowl News RSS fails our English check (emoji-dated titles) and its Bluesky is inactive; Roll Call Bluesky empty; Burgess Everett, Lisa Desjardins, Andrew Desiderio Bluesky inactive. No live Congress-dedicated podcast from Punchbowl/Roll Call verified; Understanding Congress is ~10 days between episodes. Roll Call YouTube returned HTTP 503 repeatedly (unverified, excluded). Left side of opinions thin on Congress-specific outlets (Washington Monthly, Slate, WaPo)."
+  },
+  "supreme-court": {
+    "keywords": [
+      "supreme court",
+      "scotus",
+      "justice",
+      "justices",
+      "chief justice roberts",
+      "oral argument",
+      "certiorari",
+      "cert petition",
+      "shadow docket",
+      "emergency docket",
+      "ruling",
+      "constitutional",
+      "federal judge",
+      "appeals court",
+      "circuit court",
+      "amicus",
+      "alito",
+      "thomas",
+      "sotomayor",
+      "kavanaugh",
+      "barrett",
+      "gorsuch",
+      "kagan",
+      "jackson"
+    ],
+    "news": [
+      {
+        "source": "SCOTUSblog",
+        "url": "https://www.scotusblog.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "NPR Law",
+        "url": "https://feeds.npr.org/1070/rss.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Courthouse News Service",
+        "url": "https://www.courthousenews.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Bloomberg Law (U.S. Law Week)",
+        "url": "https://news.bloomberglaw.com/rss/us-law-week",
+        "lean": "center"
+      },
+      {
+        "source": "The Hill (Court Battles)",
+        "url": "https://thehill.com/regulation/court-battles/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "The Volokh Conspiracy (Reason)",
+        "url": "https://reason.com/volokh/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "National Review Bench Memos",
+        "url": "https://www.nationalreview.com/bench-memos/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Fox News Politics",
+        "url": "https://moxie.foxnews.com/google-publisher/politics.xml",
+        "lean": "right"
+      },
+      {
+        "source": "National Review News",
+        "url": "https://www.nationalreview.com/news/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "New York Times Politics",
+        "url": "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml",
+        "lean": "left"
+      },
+      {
+        "source": "Balls and Strikes",
+        "url": "https://ballsandstrikes.org/feed/",
+        "lean": "left"
+      },
+      {
+        "source": "The New Republic",
+        "url": "https://newrepublic.com/rss.xml",
+        "lean": "left"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Balls and Strikes",
+        "url": "https://ballsandstrikes.org/feed/",
+        "lean": "left"
+      },
+      {
+        "source": "Above the Law",
+        "url": "https://abovethelaw.com/feed/",
+        "lean": "left"
+      },
+      {
+        "source": "Slate News & Politics",
+        "url": "https://slate.com/feeds/news-and-politics.rss",
+        "lean": "left"
+      },
+      {
+        "source": "The New Republic",
+        "url": "https://newrepublic.com/rss.xml",
+        "lean": "left"
+      },
+      {
+        "source": "The Hill Opinion",
+        "url": "https://thehill.com/opinion/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Politico Magazine",
+        "url": "https://rss.politico.com/magazine.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Election Law Blog",
+        "url": "https://electionlawblog.org/?feed=rss2",
+        "lean": "center"
+      },
+      {
+        "source": "The Volokh Conspiracy (Reason)",
+        "url": "https://reason.com/volokh/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "National Review Bench Memos",
+        "url": "https://www.nationalreview.com/bench-memos/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Law & Liberty",
+        "url": "https://lawliberty.org/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Cato at Liberty",
+        "url": "https://www.cato.org/rss/blog",
+        "lean": "right"
+      },
+      {
+        "source": "Reason",
+        "url": "https://reason.com/feed/",
+        "lean": "right"
+      }
+    ],
+    "videos": [
+      {
+        "source": "LegalEagle",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpa-Zb0ZcQjTCPP1Dx_1M8Q"
+      },
+      {
+        "source": "C-SPAN",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCb--64Gl51jIEVE-GLDAVTg"
+      },
+      {
+        "source": "PBS NewsHour",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6ZFN9Tx6xh-skXCuRHCDpQ"
+      },
+      {
+        "source": "NBC News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeY0bbntWzzVIaj2z3QigXg"
+      },
+      {
+        "source": "Fox News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXIJgqnII2ZOINSWNOGFThA"
+      },
+      {
+        "source": "ReasonTV",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0uVZd8N7FfIZnPu0y7o95A"
+      },
+      {
+        "source": "The New York Times",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCqnbDFdCpuN8CMEg0VuEBqA"
+      },
+      {
+        "source": "Forbes Breaking News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCg40OxZ1GYh3u3jBntB6DLg"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "We the People (National Constitution Center)",
+        "url": "https://feeds.megaphone.fm/wethepeople",
+        "lean": "center"
+      },
+      {
+        "source": "The NPR Politics Podcast",
+        "url": "https://feeds.npr.org/510310/podcast.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Amicus with Dahlia Lithwick (Slate)",
+        "url": "https://my.slate.com/podcasts/feeds/amicus/",
+        "lean": "left"
+      },
+      {
+        "source": "Strict Scrutiny",
+        "url": "https://audioboom.com/channels/5166629.rss",
+        "lean": "left"
+      },
+      {
+        "source": "Advisory Opinions (The Dispatch)",
+        "url": "https://feeds.megaphone.fm/DISPME4573820108",
+        "lean": "right"
+      },
+      {
+        "source": "The McCarthy Report (National Review)",
+        "url": "https://feeds.simplecast.com/l1ER8FMy",
+        "lean": "right"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "SCOTUSblog",
+        "url": "https://bsky.app/profile/scotusblog.com/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Orin Kerr",
+        "url": "https://bsky.app/profile/orinkerr.bsky.social/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Kyle Cheney (Politico)",
+        "url": "https://bsky.app/profile/kyledcheney.bsky.social/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Chris Geidner (Law Dork)",
+        "url": "https://bsky.app/profile/chrisgeidner.bsky.social/rss",
+        "lean": "left"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Steve Vladeck",
+        "url": "https://bsky.app/profile/stevevladeck.bsky.social/rss",
+        "lean": "left"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Strict Scrutiny Podcast",
+        "url": "https://bsky.app/profile/strictscrutiny.bsky.social/rss",
+        "lean": "left"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Jonathan H. Adler",
+        "url": "https://bsky.app/profile/jadler1969.bsky.social/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Ilya Somin",
+        "url": "https://bsky.app/profile/ilyasomin.bsky.social/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Walter Olson (Cato)",
+        "url": "https://bsky.app/profile/walterolson.bsky.social/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Reason",
+        "url": "https://bsky.app/profile/reason.com/rss",
+        "lean": "right"
+      }
+    ],
+    "gaps": "SCOTUSblog YouTube dead (newest video years old); Federalist Society YouTube returned HTTP 503 repeatedly (excluded). No SCOTUS-dedicated video channel besides LegalEagle, so videos need keyword filtering. Lawfare RSS 403, Guardian law 403, CBS Supreme Court feed empty. Center opinion is thin (The Hill, Politico Magazine, Election Law Blog). Divided Argument (center podcast) last episode ~50 days ago and SCOTUStalk dormant; Serious Trouble podcast is live but failed the tool's English heuristic (pun titles), not included. Amy Howe, Nina Totenberg, Adam Liptak Bluesky inactive >7 days."
+  },
+  "elections": {
+    "keywords": [
+      "election",
+      "elections",
+      "campaign",
+      "midterms",
+      "primary",
+      "runoff",
+      "ballot",
+      "voters",
+      "voting",
+      "turnout",
+      "redistricting",
+      "gerrymander",
+      "swing state",
+      "battleground",
+      "senate race",
+      "house race",
+      "governor race",
+      "2028",
+      "candidate",
+      "electoral",
+      "polling place",
+      "election officials",
+      "recount",
+      "nominee",
+      "dnc"
+    ],
+    "news": [
+      {
+        "source": "The Hill (Campaign)",
+        "url": "https://thehill.com/homenews/campaign/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Politico",
+        "url": "https://rss.politico.com/politics-news.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Votebeat",
+        "url": "https://www.votebeat.org/arc/outboundfeeds/rss/",
+        "lean": "center"
+      },
+      {
+        "source": "Election Law Blog",
+        "url": "https://electionlawblog.org/?feed=rss2",
+        "lean": "center"
+      },
+      {
+        "source": "NPR Politics",
+        "url": "https://feeds.npr.org/1014/rss.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Washington Examiner (Campaigns)",
+        "url": "https://www.washingtonexaminer.com/section/campaigns/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Fox News Politics",
+        "url": "https://moxie.foxnews.com/google-publisher/politics.xml",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Times Politics",
+        "url": "https://www.washingtontimes.com/rss/headlines/news/politics/",
+        "lean": "right"
+      },
+      {
+        "source": "National Review News",
+        "url": "https://www.nationalreview.com/news/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Bolts",
+        "url": "https://boltsmag.org/feed/",
+        "lean": "left"
+      },
+      {
+        "source": "The Downballot",
+        "url": "https://www.the-downballot.com/feed",
+        "lean": "left"
+      },
+      {
+        "source": "NBC News Politics",
+        "url": "https://feeds.nbcnews.com/nbcnews/public/politics",
+        "lean": "left"
+      },
+      {
+        "source": "CBS News Politics",
+        "url": "https://www.cbsnews.com/latest/rss/politics",
+        "lean": "left"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "The Downballot",
+        "url": "https://www.the-downballot.com/feed",
+        "lean": "left"
+      },
+      {
+        "source": "Bolts",
+        "url": "https://boltsmag.org/feed/",
+        "lean": "left"
+      },
+      {
+        "source": "The Argument",
+        "url": "https://www.theargumentmag.com/feed",
+        "lean": "left"
+      },
+      {
+        "source": "Silver Bulletin (Nate Silver)",
+        "url": "https://www.natesilver.net/feed",
+        "lean": "center"
+      },
+      {
+        "source": "The Hill Opinion",
+        "url": "https://thehill.com/opinion/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Election Law Blog",
+        "url": "https://electionlawblog.org/?feed=rss2",
+        "lean": "center"
+      },
+      {
+        "source": "National Review",
+        "url": "https://www.nationalreview.com/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "The Dispatch",
+        "url": "https://thedispatch.com/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Examiner Opinion",
+        "url": "https://www.washingtonexaminer.com/section/opinion/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "RealClearPolitics",
+        "url": "https://www.realclearpolitics.com/index.xml",
+        "lean": "right"
+      }
+    ],
+    "videos": [
+      {
+        "source": "GD Politics",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UClaKeqSYoZiWyS7BzKjavmg"
+      },
+      {
+        "source": "POLITICO",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgjtvMmHXbutALaw9XzRkAg"
+      },
+      {
+        "source": "CNN",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCupvZG-5ko_eiXAupbDfxWw"
+      },
+      {
+        "source": "NBC News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeY0bbntWzzVIaj2z3QigXg"
+      },
+      {
+        "source": "Fox News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXIJgqnII2ZOINSWNOGFThA"
+      },
+      {
+        "source": "NewsNation",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCjG8NtOig0USdrT5D1FpxQ"
+      },
+      {
+        "source": "The Hill",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPWXiRWZ29zrxPFIQT7eHSA"
+      },
+      {
+        "source": "PBS NewsHour",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6ZFN9Tx6xh-skXCuRHCDpQ"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "GD Politics (Galen Druke)",
+        "url": "https://api.substack.com/feed/podcast/1603893/s/200151.rss",
+        "lean": "center"
+      },
+      {
+        "source": "The NPR Politics Podcast",
+        "url": "https://feeds.npr.org/510310/podcast.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Hacks On Tap (Axelrod & Murphy)",
+        "url": "https://feeds.megaphone.fm/VMP7545057845",
+        "lean": "center"
+      },
+      {
+        "source": "The Downballot",
+        "url": "https://api.substack.com/feed/podcast/2418217.rss",
+        "lean": "left"
+      },
+      {
+        "source": "Pod Save America",
+        "url": "https://audioboom.com/channels/5166624.rss",
+        "lean": "left"
+      },
+      {
+        "source": "Ruthless Podcast",
+        "url": "https://feeds.megaphone.fm/FOXM5875505224",
+        "lean": "right"
+      },
+      {
+        "source": "The Dispatch Podcast",
+        "url": "https://feeds.megaphone.fm/DISPME9513417677",
+        "lean": "right"
+      },
+      {
+        "source": "WSJ Opinion: Potomac Watch",
+        "url": "https://video-api.shdsvc.dowjones.io/api/podcasts/wsj%20opinion%20potomac%20watch/feed",
+        "lean": "right"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "The Cook Political Report",
+        "url": "https://bsky.app/profile/cookpolitical.com/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Decision Desk HQ",
+        "url": "https://bsky.app/profile/decisiondeskhq.bsky.social/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Votebeat",
+        "url": "https://bsky.app/profile/votebeat.org/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Nathaniel Rakich (Votebeat)",
+        "url": "https://bsky.app/profile/baseballot.bsky.social/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Rick Hasen (Election Law Blog)",
+        "url": "https://bsky.app/profile/rickhasen.bsky.social/rss",
+        "lean": "left"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "G. Elliott Morris",
+        "url": "https://bsky.app/profile/gelliottmorris.com/rss",
+        "lean": "left"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Washington Times",
+        "url": "https://bsky.app/profile/washtimes.bsky.social/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "National Review",
+        "url": "https://bsky.app/profile/nationalreview.bsky.social/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Walter Olson (Cato)",
+        "url": "https://bsky.app/profile/walterolson.bsky.social/rss",
+        "lean": "right"
+      }
+    ],
+    "gaps": "Cook Political Report RSS stale since 2024 (its Bluesky is live), Sabato's Crystal Ball 403, 270toWin 404, Decision Desk HQ RSS 404 (Bluesky live), Inside Elections 403, Split Ticket feed stale since 2025 (now partnered with The Argument). AP has no RSS. Kondik/Sabato/Wasserman/Amy Walter Bluesky inactive. Right-leaning social thin: only Washington Times, National Review, Walter Olson active; Washington Examiner/Dispatch Bluesky dormant."
+  },
+  "polls": {
+    "keywords": [
+      "poll",
+      "polls",
+      "polling",
+      "survey",
+      "approval rating",
+      "job approval",
+      "favorability",
+      "pollster",
+      "margin of error",
+      "registered voters",
+      "likely voters",
+      "yougov",
+      "gallup",
+      "pew research",
+      "quinnipiac",
+      "emerson",
+      "marist",
+      "generic ballot",
+      "forecast",
+      "polling average",
+      "electorate",
+      "public opinion"
+    ],
+    "news": [
+      {
+        "source": "Pew Research Center (Politics)",
+        "url": "https://www.pewresearch.org/politics/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Emerson College Polling",
+        "url": "https://emersoncollegepolling.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Silver Bulletin (Nate Silver)",
+        "url": "https://www.natesilver.net/feed",
+        "lean": "center"
+      },
+      {
+        "source": "Axios",
+        "url": "https://api.axios.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "The Hill (Campaign)",
+        "url": "https://thehill.com/homenews/campaign/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "NPR Politics",
+        "url": "https://feeds.npr.org/1014/rss.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Strength In Numbers (G. Elliott Morris)",
+        "url": "https://www.gelliottmorris.com/feed",
+        "lean": "left"
+      },
+      {
+        "source": "The Downballot",
+        "url": "https://www.the-downballot.com/feed",
+        "lean": "left"
+      },
+      {
+        "source": "NBC News Politics",
+        "url": "https://feeds.nbcnews.com/nbcnews/public/politics",
+        "lean": "left"
+      },
+      {
+        "source": "Fox News Politics",
+        "url": "https://moxie.foxnews.com/google-publisher/politics.xml",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Examiner (Campaigns)",
+        "url": "https://www.washingtonexaminer.com/section/campaigns/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "RealClearPolitics",
+        "url": "https://www.realclearpolitics.com/index.xml",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Times Politics",
+        "url": "https://www.washingtontimes.com/rss/headlines/news/politics/",
+        "lean": "right"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Silver Bulletin (Nate Silver)",
+        "url": "https://www.natesilver.net/feed",
+        "lean": "center"
+      },
+      {
+        "source": "The Hill Opinion",
+        "url": "https://thehill.com/opinion/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Persuasion",
+        "url": "https://www.persuasion.community/feed",
+        "lean": "center"
+      },
+      {
+        "source": "Strength In Numbers (G. Elliott Morris)",
+        "url": "https://www.gelliottmorris.com/feed",
+        "lean": "left"
+      },
+      {
+        "source": "The Argument",
+        "url": "https://www.theargumentmag.com/feed",
+        "lean": "left"
+      },
+      {
+        "source": "The Downballot",
+        "url": "https://www.the-downballot.com/feed",
+        "lean": "left"
+      },
+      {
+        "source": "RealClearPolitics",
+        "url": "https://www.realclearpolitics.com/index.xml",
+        "lean": "right"
+      },
+      {
+        "source": "National Review",
+        "url": "https://www.nationalreview.com/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "The Dispatch",
+        "url": "https://thedispatch.com/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Examiner Opinion",
+        "url": "https://www.washingtonexaminer.com/section/opinion/feed/",
+        "lean": "right"
+      }
+    ],
+    "videos": [
+      {
+        "source": "GD Politics",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UClaKeqSYoZiWyS7BzKjavmg"
+      },
+      {
+        "source": "Pew Research Center",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCwbQkZf9gjqDvbK4_H6qAOw"
+      },
+      {
+        "source": "CNN",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCupvZG-5ko_eiXAupbDfxWw"
+      },
+      {
+        "source": "NBC News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeY0bbntWzzVIaj2z3QigXg"
+      },
+      {
+        "source": "Fox News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXIJgqnII2ZOINSWNOGFThA"
+      },
+      {
+        "source": "NewsNation",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCjG8NtOig0USdrT5D1FpxQ"
+      },
+      {
+        "source": "The Hill",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPWXiRWZ29zrxPFIQT7eHSA"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "GD Politics (Galen Druke)",
+        "url": "https://api.substack.com/feed/podcast/1603893/s/200151.rss",
+        "lean": "center"
+      },
+      {
+        "source": "The NPR Politics Podcast",
+        "url": "https://feeds.npr.org/510310/podcast.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Hacks On Tap (Axelrod & Murphy)",
+        "url": "https://feeds.megaphone.fm/VMP7545057845",
+        "lean": "center"
+      },
+      {
+        "source": "The Downballot",
+        "url": "https://api.substack.com/feed/podcast/2418217.rss",
+        "lean": "left"
+      },
+      {
+        "source": "Slate Political Gabfest",
+        "url": "https://my.slate.com/podcasts/feeds/political-gabfest/",
+        "lean": "left"
+      },
+      {
+        "source": "Ruthless Podcast",
+        "url": "https://feeds.megaphone.fm/FOXM5875505224",
+        "lean": "right"
+      },
+      {
+        "source": "WSJ Opinion: Potomac Watch",
+        "url": "https://video-api.shdsvc.dowjones.io/api/podcasts/wsj%20opinion%20potomac%20watch/feed",
+        "lean": "right"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "YouGov America",
+        "url": "https://bsky.app/profile/today.yougov.com/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Pew Research Center",
+        "url": "https://bsky.app/profile/pewresearch.org/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Decision Desk HQ",
+        "url": "https://bsky.app/profile/decisiondeskhq.bsky.social/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Ariel Edwards-Levy (CNN polling)",
+        "url": "https://bsky.app/profile/aedwardslevy.bsky.social/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Cook Political Report",
+        "url": "https://bsky.app/profile/cookpolitical.com/rss",
+        "lean": "center"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "G. Elliott Morris",
+        "url": "https://bsky.app/profile/gelliottmorris.com/rss",
+        "lean": "left"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "National Review",
+        "url": "https://bsky.app/profile/nationalreview.bsky.social/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Washington Times",
+        "url": "https://bsky.app/profile/washtimes.bsky.social/rss",
+        "lean": "right"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Free Press",
+        "url": "https://bsky.app/profile/thefp.com/rss",
+        "lean": "right"
+      }
+    ],
+    "gaps": "Few pollsters publish working RSS: Gallup, YouGov, Quinnipiac, Marist, Morning Consult, RealClearPolling, Rasmussen all fail (404/403/parse); AP-NORC and Monmouth stale. Emerson posts only ~1/week. Gallup Bluesky inactive; Nate Silver and Split Ticket Bluesky inactive. No right-leaning poll-dedicated outlet found: right side relies on RealClearPolitics + general right outlets filtered by keywords. Poll podcasts weak: The Pollsters dormant since 2024, Risky Business (Silver) ended Jan 2026, Strength In Numbers announced its final podcast episode; GD Politics is the only live poll-focused show. Right-leaning poll podcast = none dedicated (Ruthless/Potomac Watch general)."
+  }
+}

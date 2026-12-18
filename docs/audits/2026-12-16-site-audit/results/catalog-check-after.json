@@ -1,0 +1,2554 @@
+[
+ {
+  "url": "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml",
+  "source": "New York Times",
+  "keys": [
+   "news"
+  ],
+  "items": 18,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.bbci.co.uk/news/rss.xml",
+  "source": "BBC News",
+  "keys": [
+   "news"
+  ],
+  "items": 36,
+  "newestDays": -7.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theguardian.com/world/rss",
+  "source": "The Guardian",
+  "keys": [
+   "news"
+  ],
+  "items": 45,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.npr.org/1001/rss.xml",
+  "source": "NPR",
+  "keys": [
+   "news"
+  ],
+  "items": 10,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.semafor.com/rss.xml",
+  "source": "Semafor",
+  "keys": [
+   "news"
+  ],
+  "items": 271,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.washingtonpost.com/rss/national",
+  "source": "Washington Post",
+  "keys": [
+   "news"
+  ],
+  "items": 27,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.latimes.com/world-nation/rss2.0.xml",
+  "source": "LA Times",
+  "keys": [
+   "news"
+  ],
+  "items": 94,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "http://feeds.foxnews.com/foxnews/latest",
+  "source": "Fox News",
+  "keys": [
+   "news"
+  ],
+  "items": 25,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.ms.now/feed",
+  "source": "MS NOW",
+  "keys": [
+   "news"
+  ],
+  "items": 10,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.newsmax.com/rss/Newsfront/16/",
+  "source": "Newsmax",
+  "keys": [
+   "news"
+  ],
+  "status": "error",
+  "error": "timeout of 15000ms exceeded"
+ },
+ {
+  "url": "https://www.pbs.org/newshour/feeds/rss/headlines",
+  "source": "PBS NewsHour",
+  "keys": [
+   "news"
+  ],
+  "items": 20,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.axios.com/feeds/feed.rss",
+  "source": "Axios",
+  "keys": [
+   "news"
+  ],
+  "items": 100,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.dailywire.com/feeds/rss.xml",
+  "source": "The Daily Wire",
+  "keys": [
+   "news",
+   "politics"
+  ],
+  "items": 50,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.motherjones.com/feed/",
+  "source": "Mother Jones",
+  "keys": [
+   "news"
+  ],
+  "items": 10,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://time.com/feed/",
+  "source": "Time",
+  "keys": [
+   "news"
+  ],
+  "items": 25,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://news.yahoo.com/rss/",
+  "source": "Yahoo News",
+  "keys": [
+   "news"
+  ],
+  "items": 19,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://rss.nytimes.com/services/xml/rss/nyt/US.xml",
+  "source": "New York Times US",
+  "keys": [
+   "news"
+  ],
+  "items": 39,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theguardian.com/us-news/rss",
+  "source": "The Guardian US",
+  "keys": [
+   "news"
+  ],
+  "items": 33,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+  "source": "BBC World",
+  "keys": [
+   "news"
+  ],
+  "items": 29,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.aljazeera.com/xml/rss/all.xml",
+  "source": "Al Jazeera",
+  "keys": [
+   "news"
+  ],
+  "items": 25,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://rss.dw.com/xml/rss-en-all",
+  "source": "Deutsche Welle",
+  "keys": [
+   "news"
+  ],
+  "items": 139,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.france24.com/en/rss",
+  "source": "France 24",
+  "keys": [
+   "news"
+  ],
+  "items": 24,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
+  "source": "Channel NewsAsia",
+  "keys": [
+   "news"
+  ],
+  "items": 20,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.scmp.com/rss/91/feed",
+  "source": "South China Morning Post",
+  "keys": [
+   "news"
+  ],
+  "items": 50,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
+  "source": "Times of India",
+  "keys": [
+   "news"
+  ],
+  "items": 45,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.abc.net.au/news/feed/51120/rss.xml",
+  "source": "ABC News Australia",
+  "keys": [
+   "news"
+  ],
+  "items": 25,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.cbc.ca/cmlink/rss-topstories",
+  "source": "CBC News",
+  "keys": [
+   "news"
+  ],
+  "status": "error",
+  "error": "timeout of 15000ms exceeded"
+ },
+ {
+  "url": "https://feeds.nbcnews.com/nbcnews/public/news",
+  "source": "NBC News",
+  "keys": [
+   "news"
+  ],
+  "items": 25,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.abcnews.com/abcnews/topstories",
+  "source": "ABC News",
+  "keys": [
+   "news"
+  ],
+  "items": 25,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.cbsnews.com/latest/rss/main",
+  "source": "CBS News",
+  "keys": [
+   "news"
+  ],
+  "items": 30,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://nypost.com/feed/",
+  "source": "New York Post",
+  "keys": [
+   "news"
+  ],
+  "items": 21,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://rss.politico.com/politics-news.xml",
+  "source": "Politico",
+  "keys": [
+   "politics"
+  ],
+  "items": 30,
+  "newestDays": 0.7,
+  "status": "ok"
+ },
+ {
+  "url": "https://thehill.com/feed/",
+  "source": "The Hill",
+  "keys": [
+   "politics"
+  ],
+  "items": 100,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://rss.nytimes.com/services/xml/rss/nyt/Politics.xml",
+  "source": "New York Times Politics",
+  "keys": [
+   "politics"
+  ],
+  "items": 33,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theguardian.com/us-news/us-politics/rss",
+  "source": "The Guardian Politics",
+  "keys": [
+   "politics"
+  ],
+  "items": 17,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.washingtonpost.com/rss/politics",
+  "source": "Washington Post Politics",
+  "keys": [
+   "politics"
+  ],
+  "items": 41,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "http://feeds.foxnews.com/foxnews/politics",
+  "source": "Fox News Politics",
+  "keys": [
+   "politics"
+  ],
+  "items": 25,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.nationalreview.com/feed/",
+  "source": "National Review",
+  "keys": [
+   "politics",
+   "opinions"
+  ],
+  "items": 20,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.npr.org/rss/rss.php?id=1014",
+  "source": "NPR Politics",
+  "keys": [
+   "politics"
+  ],
+  "status": "error",
+  "error": "timeout of 15000ms exceeded"
+ },
+ {
+  "url": "https://feeds.bbci.co.uk/news/politics/rss.xml",
+  "source": "BBC Politics",
+  "keys": [
+   "politics"
+  ],
+  "items": 60,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://rss.nytimes.com/services/xml/rss/nyt/Opinion.xml",
+  "source": "New York Times Opinion",
+  "keys": [
+   "opinions"
+  ],
+  "items": 48,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theguardian.com/uk/commentisfree/rss",
+  "source": "The Guardian Opinion",
+  "keys": [
+   "opinions"
+  ],
+  "items": 32,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theguardian.com/us/commentisfree/rss",
+  "source": "The Guardian US Opinion",
+  "keys": [
+   "opinions"
+  ],
+  "items": 36,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.latimes.com/opinion/rss2.0.xml",
+  "source": "LA Times Opinion",
+  "keys": [
+   "opinions"
+  ],
+  "items": 100,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.washingtonpost.com/rss/opinions",
+  "source": "Washington Post Opinion",
+  "keys": [
+   "opinions"
+  ],
+  "items": 30,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://thehill.com/opinion/feed/",
+  "source": "The Hill Opinion",
+  "keys": [
+   "opinions"
+  ],
+  "items": 15,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://reason.com/feed/",
+  "source": "Reason",
+  "keys": [
+   "opinions"
+  ],
+  "items": 48,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.commentary.org/feed/",
+  "source": "Commentary",
+  "keys": [
+   "opinions"
+  ],
+  "items": 12,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theatlantic.com/feed/channel/ideas/",
+  "source": "The Atlantic Ideas",
+  "keys": [
+   "opinions"
+  ],
+  "items": 25,
+  "newestDays": 0.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theatlantic.com/feed/channel/politics/",
+  "source": "The Atlantic Politics",
+  "keys": [
+   "opinions"
+  ],
+  "items": 25,
+  "newestDays": 1.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://slate.com/feeds/all.rss",
+  "source": "Slate",
+  "keys": [
+   "opinions"
+  ],
+  "items": 25,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.vox.com/rss/index.xml",
+  "source": "Vox",
+  "keys": [
+   "opinions"
+  ],
+  "items": 10,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theamericanconservative.com/feed/",
+  "source": "The American Conservative",
+  "keys": [
+   "opinions"
+  ],
+  "items": 10,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://rss.app/feeds/wGtHhwQaOwup8JQs.xml",
+  "source": "New York Post",
+  "keys": [
+   "opinions",
+   "sports",
+   "tech"
+  ],
+  "items": 20,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://rss.app/feeds/_D52QE16IQULFQQkk.xml",
+  "source": "Custom Video Feed",
+  "keys": [
+   "videos"
+  ],
+  "items": 50,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeY0bbntWzzVIaj2z3QigXg",
+  "source": "NBC News",
+  "keys": [
+   "videos"
+  ],
+  "items": 15,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC52X5wxOL_s5yw0dQk7NtgA",
+  "source": "Associated Press Video",
+  "keys": [
+   "videos"
+  ],
+  "items": 15,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCupvZG-5ko_eiXAupbDfxWw",
+  "source": "CNN",
+  "keys": [
+   "videos"
+  ],
+  "items": 15,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC16niRr50-MSBwiO3YDb3RA",
+  "source": "BBC News",
+  "keys": [
+   "videos"
+  ],
+  "items": 15,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXIJgqnII2ZOINSWNOGFThA",
+  "source": "Fox News",
+  "keys": [
+   "videos"
+  ],
+  "items": 15,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCBi2mrWuNuyYy4gbM6fU18Q",
+  "source": "ABC News",
+  "keys": [
+   "videos"
+  ],
+  "items": 15,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8p1vwvWtl6T73JiExfWs1g",
+  "source": "CBS News",
+  "keys": [
+   "videos"
+  ],
+  "items": 15,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNye-wNBqNL5ZzHSJj3l8Bg",
+  "source": "Al Jazeera English",
+  "keys": [
+   "videos"
+  ],
+  "items": 15,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaXkIU1QidjPwiAYu6GcHjg",
+  "source": "MS NOW",
+  "keys": [
+   "videos"
+  ],
+  "items": 15,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.npr.org/510318/podcast.xml",
+  "source": "NPR Up First",
+  "keys": [
+   "podcasts"
+  ],
+  "items": 500,
+  "newestDays": 0.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss",
+  "source": "BBC Global News Podcast",
+  "keys": [
+   "podcasts"
+  ],
+  "items": 296,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.publicradio.org/public_feeds/marketplace/rss/rss.xml",
+  "source": "Marketplace",
+  "keys": [
+   "podcasts"
+  ],
+  "items": 50,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.publicradio.org/public_feeds/marketplace-tech/rss/rss.xml",
+  "source": "Marketplace Tech",
+  "keys": [
+   "podcasts"
+  ],
+  "items": 150,
+  "newestDays": 0.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.npr.org/510282/podcast.xml",
+  "source": "Pop Culture Happy Hour",
+  "keys": [
+   "podcasts"
+  ],
+  "items": 300,
+  "newestDays": 0.8,
+  "status": "ok"
+ },
+ {
+  "url": "https://video-api.shdsvc.dowjones.io/api/podcasts/the%20journal/feed",
+  "source": "The Journal",
+  "keys": [
+   "podcasts"
+  ],
+  "items": 1922,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://latest-edition.feed.theworld.org/",
+  "source": "The World",
+  "keys": [
+   "podcasts"
+  ],
+  "items": 30,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.npr.org/510019/podcast.xml",
+  "source": "Morning Edition",
+  "keys": [
+   "podcasts"
+  ],
+  "items": 300,
+  "newestDays": 1.7,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.npr.org/510355/podcast.xml",
+  "source": "All Things Considered",
+  "keys": [
+   "podcasts"
+  ],
+  "items": 1750,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.npr.org/510200/podcast.xml",
+  "source": "Weekend Edition Sunday",
+  "keys": [
+   "podcasts"
+  ],
+  "items": 200,
+  "newestDays": 2.8,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.npr.org/381444908/podcast.xml",
+  "source": "Fresh Air",
+  "keys": [
+   "podcasts"
+  ],
+  "items": 300,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.megaphone.fm/VMP5705694065",
+  "source": "Vox Conversations",
+  "keys": [
+   "podcasts"
+  ],
+  "items": 2353,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.simplecast.com/kEKXbjuJ",
+  "source": "The Ezra Klein Show",
+  "keys": [
+   "podcasts"
+  ],
+  "items": 5,
+  "newestDays": 1.7,
+  "status": "ok"
+ },
+ {
+  "url": "https://my.slate.com/podcasts/feeds/political-gabfest/",
+  "source": "Slate Political Gabfest",
+  "keys": [
+   "podcasts"
+  ],
+  "items": 1141,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://rss.app/feeds/_O0XVRIWKtus1tywc.xml",
+  "source": "Sports RSS Bundle",
+  "keys": [
+   "sports"
+  ],
+  "items": 50,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.espn.com/espn/rss/news",
+  "source": "ESPN",
+  "keys": [
+   "sports"
+  ],
+  "items": 39,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.si.com/feed",
+  "source": "Sports Illustrated",
+  "keys": [
+   "sports"
+  ],
+  "items": 87,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.cbssports.com/rss/headlines",
+  "source": "CBS Sports",
+  "keys": [
+   "sports"
+  ],
+  "items": 36,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.skysports.com/rss/12040",
+  "source": "Sky Sports",
+  "keys": [
+   "sports"
+  ],
+  "items": 20,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.latimes.com/sports/rss2.0.xml",
+  "source": "LA Times Sports",
+  "keys": [
+   "sports"
+  ],
+  "items": 96,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.espn.com/espn/rss/nfl/news",
+  "source": "ESPN NFL",
+  "keys": [
+   "sports"
+  ],
+  "items": 27,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.espn.com/espn/rss/nba/news",
+  "source": "ESPN NBA",
+  "keys": [
+   "sports"
+  ],
+  "items": 18,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.espn.com/espn/rss/mlb/news",
+  "source": "ESPN MLB",
+  "keys": [
+   "sports"
+  ],
+  "items": 20,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.espn.com/espn/rss/soccer/news",
+  "source": "ESPN Soccer",
+  "keys": [
+   "sports"
+  ],
+  "items": 23,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theguardian.com/sport/rss",
+  "source": "The Guardian Sports",
+  "keys": [
+   "sports"
+  ],
+  "items": 25,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://sports.yahoo.com/rss/",
+  "source": "Yahoo Sports",
+  "keys": [
+   "sports"
+  ],
+  "items": 50,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.foxsports.com/feedout/syndicatedContent?categoryId=0",
+  "source": "Fox Sports",
+  "keys": [
+   "sports"
+  ],
+  "items": 19,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.nbcsports.com/profootballtalk.rss",
+  "source": "ProFootballTalk",
+  "keys": [
+   "sports"
+  ],
+  "items": 30,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.espn.com/espn/rss/nhl/news",
+  "source": "ESPN NHL",
+  "keys": [
+   "sports"
+  ],
+  "items": 14,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.espn.com/espn/rss/golf/news",
+  "source": "ESPN Golf",
+  "keys": [
+   "sports"
+  ],
+  "items": 21,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.espn.com/espn/rss/tennis/news",
+  "source": "ESPN Tennis",
+  "keys": [
+   "sports"
+  ],
+  "items": 22,
+  "newestDays": 1.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://awfulannouncing.com/feed",
+  "source": "Awful Announcing",
+  "keys": [
+   "sportsOpinions"
+  ],
+  "items": 15,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.sbnation.com/rss/index.xml",
+  "source": "SB Nation",
+  "keys": [
+   "sportsOpinions"
+  ],
+  "items": 10,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theplayerstribune.com/feed",
+  "source": "The Players' Tribune",
+  "keys": [
+   "sportsOpinions"
+  ],
+  "items": 79,
+  "newestDays": 7.5,
+  "status": "ok"
+ },
+ {
+  "url": "https://fansided.com/feed/",
+  "source": "FanSided",
+  "keys": [
+   "sportsOpinions"
+  ],
+  "items": 90,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://thecomeback.com/feed",
+  "source": "The Comeback",
+  "keys": [
+   "sportsOpinions"
+  ],
+  "items": 12,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://thebiglead.com/feed",
+  "source": "The Big Lead",
+  "keys": [
+   "sportsOpinions"
+  ],
+  "items": 10,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.on3.com/feed/",
+  "source": "On3",
+  "keys": [
+   "sportsOpinions"
+  ],
+  "items": 30,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiWLfSweyRNmLpgEHekhoAg",
+  "source": "ESPN",
+  "keys": [
+   "sportsVideos"
+  ],
+  "items": 15,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9-OpMMVoNP5o10_Iyq7Ndw",
+  "source": "Bleacher Report",
+  "keys": [
+   "sportsVideos"
+  ],
+  "items": 15,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTU_wC79Dgi9rh4e9-baTqA",
+  "source": "Sky Sports",
+  "keys": [
+   "sportsVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCDVYQ4Zhbm3S2dlz7P1GBDg",
+  "source": "NFL",
+  "keys": [
+   "sportsVideos"
+  ],
+  "items": 15,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCwNqHDsnBCKT-olwJwIFyfg",
+  "source": "Fox Sports",
+  "keys": [
+   "sportsVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCja8sZ2T4ylIqjggA1Zuukg",
+  "source": "CBS Sports",
+  "keys": [
+   "sportsVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWJ2lWNubArHWmf3FIHbfcQ",
+  "source": "NBA",
+  "keys": [
+   "sportsVideos"
+  ],
+  "items": 15,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCifWD4FBa4eaKK7HLF0PlTA",
+  "source": "Barstool Sports",
+  "keys": [
+   "sportsVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://techcrunch.com/feed/",
+  "source": "TechCrunch",
+  "keys": [
+   "tech"
+  ],
+  "items": 20,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theverge.com/rss/index.xml",
+  "source": "The Verge",
+  "keys": [
+   "tech"
+  ],
+  "items": 10,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.wired.com/feed/rss",
+  "source": "Wired",
+  "keys": [
+   "tech"
+  ],
+  "items": 50,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.engadget.com/rss.xml",
+  "source": "Engadget",
+  "keys": [
+   "tech"
+  ],
+  "items": 20,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://arstechnica.com/feed/",
+  "source": "Ars Technica",
+  "keys": [
+   "tech"
+  ],
+  "items": 20,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.cnet.com/rss/news/",
+  "source": "CNET",
+  "keys": [
+   "tech"
+  ],
+  "items": 25,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theverge.com/rss/tech/index.xml",
+  "source": "The Verge Tech",
+  "keys": [
+   "tech"
+  ],
+  "items": 10,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theatlantic.com/feed/channel/technology/",
+  "source": "The Atlantic Tech",
+  "keys": [
+   "tech"
+  ],
+  "items": 25,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theguardian.com/technology/rss",
+  "source": "The Guardian Tech",
+  "keys": [
+   "tech"
+  ],
+  "items": 36,
+  "newestDays": 0.5,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.nytimes.com/svc/collections/v1/publish/https://www.nytimes.com/section/technology/rss.xml",
+  "source": "NYT Technology",
+  "keys": [
+   "tech"
+  ],
+  "items": 14,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.techradar.com/rss",
+  "source": "TechRadar",
+  "keys": [
+   "tech"
+  ],
+  "items": 50,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.zdnet.com/news/rss.xml",
+  "source": "ZDNet",
+  "keys": [
+   "tech"
+  ],
+  "items": 25,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://stratechery.com/feed/",
+  "source": "Stratechery",
+  "keys": [
+   "techOpinions",
+   "businessOpinions"
+  ],
+  "items": 10,
+  "newestDays": 0.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://daringfireball.net/feeds/main",
+  "source": "Daring Fireball",
+  "keys": [
+   "techOpinions"
+  ],
+  "items": 48,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.platformer.news/rss/",
+  "source": "Platformer",
+  "keys": [
+   "techOpinions"
+  ],
+  "items": 15,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://pluralistic.net/feed/",
+  "source": "Pluralistic",
+  "keys": [
+   "techOpinions"
+  ],
+  "items": 30,
+  "newestDays": 1.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.techdirt.com/feed/",
+  "source": "Techdirt",
+  "keys": [
+   "techOpinions"
+  ],
+  "items": 10,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://9to5mac.com/guides/opinion/feed/",
+  "source": "9to5Mac Opinion",
+  "keys": [
+   "techOpinions"
+  ],
+  "items": 100,
+  "newestDays": 0.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://thezvi.substack.com/feed",
+  "source": "Don't Worry About the Vase",
+  "keys": [
+   "techOpinions"
+  ],
+  "items": 20,
+  "newestDays": 0.5,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCBJycsmduvYEL83R_U4JriQ",
+  "source": "MKBHD",
+  "keys": [
+   "techVideos"
+  ],
+  "items": 15,
+  "newestDays": 1.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXuqSBlHAE6Xw-yeJA0Tunw",
+  "source": "Linus Tech Tips",
+  "keys": [
+   "techVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCddiUEpeqJcYeBxX1IVBKvQ",
+  "source": "The Verge",
+  "keys": [
+   "techVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVYamHliCI9rw1tHR1xbkfw",
+  "source": "Dave2D",
+  "keys": [
+   "techVideos"
+  ],
+  "items": 15,
+  "newestDays": 42.5,
+  "status": "stale"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMiJRAwDNSNzuYeN2uWa0pA",
+  "source": "Mrwhosetheboss",
+  "keys": [
+   "techVideos"
+  ],
+  "items": 15,
+  "newestDays": 7.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeeFfhMcJa1kjtfZAGskOCA",
+  "source": "TechLinked",
+  "keys": [
+   "techVideos"
+  ],
+  "items": 15,
+  "newestDays": 1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCjyq_K1Xwfg8Lndy7lKMpA",
+  "source": "TechCrunch",
+  "keys": [
+   "techVideos"
+  ],
+  "items": 15,
+  "newestDays": 14.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg",
+  "source": "Two Minute Papers",
+  "keys": [
+   "techVideos"
+  ],
+  "items": 15,
+  "newestDays": 1.7,
+  "status": "ok"
+ },
+ {
+  "url": "https://rss.app/feeds/_D360VlaVzhpeXSVR.xml",
+  "source": "Entertainment RSS Bundle",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 50,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://variety.com/feed/",
+  "source": "Variety",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 10,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds-api.dotdashmeredith.com/v1/rss/google/06e092d0-4dff-468a-93db-8d6a995730b4",
+  "source": "Entertainment Weekly",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 50,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.hollywoodreporter.com/feed/",
+  "source": "Hollywood Reporter",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 10,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://deadline.com/feed/",
+  "source": "Deadline",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 12,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.latimes.com/entertainment-arts/rss2.0.xml",
+  "source": "LA Times Entertainment",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 99,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theguardian.com/film/rss",
+  "source": "The Guardian Film",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 29,
+  "newestDays": 0.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theguardian.com/tv-and-radio/rss",
+  "source": "The Guardian TV",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 20,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theguardian.com/music/rss",
+  "source": "The Guardian Music",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 30,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.rollingstone.com/feed/",
+  "source": "Rolling Stone",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 10,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://pitchfork.com/rss/news/",
+  "source": "Pitchfork",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 30,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://consequence.net/feed/",
+  "source": "Consequence",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 15,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.nytimes.com/svc/collections/v1/publish/https://www.nytimes.com/section/arts/rss.xml",
+  "source": "NYT Arts",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 24,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.billboard.com/feed/",
+  "source": "Billboard",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 10,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.thewrap.com/feed/",
+  "source": "TheWrap",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 10,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.indiewire.com/feed/",
+  "source": "IndieWire",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 12,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.avclub.com/rss",
+  "source": "The A.V. Club",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 55,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.nme.com/feed",
+  "source": "NME",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 10,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://rss.app/feeds/NqNqG0vL6EpyGww2.xml",
+  "source": "PJ Media",
+  "keys": [
+   "entertainment"
+  ],
+  "items": 20,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.stereogum.com/feed/",
+  "source": "Stereogum",
+  "keys": [
+   "entertainmentOpinions"
+  ],
+  "items": 40,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://uproxx.com/feed/",
+  "source": "Uproxx",
+  "keys": [
+   "entertainmentOpinions"
+  ],
+  "items": 50,
+  "newestDays": 2.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://spinmagazine.com/feed/",
+  "source": "SPIN",
+  "keys": [
+   "entertainmentOpinions"
+  ],
+  "items": 10,
+  "newestDays": 0.5,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.slantmagazine.com/feed/",
+  "source": "Slant Magazine",
+  "keys": [
+   "entertainmentOpinions"
+  ],
+  "items": 20,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.pastemagazine.com/music/feed",
+  "source": "Paste Music",
+  "keys": [
+   "entertainmentOpinions"
+  ],
+  "items": 10,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.goldderby.com/feed/",
+  "source": "Gold Derby",
+  "keys": [
+   "entertainmentOpinions"
+  ],
+  "items": 12,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://theplaylist.net/feed/",
+  "source": "The Playlist",
+  "keys": [
+   "entertainmentOpinions"
+  ],
+  "items": 25,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://americansongwriter.com/feed/",
+  "source": "American Songwriter",
+  "keys": [
+   "entertainmentOpinions"
+  ],
+  "items": 30,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "http://feeds.feedburner.com/nymag/vulture",
+  "source": "Vulture",
+  "keys": [
+   "entertainmentOpinions"
+  ],
+  "items": 20,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theatlantic.com/feed/channel/culture/",
+  "source": "The Atlantic Culture",
+  "keys": [
+   "entertainmentOpinions"
+  ],
+  "items": 25,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.newyorker.com/feed/culture",
+  "source": "The New Yorker Culture",
+  "keys": [
+   "entertainmentOpinions",
+   "culture"
+  ],
+  "items": 41,
+  "newestDays": 0.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgRQHK8Ttr1j9xCEpCAlgbQ",
+  "source": "Variety",
+  "keys": [
+   "entertainmentVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-JblcinswY50lrUdSaRNEg",
+  "source": "Rolling Stone",
+  "keys": [
+   "entertainmentVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.5,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsVcseUYbYjldc-XgcsiEbg",
+  "source": "Billboard",
+  "keys": [
+   "entertainmentVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7kI8WjpCfFoMSNDuRh_4lA",
+  "source": "Pitchfork",
+  "keys": [
+   "entertainmentVideos"
+  ],
+  "items": 15,
+  "newestDays": 6.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiTFwf4VFGMyfg3cQlXP9JQ",
+  "source": "NME",
+  "keys": [
+   "entertainmentVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0fTbhgouDMneMzSluKaXAA",
+  "source": "Deadline",
+  "keys": [
+   "entertainmentVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.bloomberg.com/markets/news.rss",
+  "source": "Bloomberg",
+  "keys": [
+   "business"
+  ],
+  "items": 20,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.fastcompany.com/latest/rss",
+  "source": "Fast Company",
+  "keys": [
+   "business"
+  ],
+  "items": 17,
+  "newestDays": -0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.ft.com/?format=rss",
+  "source": "Financial Times",
+  "keys": [
+   "business"
+  ],
+  "items": 10,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://fortune.com/feed/",
+  "source": "Fortune",
+  "keys": [
+   "business"
+  ],
+  "items": 10,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.forbes.com/business/feed/",
+  "source": "Forbes Business",
+  "keys": [
+   "business"
+  ],
+  "items": 25,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://feeds.marketwatch.com/marketwatch/topstories",
+  "source": "MarketWatch",
+  "keys": [
+   "business"
+  ],
+  "items": 10,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theguardian.com/business/rss",
+  "source": "The Guardian Business",
+  "keys": [
+   "business"
+  ],
+  "items": 20,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.nytimes.com/svc/collections/v1/publish/https://www.nytimes.com/section/business/rss.xml",
+  "source": "NYT Business",
+  "keys": [
+   "business"
+  ],
+  "items": 10,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.latimes.com/business/rss2.0.xml",
+  "source": "LA Times Business",
+  "keys": [
+   "business"
+  ],
+  "items": 92,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.project-syndicate.org/rss",
+  "source": "Project Syndicate",
+  "keys": [
+   "businessOpinions"
+  ],
+  "items": 20,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://marginalrevolution.com/feed",
+  "source": "Marginal Revolution",
+  "keys": [
+   "businessOpinions"
+  ],
+  "items": 15,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://theconversation.com/us/business/articles.atom",
+  "source": "The Conversation Business",
+  "keys": [
+   "businessOpinions"
+  ],
+  "items": 25,
+  "newestDays": 0.5,
+  "status": "ok"
+ },
+ {
+  "url": "https://knowledge.wharton.upenn.edu/feed/",
+  "source": "Knowledge@Wharton",
+  "keys": [
+   "businessOpinions"
+  ],
+  "items": 10,
+  "newestDays": 2.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.entrepreneur.com/latest.rss",
+  "source": "Entrepreneur",
+  "keys": [
+   "businessOpinions"
+  ],
+  "items": 10,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.fool.com/feeds/index.aspx",
+  "source": "The Motley Fool",
+  "keys": [
+   "businessOpinions"
+  ],
+  "items": 50,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCIALMKvObZNtJ6AmdCLP7Lg",
+  "source": "Bloomberg Television",
+  "keys": [
+   "businessVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrp_UI8XtuYfpiqluWLD7Lw",
+  "source": "CNBC Television",
+  "keys": [
+   "businessVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEAZeUIeJs0IjQiqTCdVSIg",
+  "source": "Yahoo Finance",
+  "keys": [
+   "businessVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCK7tptUDHh-RYDsdxO1-5QQ",
+  "source": "WSJ",
+  "keys": [
+   "businessVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmh7afBz-uWwOSSNTqUBAhg",
+  "source": "Forbes",
+  "keys": [
+   "businessVideos"
+  ],
+  "items": 15,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWo4IA01TXzBeGJJKWHOG9g",
+  "source": "Harvard Business Review",
+  "keys": [
+   "businessVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCcyq283he07B7_KUX07mmtA",
+  "source": "Business Insider",
+  "keys": [
+   "businessVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCyaN6mg5u8Cjy2ZI4ikWaug",
+  "source": "My First Million",
+  "keys": [
+   "businessVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://rss.app/feeds/_z0pmqqR3Yi6s5A5e.xml",
+  "source": "Lifestyle RSS Bundle",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 50,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.sciencedaily.com/rss/health_medicine.xml",
+  "source": "ScienceDaily Health",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 60,
+  "newestDays": 0.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.yogajournal.com/feed/",
+  "source": "Yoga Journal",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 10,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.menshealth.com/rss/all.xml/",
+  "source": "Men's Health",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 50,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.womenshealthmag.com/rss/all.xml/",
+  "source": "Women's Health",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 48,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.outsideonline.com/feed/?scope=anon",
+  "source": "Outside",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 10,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.cntraveler.com/feed/rss",
+  "source": "Condé Nast Traveler",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 30,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.bonappetit.com/feed/rss",
+  "source": "Bon Appétit",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 30,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.thekitchn.com/main.rss",
+  "source": "The Kitchn",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 20,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.eater.com/rss/index.xml",
+  "source": "Eater",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 10,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.vogue.com/feed/rss",
+  "source": "Vogue",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 29,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.gq.com/feed/rss",
+  "source": "GQ",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 30,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.elle.com/rss/all.xml/",
+  "source": "Elle",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 50,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.architecturaldigest.com/feed/rss",
+  "source": "Architectural Digest",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 30,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.apartmenttherapy.com/main.rss",
+  "source": "Apartment Therapy",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 20,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theguardian.com/lifeandstyle/rss",
+  "source": "The Guardian Lifestyle",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 54,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.nytimes.com/svc/collections/v1/publish/https://www.nytimes.com/section/well/rss.xml",
+  "source": "NYT Well",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 19,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.latimes.com/lifestyle/rss2.0.xml",
+  "source": "LA Times Lifestyle",
+  "keys": [
+   "lifestyle"
+  ],
+  "items": 92,
+  "newestDays": 0.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://cupofjo.com/feed/",
+  "source": "Cup of Jo",
+  "keys": [
+   "lifestyleOpinions"
+  ],
+  "items": 6,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.nomadicmatt.com/feed/",
+  "source": "Nomadic Matt",
+  "keys": [
+   "lifestyleOpinions"
+  ],
+  "items": 10,
+  "newestDays": 0.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://skift.com/feed/",
+  "source": "Skift",
+  "keys": [
+   "lifestyleOpinions"
+  ],
+  "items": 10,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.domino.com/feed/",
+  "source": "Domino",
+  "keys": [
+   "lifestyleOpinions"
+  ],
+  "items": 16,
+  "newestDays": 0.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.gottman.com/blog/feed/",
+  "source": "The Gottman Institute",
+  "keys": [
+   "lifestyleOpinions"
+  ],
+  "items": 3,
+  "newestDays": 1.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://fashionista.com/.rss/feed/28e21eb8-20ac-4617-a448-e845081591ca.xml",
+  "source": "Fashionista",
+  "keys": [
+   "lifestyleOpinions"
+  ],
+  "items": 50,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://robbreport.com/feed/",
+  "source": "Robb Report",
+  "keys": [
+   "lifestyleOpinions"
+  ],
+  "items": 10,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.tastingtable.com/feed/",
+  "source": "Tasting Table",
+  "keys": [
+   "lifestyleOpinions"
+  ],
+  "items": 20,
+  "newestDays": 0,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCFKE7WVJfvaHW5q283SxchA",
+  "source": "Yoga With Adriene",
+  "keys": [
+   "lifestyleVideos"
+  ],
+  "items": 15,
+  "newestDays": 9.5,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxAB39SRMVabVZEOKTo6iVA",
+  "source": "mindbodygreen",
+  "keys": [
+   "lifestyleVideos"
+  ],
+  "items": 15,
+  "newestDays": 2.7,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCchgIh8Tc4sTmBfnMQ5pDdg",
+  "source": "Rick Steves' Europe",
+  "keys": [
+   "lifestyleVideos"
+  ],
+  "items": 15,
+  "newestDays": 5.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCneNuMawbfqgXCew2EdZMcQ",
+  "source": "Kara and Nate",
+  "keys": [
+   "lifestyleVideos"
+  ],
+  "items": 15,
+  "newestDays": 3.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJFp8uSYCjXOMnkUyb3CQ3Q",
+  "source": "Tasty",
+  "keys": [
+   "lifestyleVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC0k238zFx-Z8xFH0sxCrPJg",
+  "source": "Architectural Digest",
+  "keys": [
+   "lifestyleVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCRXiA3h1no_PFkb1JCP0yMA",
+  "source": "Vogue",
+  "keys": [
+   "lifestyleVideos"
+  ],
+  "items": 15,
+  "newestDays": 3.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7IcJI8PUf5Z3zKxnZvTBog",
+  "source": "The School of Life",
+  "keys": [
+   "lifestyleVideos",
+   "cultureVideos"
+  ],
+  "items": 15,
+  "newestDays": 1.5,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theatlantic.com/feed/all/",
+  "source": "The Atlantic",
+  "keys": [
+   "culture"
+  ],
+  "items": 25,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.smithsonianmag.com/rss/latest_articles/",
+  "source": "Smithsonian Magazine",
+  "keys": [
+   "culture"
+  ],
+  "items": 10,
+  "newestDays": 0.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.artnews.com/feed/",
+  "source": "ARTnews",
+  "keys": [
+   "culture"
+  ],
+  "items": 10,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theguardian.com/culture/rss",
+  "source": "The Guardian Culture",
+  "keys": [
+   "culture"
+  ],
+  "items": 26,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theguardian.com/books/rss",
+  "source": "The Guardian Books",
+  "keys": [
+   "culture"
+  ],
+  "items": 28,
+  "newestDays": 0.5,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.nytimes.com/svc/collections/v1/publish/https://www.nytimes.com/section/books/rss.xml",
+  "source": "NYT Books",
+  "keys": [
+   "culture"
+  ],
+  "items": 19,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://lithub.com/feed/",
+  "source": "Literary Hub",
+  "keys": [
+   "culture"
+  ],
+  "items": 10,
+  "newestDays": 0.3,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.npr.org/rss/rss.php?id=1008",
+  "source": "NPR Books",
+  "keys": [
+   "culture"
+  ],
+  "status": "error",
+  "error": "timeout of 15000ms exceeded"
+ },
+ {
+  "url": "https://www.atlasobscura.com/feeds/latest",
+  "source": "Atlas Obscura",
+  "keys": [
+   "culture"
+  ],
+  "items": 27,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.latimes.com/entertainment-arts/books/rss2.0.xml",
+  "source": "LA Times Books",
+  "keys": [
+   "culture"
+  ],
+  "items": 69,
+  "newestDays": 1.5,
+  "status": "ok"
+ },
+ {
+  "url": "https://aeon.co/feed.rss",
+  "source": "Aeon",
+  "keys": [
+   "cultureOpinions"
+  ],
+  "items": 20,
+  "newestDays": 0.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://psyche.co/feed.rss",
+  "source": "Psyche",
+  "keys": [
+   "cultureOpinions"
+  ],
+  "items": 20,
+  "newestDays": 0.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.theparisreview.org/blog/feed/",
+  "source": "The Paris Review",
+  "keys": [
+   "cultureOpinions"
+  ],
+  "items": 10,
+  "newestDays": 1.5,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.lrb.co.uk/feeds/rss",
+  "source": "London Review of Books",
+  "keys": [
+   "cultureOpinions"
+  ],
+  "items": 26,
+  "newestDays": 7.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.publicbooks.org/feed/",
+  "source": "Public Books",
+  "keys": [
+   "cultureOpinions"
+  ],
+  "status": "error",
+  "error": "socket hang up"
+ },
+ {
+  "url": "https://www.artforum.com/feed/",
+  "source": "Artforum",
+  "keys": [
+   "cultureOpinions"
+  ],
+  "items": 12,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.tcj.com/feed/",
+  "source": "The Comics Journal",
+  "keys": [
+   "cultureOpinions"
+  ],
+  "items": 50,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.honest-broker.com/feed",
+  "source": "The Honest Broker",
+  "keys": [
+   "cultureOpinions"
+  ],
+  "items": 20,
+  "newestDays": 0.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2isDei-lrNSrgGYE4Np3PA",
+  "source": "Tate",
+  "keys": [
+   "cultureVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.5,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCpYHEAhSUx1hBn2SkvXvTrg",
+  "source": "NOWNESS",
+  "keys": [
+   "cultureVideos"
+  ],
+  "items": 15,
+  "newestDays": 3.6,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCH-nCEzazXpn6q4iCapzl9Q",
+  "source": "Getty Museum",
+  "keys": [
+   "cultureVideos"
+  ],
+  "items": 15,
+  "newestDays": 1.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6Z_Gbfo7xwSMs6Ahkv-m3Q",
+  "source": "Art21",
+  "keys": [
+   "cultureVideos"
+  ],
+  "items": 15,
+  "newestDays": 0.4,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9CswYtb5rL31CHwyVoyJvQ",
+  "source": "MoMA",
+  "keys": [
+   "cultureVideos"
+  ],
+  "items": 15,
+  "newestDays": 2.1,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2PA-AKmVpU6NKCGtZq_rKQ",
+  "source": "Philosophy Tube",
+  "keys": [
+   "cultureVideos"
+  ],
+  "items": 15,
+  "newestDays": 5.2,
+  "status": "ok"
+ },
+ {
+  "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCUwZOEPg3MrcM5gE4Lbkr-A",
+  "source": "Poetry Foundation",
+  "keys": [
+   "cultureVideos"
+  ],
+  "items": 15,
+  "newestDays": 13.5,
+  "status": "ok"
+ }
+]

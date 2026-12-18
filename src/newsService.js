@@ -1668,28 +1668,13 @@ export const fetchOpinions = async (
       mergedOpinions = mergeUniqueOpinions(mergedOpinions, providerBackfill);
     }
 
-    if (mergedOpinions.length < MIN_UNIQUE_OPINIONS) {
-      const generatedOpinions = await fetchGeneratedContentFallback(
-        "opinions",
-        {
-          category,
-          topic,
-          count: GENERATED_FALLBACK_COUNT.opinions,
-        },
-      );
-      mergedOpinions = mergeUniqueOpinions(mergedOpinions, generatedOpinions);
-    }
+    // No generated placeholder cards: a short list of real opinion pieces is
+    // better than "AI fallback briefing" cards posing as columns.
 
     console.log(`Resolved ${mergedOpinions.length} unique live opinions`);
     return mergedOpinions;
   } catch (error) {
     console.error("Error fetching opinions:", error);
-    const generatedOpinions = await fetchGeneratedContentFallback("opinions", {
-      category,
-      topic,
-      count: GENERATED_FALLBACK_COUNT.opinions,
-    });
-    if (generatedOpinions.length > 0) return generatedOpinions;
     return [];
   }
 };
@@ -1715,7 +1700,7 @@ export const fetchVideos = async (
     const normalizeVideoItem = (item) => ({
       ...item,
       thumbnail: item?.thumbnail || item?.image,
-      duration: item?.duration || "5:30",
+      duration: item?.duration || "",
     });
 
     // Independent requests run together (they used to run one after another).
@@ -1780,28 +1765,12 @@ export const fetchVideos = async (
       mergedVideos = mergeUniqueVideos(mergedVideos, providerBackfill);
     }
 
-    if (mergedVideos.length < MIN_UNIQUE_VIDEOS) {
-      const generatedVideos = await fetchGeneratedContentFallback("videos", {
-        category,
-        topic,
-        count: GENERATED_FALLBACK_COUNT.videos,
-      });
-      mergedVideos = mergeUniqueVideos(
-        mergedVideos,
-        generatedVideos.map(normalizeVideoItem),
-      );
-    }
+    // No generated placeholder cards in the Videos section: only real videos.
 
     console.log(`Resolved ${mergedVideos.length} unique live videos`);
     return mergedVideos;
   } catch (error) {
     console.error("Error fetching videos:", error);
-    const generatedVideos = await fetchGeneratedContentFallback("videos", {
-      category,
-      topic,
-      count: GENERATED_FALLBACK_COUNT.videos,
-    });
-    if (generatedVideos.length > 0) return generatedVideos;
     return [];
   }
 };
@@ -1918,28 +1887,12 @@ export const fetchTrendingContent = async (
       mergedPodcasts = mergeUniquePodcasts(mergedPodcasts, providerBackfill);
     }
 
-    if (mergedPodcasts.length < MIN_UNIQUE_PODCASTS) {
-      const generatedPodcasts = await fetchGeneratedContentFallback(
-        "podcasts",
-        {
-          category,
-          topic,
-          count: GENERATED_FALLBACK_COUNT.podcasts,
-        },
-      );
-      mergedPodcasts = mergeUniquePodcasts(mergedPodcasts, generatedPodcasts);
-    }
+    // No generated placeholder cards in the Podcasts section: only real episodes.
 
     console.log(`Resolved ${mergedPodcasts.length} unique live podcasts`);
     return mergedPodcasts;
   } catch (error) {
     console.error("Error fetching podcasts:", error);
-    const generatedPodcasts = await fetchGeneratedContentFallback("podcasts", {
-      category,
-      topic,
-      count: GENERATED_FALLBACK_COUNT.podcasts,
-    });
-    if (generatedPodcasts.length > 0) return generatedPodcasts;
     return [];
   }
 };

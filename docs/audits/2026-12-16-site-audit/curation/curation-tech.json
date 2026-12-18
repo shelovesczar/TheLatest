@@ -1,0 +1,1215 @@
+{
+  "tech": {
+    "keywords": [
+      "technology",
+      "tech",
+      "apple",
+      "google",
+      "microsoft",
+      "meta",
+      "amazon",
+      "nvidia",
+      "smartphone",
+      "software",
+      "app",
+      "chip",
+      "semiconductor",
+      "startup",
+      "silicon valley",
+      "openai",
+      "ai",
+      "internet",
+      "computer",
+      "gadget",
+      "streaming",
+      "data center",
+      "tesla",
+      "spacex"
+    ],
+    "news": [
+      {
+        "source": "TechCrunch",
+        "url": "https://techcrunch.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "The Verge",
+        "url": "https://www.theverge.com/rss/index.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Ars Technica",
+        "url": "https://arstechnica.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Engadget",
+        "url": "https://www.engadget.com/rss.xml",
+        "lean": "center"
+      },
+      {
+        "source": "WIRED",
+        "url": "https://www.wired.com/feed/rss",
+        "lean": "center-left"
+      },
+      {
+        "source": "BBC Technology",
+        "url": "https://feeds.bbci.co.uk/news/technology/rss.xml",
+        "lean": "center"
+      },
+      {
+        "source": "NPR Technology",
+        "url": "https://feeds.npr.org/1019/rss.xml",
+        "lean": "center-left"
+      },
+      {
+        "source": "The Register",
+        "url": "https://www.theregister.com/headlines.atom",
+        "lean": "center"
+      },
+      {
+        "source": "The Verge Tech",
+        "url": "https://www.theverge.com/rss/tech/index.xml",
+        "lean": "center"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Stratechery",
+        "url": "https://stratechery.com/feed/"
+      },
+      {
+        "source": "Daring Fireball",
+        "url": "https://daringfireball.net/feeds/main"
+      },
+      {
+        "source": "The Atlantic Technology",
+        "url": "https://www.theatlantic.com/feed/channel/technology/"
+      },
+      {
+        "source": "Pluralistic (Cory Doctorow)",
+        "url": "https://pluralistic.net/feed/"
+      },
+      {
+        "source": "Computerworld",
+        "url": "https://www.computerworld.com/feed/"
+      }
+    ],
+    "videos": [
+      {
+        "source": "The Verge",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCddiUEpeqJcYeBxX1IVBKvQ"
+      },
+      {
+        "source": "Linus Tech Tips",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXuqSBlHAE6Xw-yeJA0Tunw"
+      },
+      {
+        "source": "TechLinked",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeeFfhMcJa1kjtfZAGskOCA"
+      },
+      {
+        "source": "CNET",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCOmcA3f_RrH6b9NmcNa4tdg"
+      },
+      {
+        "source": "Engadget",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-6OW5aJYBFM33zXQlBKPNA"
+      },
+      {
+        "source": "WIRED",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCftwRNsjfRo08xYE31tkiyw"
+      },
+      {
+        "source": "Fireship",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsBjURrPoezykLs9EqgamOA"
+      },
+      {
+        "source": "Computerphile",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9-y-6csu5WGm29I7JiwpnA"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "The Vergecast",
+        "url": "https://feeds.megaphone.fm/vergecast"
+      },
+      {
+        "source": "This Week in Tech",
+        "url": "https://feeds.twit.tv/twit.xml"
+      },
+      {
+        "source": "Tech News Weekly",
+        "url": "https://feeds.twit.tv/tnw.xml"
+      },
+      {
+        "source": "Tech Brew Ride Home",
+        "url": "https://rss.art19.com/techmeme-ridehome"
+      },
+      {
+        "source": "Hard Fork",
+        "url": "https://feeds.simplecast.com/6HKOhNgS"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "The Verge",
+        "url": "https://bsky.app/profile/theverge.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "TechCrunch",
+        "url": "https://bsky.app/profile/techcrunch.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "WIRED",
+        "url": "https://bsky.app/profile/wired.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Ars Technica",
+        "url": "https://bsky.app/profile/arstechnica.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Engadget",
+        "url": "https://bsky.app/profile/engadget.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "MIT Technology Review",
+        "url": "https://bsky.app/profile/technologyreview.com/rss"
+      }
+    ],
+    "gaps": "Guardian tech RSS now 403 and theverge.com/tech/rss 404 (both in current RSS_FEEDS) - use theverge.com/rss/tech/index.xml instead. Main page is inherently broad; keywords are a loose filter."
+  },
+  "technology": {
+    "keywords": [
+      "regulation",
+      "antitrust",
+      "ftc",
+      "doj",
+      "lawsuit",
+      "policy",
+      "privacy",
+      "big tech",
+      "platform",
+      "section 230",
+      "congress",
+      "senate",
+      "eu",
+      "digital markets act",
+      "ban",
+      "tiktok",
+      "meta",
+      "google",
+      "apple",
+      "amazon",
+      "microsoft",
+      "nvidia",
+      "ipo",
+      "valuation",
+      "funding"
+    ],
+    "news": [
+      {
+        "source": "The Verge Policy",
+        "url": "https://www.theverge.com/rss/policy/index.xml",
+        "lean": "center"
+      },
+      {
+        "source": "The Information",
+        "url": "https://www.theinformation.com/feed",
+        "lean": "center"
+      },
+      {
+        "source": "Rest of World",
+        "url": "https://restofworld.org/feed/latest",
+        "lean": "center"
+      },
+      {
+        "source": "Techmeme",
+        "url": "https://www.techmeme.com/feed.xml",
+        "lean": "center"
+      },
+      {
+        "source": "404 Media",
+        "url": "https://www.404media.co/rss/",
+        "lean": "center"
+      },
+      {
+        "source": "CNBC Tech",
+        "url": "https://www.cnbc.com/id/19854910/device/rss/rss.html",
+        "lean": "center"
+      },
+      {
+        "source": "WIRED Business",
+        "url": "https://www.wired.com/feed/category/business/latest/rss",
+        "lean": "center-left"
+      },
+      {
+        "source": "NYT Technology",
+        "url": "https://www.nytimes.com/svc/collections/v1/publish/https://www.nytimes.com/section/technology/rss.xml",
+        "lean": "center-left"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Platformer",
+        "url": "https://www.platformer.news/rss/"
+      },
+      {
+        "source": "Techdirt",
+        "url": "https://www.techdirt.com/feed/"
+      },
+      {
+        "source": "Big Technology",
+        "url": "https://www.bigtechnology.com/feed"
+      },
+      {
+        "source": "Where's Your Ed At",
+        "url": "https://www.wheresyoured.at/rss/"
+      },
+      {
+        "source": "Stratechery",
+        "url": "https://stratechery.com/feed/"
+      }
+    ],
+    "videos": [
+      {
+        "source": "Bloomberg Tech",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCrM7B7SL_g1edFOnmj-SDKg"
+      },
+      {
+        "source": "The Information",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoKqUtcUtf8QPb0GWxe5e7Q"
+      },
+      {
+        "source": "404 Media",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC7YMZb0X_W06ToOazhFuXIQ"
+      },
+      {
+        "source": "Hard Fork",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZcR2SVWaGWNlMqPxvQS3vw"
+      },
+      {
+        "source": "The Vergecast",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVHdvAX5-R8y5l9xp6nroBQ"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "Decoder with Nilay Patel",
+        "url": "https://feeds.megaphone.fm/recodedecode"
+      },
+      {
+        "source": "Hard Fork",
+        "url": "https://feeds.simplecast.com/6HKOhNgS"
+      },
+      {
+        "source": "Big Technology Podcast",
+        "url": "https://feeds.megaphone.fm/LI3617121267"
+      },
+      {
+        "source": "Pivot",
+        "url": "https://feeds.megaphone.fm/pivot"
+      },
+      {
+        "source": "Tech Won't Save Us",
+        "url": "https://feeds.buzzsprout.com/1004689.rss"
+      },
+      {
+        "source": "The 404 Media Podcast",
+        "url": "https://feeds.megaphone.fm/TBIEA2761282490"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Casey Newton (Platformer)",
+        "url": "https://bsky.app/profile/caseynewton.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Nilay Patel",
+        "url": "https://bsky.app/profile/reckless.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Rest of World",
+        "url": "https://bsky.app/profile/restofworld.org/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Tech Policy Press",
+        "url": "https://bsky.app/profile/techpolicypress.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Mike Masnick",
+        "url": "https://bsky.app/profile/masnick.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Kashmir Hill",
+        "url": "https://bsky.app/profile/kashhill.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "EFF",
+        "url": "https://bsky.app/profile/eff.org/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Information",
+        "url": "https://bsky.app/profile/theinformation.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "404 Media",
+        "url": "https://bsky.app/profile/404media.co/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Pivot Podcast",
+        "url": "https://bsky.app/profile/pivotpod.bsky.social/rss"
+      }
+    ],
+    "gaps": "Axios tech feeds 403/404; Tech Policy Press site RSS not parseable (Bluesky account works). Big Technology newsletter is ~weekly (newest 5.5d). Rest of World posts ~2/week."
+  },
+  "ai": {
+    "keywords": [
+      "artificial intelligence",
+      "ai",
+      "a.i.",
+      "openai",
+      "chatgpt",
+      "anthropic",
+      "claude",
+      "gemini",
+      "deepmind",
+      "llm",
+      "large language model",
+      "chatbot",
+      "generative",
+      "machine learning",
+      "neural network",
+      "model",
+      "agent",
+      "agi",
+      "nvidia",
+      "gpu",
+      "data center",
+      "copilot",
+      "xai",
+      "grok",
+      "deepseek"
+    ],
+    "news": [
+      {
+        "source": "The Verge AI",
+        "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "lean": "center"
+      },
+      {
+        "source": "MIT Technology Review AI",
+        "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+        "lean": "center"
+      },
+      {
+        "source": "Ars Technica AI",
+        "url": "https://arstechnica.com/ai/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "TechCrunch AI",
+        "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "WIRED AI",
+        "url": "https://www.wired.com/feed/tag/ai/latest/rss",
+        "lean": "center-left"
+      },
+      {
+        "source": "IEEE Spectrum AI",
+        "url": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
+        "lean": "center"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Exponential View",
+        "url": "https://www.exponentialview.co/feed"
+      },
+      {
+        "source": "Interconnects (Nathan Lambert)",
+        "url": "https://www.interconnects.ai/feed"
+      },
+      {
+        "source": "Don't Worry About the Vase (Zvi Mowshowitz)",
+        "url": "https://thezvi.substack.com/feed"
+      },
+      {
+        "source": "Simon Willison",
+        "url": "https://simonwillison.net/atom/entries/"
+      },
+      {
+        "source": "Latent Space",
+        "url": "https://www.latent.space/feed"
+      }
+    ],
+    "videos": [
+      {
+        "source": "Two Minute Papers",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg"
+      },
+      {
+        "source": "bycloud",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgfe2ooZD3VJPB6aJAnuQng"
+      },
+      {
+        "source": "Dwarkesh Patel",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXl4i9dYBrFOabk0xGmbkRA"
+      },
+      {
+        "source": "Machine Learning Street Talk",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMLtBahI5DMrt0NPvDSoIRQ"
+      },
+      {
+        "source": "Cognitive Revolution",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCjNRVMBVI30Sak_p6HRWhIA"
+      },
+      {
+        "source": "Latent Space",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxBcwypKK-W3GHd_RZ9FZrQ"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "The AI Daily Brief",
+        "url": "https://anchor.fm/s/f7cac464/podcast/rss"
+      },
+      {
+        "source": "Latent Space",
+        "url": "https://podcast.latent.space/feed.xml"
+      },
+      {
+        "source": "Last Week in AI",
+        "url": "https://rss.art19.com/last-week-in-ai"
+      },
+      {
+        "source": "The TWIML AI Podcast",
+        "url": "https://feeds.megaphone.fm/MLN2155636147"
+      },
+      {
+        "source": "No Priors",
+        "url": "https://feeds.megaphone.fm/nopriors"
+      },
+      {
+        "source": "The Cognitive Revolution",
+        "url": "https://feeds.megaphone.fm/RINTP3108857801"
+      },
+      {
+        "source": "Practical AI",
+        "url": "https://changelog.com/practicalai/feed"
+      },
+      {
+        "source": "Intelligent Machines (TWiT)",
+        "url": "https://feeds.twit.tv/twig.xml"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Ethan Mollick",
+        "url": "https://bsky.app/profile/emollick.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Simon Willison",
+        "url": "https://bsky.app/profile/simonwillison.net/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Melanie Mitchell",
+        "url": "https://bsky.app/profile/melaniemitchell.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "AI Now Institute",
+        "url": "https://bsky.app/profile/ainowinstitute.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "MIT Technology Review",
+        "url": "https://bsky.app/profile/technologyreview.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Timnit Gebru",
+        "url": "https://bsky.app/profile/timnitgebru.blacksky.app/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Hayden Field (The Verge)",
+        "url": "https://bsky.app/profile/haydenfield.bsky.social/rss"
+      }
+    ],
+    "gaps": "VentureBeat AI 429 (rate-limited, unverified); Axios AI 403. Stale/failed: One Useful Thing (16d), Import AI (9.7d), Gary Marcus (9d), AI Snake Oil (23d), Understanding AI (7.4d), AI Explained YT (9.6d), Lex Fridman (15d), Dwarkesh podcast feed (14d; YT channel is fresh). Bluesky: Gary Marcus, Will Knight, Karen Hao, Kevin Roose inactive."
+  },
+  "gadgets": {
+    "keywords": [
+      "iphone",
+      "ipad",
+      "mac",
+      "macbook",
+      "android",
+      "pixel",
+      "galaxy",
+      "samsung",
+      "smartphone",
+      "phone",
+      "laptop",
+      "tablet",
+      "wearable",
+      "smartwatch",
+      "apple watch",
+      "earbuds",
+      "headphones",
+      "airpods",
+      "camera",
+      "review",
+      "hands-on",
+      "gadget",
+      "oled",
+      "chip",
+      "snapdragon"
+    ],
+    "news": [
+      {
+        "source": "The Verge Reviews",
+        "url": "https://www.theverge.com/rss/reviews/index.xml",
+        "lean": "center"
+      },
+      {
+        "source": "The Verge Gadgets",
+        "url": "https://www.theverge.com/rss/gadgets/index.xml",
+        "lean": "center"
+      },
+      {
+        "source": "9to5Mac",
+        "url": "https://9to5mac.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "9to5Google",
+        "url": "https://9to5google.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Android Authority",
+        "url": "https://www.androidauthority.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Tom's Guide",
+        "url": "https://www.tomsguide.com/feeds/all",
+        "lean": "center"
+      },
+      {
+        "source": "CNET",
+        "url": "https://www.cnet.com/rss/news/",
+        "lean": "center"
+      },
+      {
+        "source": "MacRumors",
+        "url": "https://www.macrumors.com/macrumors.xml",
+        "lean": "center"
+      },
+      {
+        "source": "GSMArena",
+        "url": "https://www.gsmarena.com/rss-news-reviews.php3",
+        "lean": "center"
+      },
+      {
+        "source": "WIRED Gear",
+        "url": "https://www.wired.com/feed/category/gear/latest/rss",
+        "lean": "center-left"
+      },
+      {
+        "source": "Android Police",
+        "url": "https://www.androidpolice.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Android Central",
+        "url": "https://www.androidcentral.com/feed",
+        "lean": "center"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Daring Fireball",
+        "url": "https://daringfireball.net/feeds/main"
+      },
+      {
+        "source": "Six Colors",
+        "url": "https://sixcolors.com/feed/"
+      },
+      {
+        "source": "MacStories",
+        "url": "https://www.macstories.net/feed/"
+      },
+      {
+        "source": "Above Avalon",
+        "url": "https://www.aboveavalon.com/notes?format=rss"
+      }
+    ],
+    "videos": [
+      {
+        "source": "Marques Brownlee",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCBJycsmduvYEL83R_U4JriQ"
+      },
+      {
+        "source": "Mrwhosetheboss",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCMiJRAwDNSNzuYeN2uWa0pA"
+      },
+      {
+        "source": "JerryRigEverything",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWFKCr40YwOZQx8FHU_ZqqQ"
+      },
+      {
+        "source": "Unbox Therapy",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCsTcErHg8oDvUnTzoqsYeNw"
+      },
+      {
+        "source": "Austin Evans",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXGgrKt94gR6lmN4aN3mYTg"
+      },
+      {
+        "source": "ShortCircuit",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCdBK94H6oZT2Q7l0-b0xmMg"
+      },
+      {
+        "source": "Android Authority",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgyqtNWZmIxTx3b6OxTSALw"
+      },
+      {
+        "source": "9to5Mac",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChjRM_qQAaOAiLNbOGbYcRA"
+      },
+      {
+        "source": "Hardware Canucks",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTzLRZUgelatKZ4nyIKcAbg"
+      },
+      {
+        "source": "Gamers Nexus",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChIs72whgZI9w6d6FhwGGHA"
+      },
+      {
+        "source": "Hardware Unboxed",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCI8iQa1hv7oV_Z8D35vVuSg"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "Waveform: The MKBHD Podcast",
+        "url": "https://feeds.megaphone.fm/STU4418364045"
+      },
+      {
+        "source": "Accidental Tech Podcast",
+        "url": "https://atp.fm/rss"
+      },
+      {
+        "source": "MacBreak Weekly",
+        "url": "https://feeds.twit.tv/mbw.xml"
+      },
+      {
+        "source": "Upgrade",
+        "url": "https://www.relay.fm/upgrade/feed"
+      },
+      {
+        "source": "The Vergecast",
+        "url": "https://feeds.megaphone.fm/vergecast"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "9to5Mac",
+        "url": "https://bsky.app/profile/9to5mac.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "9to5Google",
+        "url": "https://bsky.app/profile/9to5google.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "MacRumors",
+        "url": "https://bsky.app/profile/macrumors.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Android Authority",
+        "url": "https://bsky.app/profile/androidauthority.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Tom's Guide",
+        "url": "https://bsky.app/profile/tomsguide.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "CNET",
+        "url": "https://bsky.app/profile/cnet.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Victoria Song (The Verge)",
+        "url": "https://bsky.app/profile/vicmsong.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Engadget",
+        "url": "https://bsky.app/profile/engadget.com/rss"
+      }
+    ],
+    "gaps": "Dave2D YT stale (42d) - drop from techVideos. MKBHD/Joanna Stern Bluesky inactive; Daring Fireball Bluesky empty. Gadget opinions are Apple-heavy (no fresh Android-focused column feed found)."
+  },
+  "cybersecurity": {
+    "keywords": [
+      "cybersecurity",
+      "security",
+      "hack",
+      "hacker",
+      "hacked",
+      "breach",
+      "data breach",
+      "ransomware",
+      "malware",
+      "phishing",
+      "vulnerability",
+      "zero-day",
+      "exploit",
+      "cve",
+      "patch",
+      "cyberattack",
+      "spyware",
+      "botnet",
+      "encryption",
+      "cisa",
+      "nsa",
+      "infosec",
+      "threat actor",
+      "ddos",
+      "credential"
+    ],
+    "news": [
+      {
+        "source": "BleepingComputer",
+        "url": "https://www.bleepingcomputer.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "The Record",
+        "url": "https://therecord.media/feed",
+        "lean": "center"
+      },
+      {
+        "source": "Krebs on Security",
+        "url": "https://krebsonsecurity.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Dark Reading",
+        "url": "https://www.darkreading.com/rss.xml",
+        "lean": "center"
+      },
+      {
+        "source": "SecurityWeek",
+        "url": "https://www.securityweek.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "WIRED Security",
+        "url": "https://www.wired.com/feed/category/security/latest/rss",
+        "lean": "center-left"
+      },
+      {
+        "source": "CyberScoop",
+        "url": "https://cyberscoop.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Ars Technica Security",
+        "url": "https://arstechnica.com/security/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "The Verge Security",
+        "url": "https://www.theverge.com/rss/cyber-security/index.xml",
+        "lean": "center"
+      },
+      {
+        "source": "The Hacker News",
+        "url": "https://feeds.feedburner.com/TheHackersNews",
+        "lean": "center"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Schneier on Security",
+        "url": "https://www.schneier.com/feed/atom/"
+      },
+      {
+        "source": "Risky.Biz (Srsly Risky Biz / Risky Bulletin)",
+        "url": "https://news.risky.biz/rss/"
+      },
+      {
+        "source": "Troy Hunt",
+        "url": "https://www.troyhunt.com/rss/"
+      },
+      {
+        "source": "this week in security (Zack Whittaker)",
+        "url": "https://this.weekinsecurity.com/rss/"
+      },
+      {
+        "source": "Graham Cluley",
+        "url": "https://grahamcluley.com/feed/"
+      }
+    ],
+    "videos": [
+      {
+        "source": "John Hammond",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVeW9qkBjo3zosnqUbG7CFw"
+      },
+      {
+        "source": "NetworkChuck",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9x0AN7BWHpCDHSm9NiJFJQ"
+      },
+      {
+        "source": "David Bombal",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCP7WmQ_U4GB3K51Od9QvM0w"
+      },
+      {
+        "source": "Hak5 (Threat Wire)",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC3s0BtrBJpwNDaflRSoiieQ"
+      },
+      {
+        "source": "SANS Institute",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC2uPNhGken-ogEpJDi4ly6w"
+      },
+      {
+        "source": "Black Hat",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCJ6q9Ie29ajGqKApbLqfBOg"
+      },
+      {
+        "source": "Low Level",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6biysICWOJ-C3P4Tyeggzg"
+      },
+      {
+        "source": "IBM Technology",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKWaEZ-_VweaEx1j62do_vQ"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "Risky Business",
+        "url": "https://risky.biz/feeds/risky-business/"
+      },
+      {
+        "source": "Risky Bulletin",
+        "url": "https://risky.biz/feeds/risky-business-news/"
+      },
+      {
+        "source": "Click Here (Recorded Future News)",
+        "url": "https://publicfeeds.net/f/8376/clickhere"
+      },
+      {
+        "source": "Security Now",
+        "url": "https://feeds.twit.tv/sn.xml"
+      },
+      {
+        "source": "CyberWire Daily",
+        "url": "https://feeds.megaphone.fm/cyberwire-daily-podcast"
+      },
+      {
+        "source": "Smashing Security",
+        "url": "https://www.smashingsecurity.com/rss"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "BleepingComputer",
+        "url": "https://bsky.app/profile/bleepingcomputer.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Zack Whittaker",
+        "url": "https://bsky.app/profile/zackwhittaker.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "CyberScoop",
+        "url": "https://bsky.app/profile/cyberscoop.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Dark Reading",
+        "url": "https://bsky.app/profile/darkreading.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Bruce Schneier",
+        "url": "https://bsky.app/profile/schneier.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Lorenzo Franceschi-Bicchierai (TechCrunch)",
+        "url": "https://bsky.app/profile/lorenzofb.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Alexander Martin (The Record)",
+        "url": "https://bsky.app/profile/alexmartin.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Martin Matishak (The Record)",
+        "url": "https://bsky.app/profile/martinmatishak.bsky.social/rss"
+      }
+    ],
+    "gaps": "Darknet Diaries (feeds.megaphone.fm/darknetdiaries, newest 1.9d) is live but the verifier flagged english:false (numeric titles) - excluded per rule; recommend manual allow. Seytonic (54d), LiveOverflow (9.5d), Recorded Future YT (12.6d) stale. Krebs/The Record have no official Bluesky; Eva Galperin/Joseph Cox Bluesky 403."
+  },
+  "gaming": {
+    "keywords": [
+      "video game",
+      "videogame",
+      "gaming",
+      "game",
+      "games",
+      "gamer",
+      "playstation",
+      "ps5",
+      "xbox",
+      "nintendo",
+      "switch 2",
+      "steam",
+      "valve",
+      "pc gaming",
+      "esports",
+      "gta",
+      "trailer",
+      "dlc",
+      "studio",
+      "developer",
+      "publisher",
+      "bungie",
+      "blizzard",
+      "ubisoft",
+      "ea"
+    ],
+    "news": [
+      {
+        "source": "IGN",
+        "url": "https://feeds.feedburner.com/ign/games-all",
+        "lean": "center"
+      },
+      {
+        "source": "Polygon",
+        "url": "https://www.polygon.com/rss/index.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Kotaku",
+        "url": "https://kotaku.com/rss",
+        "lean": "center"
+      },
+      {
+        "source": "GameSpot",
+        "url": "https://www.gamespot.com/feeds/news/",
+        "lean": "center"
+      },
+      {
+        "source": "Eurogamer",
+        "url": "https://www.eurogamer.net/feed",
+        "lean": "center"
+      },
+      {
+        "source": "PC Gamer",
+        "url": "https://www.pcgamer.com/rss/",
+        "lean": "center"
+      },
+      {
+        "source": "Game Informer",
+        "url": "https://www.gameinformer.com/news.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Rock Paper Shotgun",
+        "url": "https://www.rockpapershotgun.com/feed",
+        "lean": "center"
+      },
+      {
+        "source": "VGC",
+        "url": "https://www.videogameschronicle.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "The Verge Gaming",
+        "url": "https://www.theverge.com/rss/games/index.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Push Square",
+        "url": "https://www.pushsquare.com/feeds/latest",
+        "lean": "center"
+      },
+      {
+        "source": "Nintendo Life",
+        "url": "https://www.nintendolife.com/feeds/latest",
+        "lean": "center"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Aftermath",
+        "url": "https://aftermath.site/rss"
+      },
+      {
+        "source": "Game File (Stephen Totilo)",
+        "url": "https://www.gamefile.news/feed"
+      },
+      {
+        "source": "Game Developer",
+        "url": "https://www.gamedeveloper.com/rss.xml"
+      }
+    ],
+    "videos": [
+      {
+        "source": "IGN",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKy1dAqELo0zrOtPkf0eTMw"
+      },
+      {
+        "source": "GameSpot",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbu2SsF-Or3Rsn3NxqODImw"
+      },
+      {
+        "source": "Digital Foundry",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9PBzalIcEQCsiIkq36PyUA"
+      },
+      {
+        "source": "Polygon",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCuVxaQDraOja6xKidcmoufA"
+      },
+      {
+        "source": "gameranx",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNvzD7Z-g64bPXxGzaQaa4g"
+      },
+      {
+        "source": "Giant Bomb",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCmeds0MLhjfkjD_5acPnFlQ"
+      },
+      {
+        "source": "PC Gamer",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCgaPRP68bbyHnfkPhWWBrNw"
+      },
+      {
+        "source": "Skill Up",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZ7AeeVbyslLM_8-nVy2B8Q"
+      },
+      {
+        "source": "Easy Allies",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZrxXp1reP8E353rZsB3jaA"
+      },
+      {
+        "source": "Kotaku",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVS9tA3PI8Gard_LrTx0YsQ"
+      },
+      {
+        "source": "Push Square",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbI-X9F07inmxYvQKDBOU7Q"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "Triple Click",
+        "url": "https://feeds.simplecast.com/6WD3bDj7"
+      },
+      {
+        "source": "The Game Informer Show",
+        "url": "https://www.spreaker.com/show/6639255/episodes/feed"
+      },
+      {
+        "source": "The Besties",
+        "url": "https://feeds.megaphone.fm/the-besties"
+      },
+      {
+        "source": "Kinda Funny Gamescast",
+        "url": "https://feeds.megaphone.fm/kindafunnygamescast"
+      },
+      {
+        "source": "Kotaku Splitscreen",
+        "url": "https://rss.art19.com/kotaku-splitscreen"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "IGN",
+        "url": "https://bsky.app/profile/ign.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Polygon",
+        "url": "https://bsky.app/profile/polygon.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Kotaku",
+        "url": "https://bsky.app/profile/kotaku.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "PC Gamer",
+        "url": "https://bsky.app/profile/pcgamer.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Eurogamer",
+        "url": "https://bsky.app/profile/eurogamer.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Jason Schreier",
+        "url": "https://bsky.app/profile/jasonschreier.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Stephen Totilo (Game File)",
+        "url": "https://bsky.app/profile/stephentotilo.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Aftermath",
+        "url": "https://bsky.app/profile/aftermath.site/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Game Developer",
+        "url": "https://bsky.app/profile/gamedeveloper.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Digital Foundry",
+        "url": "https://bsky.app/profile/digitalfoundry.bsky.social/rss"
+      }
+    ],
+    "gaps": "Polygon/Kotaku RSS also carry film/TV (Avengers etc.) - keyword filter needed. Giant Bombcast (spreaker.com/show/5928697/episodes/feed, 1.3d) live but verifier english:false - excluded; IGN Unlocked stale (42d); Giant Bomb site news feed is community posts (5d). GameSpot Bluesky posts only bare links. Eurogamer YT stale (27d)."
+  }
+}

@@ -1,0 +1,1028 @@
+{
+  "sports": {
+    "keywords": [
+      "nfl",
+      "nba",
+      "mlb",
+      "nhl",
+      "wnba",
+      "premier league",
+      "champions league",
+      "college football",
+      "college basketball",
+      "pga tour",
+      "atp",
+      "wta",
+      "mls",
+      "playoff",
+      "quarterback",
+      "free agency",
+      "trade",
+      "grand slam",
+      "world cup",
+      "coach"
+    ],
+    "news": [
+      {
+        "source": "CBS Sports",
+        "url": "https://www.cbssports.com/rss/headlines/"
+      },
+      {
+        "source": "BBC Sport",
+        "url": "https://feeds.bbci.co.uk/sport/rss.xml"
+      },
+      {
+        "source": "Sports Illustrated",
+        "url": "https://www.si.com/feed"
+      },
+      {
+        "source": "New York Post Sports",
+        "url": "https://nypost.com/sports/feed/"
+      },
+      {
+        "source": "LA Times Sports",
+        "url": "https://www.latimes.com/sports/rss2.0.xml"
+      },
+      {
+        "source": "Fox Sports",
+        "url": "https://www.foxsports.com/feedout/syndicatedContent?categoryId=0"
+      },
+      {
+        "source": "Sky Sports",
+        "url": "https://www.skysports.com/rss/12040"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Defector",
+        "url": "https://defector.com/feed"
+      },
+      {
+        "source": "Awful Announcing",
+        "url": "https://awfulannouncing.com/feed"
+      },
+      {
+        "source": "SB Nation",
+        "url": "https://www.sbnation.com/rss/index.xml"
+      },
+      {
+        "source": "The Comeback",
+        "url": "https://thecomeback.com/feed"
+      },
+      {
+        "source": "The Players' Tribune",
+        "url": "https://www.theplayerstribune.com/feed"
+      }
+    ],
+    "videos": [
+      {
+        "source": "ESPN",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCiWLfSweyRNmLpgEHekhoAg"
+      },
+      {
+        "source": "NBC Sports",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCqZQlzSHbVJrwrn5XvzrzcA"
+      },
+      {
+        "source": "CBS Sports",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCja8sZ2T4ylIqjggA1Zuukg"
+      },
+      {
+        "source": "Bleacher Report",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC9-OpMMVoNP5o10_Iyq7Ndw"
+      },
+      {
+        "source": "Sky Sports",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTU_wC79Dgi9rh4e9-baTqA"
+      },
+      {
+        "source": "FOX Sports",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCwNqHDsnBCKT-olwJwIFyfg"
+      },
+      {
+        "source": "The Pat McAfee Show",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxcTeAKWJca6XyJ37_ZoKIQ"
+      },
+      {
+        "source": "The Herd with Colin Cowherd",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCFDidMd82mpDkKijLUqHp7A"
+      },
+      {
+        "source": "TNT Sports US",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCU7iRrk3xfpUk0R6VdyC1Ow"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "The Bill Simmons Podcast",
+        "url": "https://feeds.megaphone.fm/the-bill-simmons-podcast"
+      },
+      {
+        "source": "Pardon My Take",
+        "url": "https://mcsorleys.barstoolsports.com/feed/pardon-my-take"
+      },
+      {
+        "source": "The Herd with Colin Cowherd",
+        "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/1508ddb2-0c9a-42f6-aafe-ae3300346aa9/bf391792-153e-41b3-9d3d-ae3300346ad8/podcast.rss"
+      },
+      {
+        "source": "The Dan Le Batard Show",
+        "url": "https://feeds.megaphone.fm/ESP2298543312"
+      },
+      {
+        "source": "The Pat McAfee Show",
+        "url": "https://feeds.megaphone.fm/ESP7297553965"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "The Athletic",
+        "url": "https://bsky.app/profile/theathletic.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Defector",
+        "url": "https://bsky.app/profile/defector.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "SB Nation",
+        "url": "https://bsky.app/profile/sbnation.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "NBA",
+        "url": "https://bsky.app/profile/nba.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "ProFootballTalk",
+        "url": "https://bsky.app/profile/profootballtalk.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Athletic | Football",
+        "url": "https://bsky.app/profile/theathleticfc.bsky.social/rss"
+      }
+    ],
+    "gaps": "ESPN RSS (all paths) returns HTTP 202 bot-challenge, unusable. Fox Sports feed and CBS feeds include sportsbook promo items - consider a title filter for 'promo code'/'odds'. Bill Simmons Bluesky and The Ringer Bluesky inactive."
+  },
+  "football": {
+    "keywords": [
+      "nfl",
+      "college football",
+      "quarterback",
+      "touchdown",
+      "super bowl",
+      "cfp",
+      "college football playoff",
+      "bowl game",
+      "wide receiver",
+      "running back",
+      "head coach",
+      "afc",
+      "nfc",
+      "draft",
+      "pro bowl",
+      "heisman",
+      "week 15",
+      "sec",
+      "big ten"
+    ],
+    "news": [
+      {
+        "source": "CBS Sports NFL",
+        "url": "https://www.cbssports.com/rss/headlines/nfl/"
+      },
+      {
+        "source": "CBS Sports College Football",
+        "url": "https://www.cbssports.com/rss/headlines/college-football/"
+      },
+      {
+        "source": "ProFootballTalk",
+        "url": "https://www.nbcsports.com/profootballtalk.rss"
+      },
+      {
+        "source": "Pro Football Rumors",
+        "url": "https://www.profootballrumors.com/feed"
+      },
+      {
+        "source": "Yahoo Sports NFL",
+        "url": "https://sports.yahoo.com/nfl/rss/"
+      },
+      {
+        "source": "Sky Sports NFL",
+        "url": "https://www.skysports.com/rss/12118"
+      },
+      {
+        "source": "BBC Sport American Football",
+        "url": "https://feeds.bbci.co.uk/sport/american-football/rss.xml"
+      },
+      {
+        "source": "FOX Sports NFL",
+        "url": "https://api.foxsports.com/v1/rss?partnerKey=zBaFxRyGKCfxBagJG9b8pqLyndmvo7UU&tag=nfl"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "PFF",
+        "url": "https://www.pff.com/feed"
+      },
+      {
+        "source": "SB Nation NFL",
+        "url": "https://www.sbnation.com/rss/nfl/index.xml"
+      },
+      {
+        "source": "FOX Sports NFL",
+        "url": "https://api.foxsports.com/v1/rss?partnerKey=zBaFxRyGKCfxBagJG9b8pqLyndmvo7UU&tag=nfl"
+      }
+    ],
+    "videos": [
+      {
+        "source": "NFL",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCDVYQ4Zhbm3S2dlz7P1GBDg"
+      },
+      {
+        "source": "NFL Network",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_1H9v258pXiyLDaW0R5exw"
+      },
+      {
+        "source": "ESPN College Football",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCzRWWsFjqHk1an4OnVPsl9g"
+      },
+      {
+        "source": "NFL on FOX",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvQrivswRDGK0lZ_AcUHp8g"
+      },
+      {
+        "source": "CBS Sports College Football",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLzocFrP98gfI5W2LD7Ux-w"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "The Athletic Football Show",
+        "url": "https://feeds.acast.com/public/shows/681cc905bdc60241406b737f"
+      },
+      {
+        "source": "The Ringer NFL Show",
+        "url": "https://feeds.megaphone.fm/the-ringer-nfl-show"
+      },
+      {
+        "source": "The Mina Kimes Show featuring Lenny",
+        "url": "https://feeds.megaphone.fm/ESP8957020927"
+      },
+      {
+        "source": "Josh Pate's College Football Show",
+        "url": "https://rss.pdrl.fm/9f7afa/www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/daca7931-e14b-4914-b693-b33100f0b4dc/b0c69b90-3aca-495e-b4ef-b33100f0b4e5/podcast.rss"
+      },
+      {
+        "source": "The Ringer Fantasy Football Show",
+        "url": "https://feeds.megaphone.fm/ringer-fantasy-football-show"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "ProFootballTalk",
+        "url": "https://bsky.app/profile/profootballtalk.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Arif Hasan",
+        "url": "https://bsky.app/profile/arif.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Doug Farrar",
+        "url": "https://bsky.app/profile/dougfarrar.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Pro Football Reference",
+        "url": "https://bsky.app/profile/pro-football-reference.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Split Zone Duo",
+        "url": "https://bsky.app/profile/splitzoneduo.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Spencer Hall",
+        "url": "https://bsky.app/profile/edsbs.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Bill Connelly (ESPN)",
+        "url": "https://bsky.app/profile/espnbillc.bsky.social/rss"
+      }
+    ],
+    "gaps": "Opinions only 2 distinct dedicated analysis outlets + Fox NFL (columns mixed with betting). PFF, Good Morning Football, Adam Schefter, Matt Miller Bluesky inactive/503. ESPN NFL RSS blocked. Spencer Hall and Arif Hasan post some off-topic chatter - rely on keyword filter."
+  },
+  "soccer": {
+    "keywords": [
+      "premier league",
+      "champions league",
+      "mls",
+      "uefa",
+      "fifa",
+      "la liga",
+      "serie a",
+      "bundesliga",
+      "carabao cup",
+      "fa cup",
+      "usmnt",
+      "uswnt",
+      "nwsl",
+      "world cup",
+      "striker",
+      "midfielder",
+      "goalkeeper",
+      "transfer",
+      "arsenal",
+      "manchester",
+      "liverpool",
+      "chelsea",
+      "barcelona",
+      "real madrid"
+    ],
+    "news": [
+      {
+        "source": "BBC Sport Football",
+        "url": "https://feeds.bbci.co.uk/sport/football/rss.xml"
+      },
+      {
+        "source": "Sky Sports Football",
+        "url": "https://www.skysports.com/rss/11095"
+      },
+      {
+        "source": "Yahoo Sports Soccer",
+        "url": "https://sports.yahoo.com/soccer/rss/"
+      },
+      {
+        "source": "CBS Sports Soccer",
+        "url": "https://www.cbssports.com/rss/headlines/soccer/"
+      },
+      {
+        "source": "World Soccer Talk",
+        "url": "https://worldsoccertalk.com/feed/"
+      },
+      {
+        "source": "NBC Sports Soccer",
+        "url": "https://www.nbcsports.com/soccer.rss"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Football365",
+        "url": "https://www.football365.com/feed"
+      },
+      {
+        "source": "SB Nation Soccer",
+        "url": "https://www.sbnation.com/rss/soccer/index.xml"
+      },
+      {
+        "source": "World Soccer Talk",
+        "url": "https://worldsoccertalk.com/feed/"
+      }
+    ],
+    "videos": [
+      {
+        "source": "Premier League",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCG5qGWdu8nIRZqJ_GgDwQ-w"
+      },
+      {
+        "source": "Major League Soccer",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCSZbXT5TLLW_i-5W8FZpFsg"
+      },
+      {
+        "source": "CBS Sports Golazo",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCET00YnetHT7tOpu12v8jxg"
+      },
+      {
+        "source": "ESPN FC",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6c1z7bA__85CIWZ_jpCK-Q"
+      },
+      {
+        "source": "The Athletic FC",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6ZMmQaL9wZYo4iLw8n8xiA"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "Men in Blazers",
+        "url": "https://rss.art19.com/men-in-blazers"
+      },
+      {
+        "source": "The Totally Football Show",
+        "url": "https://feeds.acast.com/public/shows/6818cd43eb146d8e35d312c7"
+      },
+      {
+        "source": "The Rest Is Football",
+        "url": "https://feeds.megaphone.fm/GLT8847082992"
+      },
+      {
+        "source": "BBC Football Daily",
+        "url": "https://podcasts.files.bbci.co.uk/p02nrsln.rss"
+      },
+      {
+        "source": "Call It What You Want (CBS Sports Golazo)",
+        "url": "https://rss.amperwave.net/v2/feed/audacynetwork/insoccerwetrust"
+      },
+      {
+        "source": "The Women's Game",
+        "url": "https://rss.art19.com/the-womens-game"
+      },
+      {
+        "source": "VAMOS Network",
+        "url": "https://rss.art19.com/the-give-n-go"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "The Athletic | Football",
+        "url": "https://bsky.app/profile/theathleticfc.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Men in Blazers",
+        "url": "https://bsky.app/profile/meninblazers.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Michael Cox (Zonal Marking)",
+        "url": "https://bsky.app/profile/zonal-marking.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "USMNT",
+        "url": "https://bsky.app/profile/usmnt.ussoccer.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "USWNT",
+        "url": "https://bsky.app/profile/uswnt.ussoccer.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "American Soccer Analysis",
+        "url": "https://bsky.app/profile/americansocceranalysis.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Adam Hurrey",
+        "url": "https://bsky.app/profile/footballcliches.bsky.social/rss"
+      }
+    ],
+    "gaps": "Guardian football RSS and Football Weekly podcast return 403 to the browser UA (200 with plain curl UA) - not included. SB Nation Soccer newest 5.4 days (stale for 3-day opinions rule). Football365 is transfer-gossip heavy. Men in Blazers and Sky Sports Football YouTube stayed rate-limited (503) - unverified."
+  },
+  "basketball": {
+    "keywords": [
+      "nba",
+      "wnba",
+      "ncaa basketball",
+      "college basketball",
+      "march madness",
+      "nba cup",
+      "point guard",
+      "three-pointer",
+      "rebounds",
+      "assists",
+      "lakers",
+      "celtics",
+      "knicks",
+      "spurs",
+      "nuggets",
+      "warriors",
+      "thunder",
+      "trade deadline",
+      "all-star",
+      "wembanyama"
+    ],
+    "news": [
+      {
+        "source": "Yahoo Sports NBA",
+        "url": "https://sports.yahoo.com/nba/rss/"
+      },
+      {
+        "source": "Hoops Rumors",
+        "url": "https://www.hoopsrumors.com/feed"
+      },
+      {
+        "source": "RealGM Basketball Wiretap",
+        "url": "https://basketball.realgm.com/rss/wiretap/0/0.xml"
+      },
+      {
+        "source": "CBS Sports NBA",
+        "url": "https://www.cbssports.com/rss/headlines/nba/"
+      },
+      {
+        "source": "CBS Sports College Basketball",
+        "url": "https://www.cbssports.com/rss/headlines/college-basketball/"
+      },
+      {
+        "source": "CBS Sports WNBA",
+        "url": "https://www.cbssports.com/rss/headlines/wnba/"
+      },
+      {
+        "source": "Yardbarker NBA",
+        "url": "https://www.yardbarker.com/rss/sport/3"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "SB Nation NBA",
+        "url": "https://www.sbnation.com/rss/nba/index.xml"
+      },
+      {
+        "source": "BasketballNews",
+        "url": "https://www.basketballnews.com/feed"
+      },
+      {
+        "source": "Defector",
+        "url": "https://defector.com/feed"
+      }
+    ],
+    "videos": [
+      {
+        "source": "NBA",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWJ2lWNubArHWmf3FIHbfcQ"
+      },
+      {
+        "source": "House of Highlights",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCqQo7ewe87aYAe7ub5UqXMw"
+      },
+      {
+        "source": "Ringer NBA",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCT83YP07yVuaH9J19YABhlw"
+      },
+      {
+        "source": "NBA on ESPN",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCVSSpcmZD2PwPBqb8yKQKBA"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "The Ringer NBA Show",
+        "url": "https://feeds.megaphone.fm/the-ringer-nba-show"
+      },
+      {
+        "source": "The Zach Lowe Show",
+        "url": "https://feeds.megaphone.fm/zach-lowe"
+      },
+      {
+        "source": "The Mismatch",
+        "url": "https://feeds.megaphone.fm/the-jj-redick-podcast"
+      },
+      {
+        "source": "Brian Windhorst & The Hoop Collective",
+        "url": "https://feeds.megaphone.fm/ESP4033296397"
+      },
+      {
+        "source": "Dunc'd On Basketball",
+        "url": "https://feeds.simplecast.com/JGGpY1xu"
+      },
+      {
+        "source": "Open Floor: SI's NBA Show",
+        "url": "https://feeds.redcircle.com/bf971aa9-4402-455c-8c9e-63c4a210757a"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "NBA",
+        "url": "https://bsky.app/profile/nba.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "WNBA",
+        "url": "https://bsky.app/profile/wnba.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "HoopsHype",
+        "url": "https://bsky.app/profile/hoopshypeofficial.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Zach Kram",
+        "url": "https://bsky.app/profile/zachkram.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Tom Ziller",
+        "url": "https://bsky.app/profile/teamziller.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Harrison Faigen",
+        "url": "https://bsky.app/profile/faignews.bsky.social/rss"
+      }
+    ],
+    "gaps": "Videos only 4: WNBA YouTube is fresh (0.5d) but failed the tool's English heuristic (emoji/short titles); Inside the NBA stale 431d; NBA on Prime 503. CBS NBA feed is heavy with sportsbook promo items - filter 'promo code'. Defector is multi-sport (keyword filter needed). HoopsHype/NBC PBT/SI/NBA.com RSS all blocked or 404."
+  },
+  "baseball": {
+    "keywords": [
+      "mlb",
+      "baseball",
+      "lockout",
+      "free agency",
+      "free agent",
+      "hot stove",
+      "pitcher",
+      "starting pitcher",
+      "bullpen",
+      "shortstop",
+      "outfielder",
+      "hall of fame",
+      "world series",
+      "prospects",
+      "spring training",
+      "mlbpa",
+      "cba",
+      "yankees",
+      "dodgers",
+      "mets"
+    ],
+    "news": [
+      {
+        "source": "MLB Trade Rumors",
+        "url": "https://www.mlbtraderumors.com/feed"
+      },
+      {
+        "source": "MLB.com",
+        "url": "https://www.mlb.com/feeds/news/rss.xml"
+      },
+      {
+        "source": "Yahoo Sports MLB",
+        "url": "https://sports.yahoo.com/mlb/rss/"
+      },
+      {
+        "source": "CBS Sports MLB",
+        "url": "https://www.cbssports.com/rss/headlines/mlb/"
+      },
+      {
+        "source": "Baseball America",
+        "url": "https://www.baseballamerica.com/feed/"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "FanGraphs",
+        "url": "https://blogs.fangraphs.com/feed/"
+      },
+      {
+        "source": "Baseball Prospectus",
+        "url": "https://www.baseballprospectus.com/feed/"
+      },
+      {
+        "source": "Just Baseball",
+        "url": "https://www.justbaseball.com/feed/"
+      }
+    ],
+    "videos": [
+      {
+        "source": "Talkin' Baseball",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeQ5xiPb9TMpTQIjcscvBRg"
+      },
+      {
+        "source": "ESPN MLB",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvHm-lDQEhRJNCd8BdpzDkQ"
+      },
+      {
+        "source": "Baseball America",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCEIQLVMr6T7spCmqARb1oZQ"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "Baseball Tonight with Buster Olney",
+        "url": "https://feeds.megaphone.fm/ESP1723897648"
+      },
+      {
+        "source": "Effectively Wild (FanGraphs)",
+        "url": "https://blogs.fangraphs.com/feed/effectively-wild/"
+      },
+      {
+        "source": "Foul Territory",
+        "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/c3f1e59a-1c1c-48cb-ab4c-b33100f0b468/781af1cf-e109-41c1-9c1b-b33100f0b471/podcast.rss"
+      },
+      {
+        "source": "Talkin' Baseball (Jomboy Media)",
+        "url": "https://feeds.simplecast.com/06DZNq60"
+      },
+      {
+        "source": "Dirt From The Dugout",
+        "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/e9833ecf-6292-44a4-8fd7-b43900c57181/f98af2e2-633d-4f4c-8b9e-b43900c575a4/podcast.rss"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "FanGraphs",
+        "url": "https://bsky.app/profile/fangraphs.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Baseball Prospectus",
+        "url": "https://bsky.app/profile/baseballprospectus.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Dan Szymborski",
+        "url": "https://bsky.app/profile/dszymborski.fangraphs.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Michael Baumann",
+        "url": "https://bsky.app/profile/baumann.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Levi Weaver",
+        "url": "https://bsky.app/profile/threetwoeephus.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Baseball Reference",
+        "url": "https://bsky.app/profile/baseball-reference.com/rss"
+      }
+    ],
+    "gaps": "Videos only 3: MLB official channel stale 16d (lockout offseason), MLB Network 9.9d, MLB on FOX 25d, Just Baseball YT dead, Foul Territory YT empty; Jomboy Media is fresh but covers all sports (excluded). CBS MLB has only 11 items/7d. MLB Trade Rumors Bluesky posts are bare dlvr.it links (failed). Baumann posts some off-topic chatter. Note: MLB is in a lockout this offseason - add 'lockout' keyword (included)."
+  },
+  "tennis": {
+    "keywords": [
+      "tennis",
+      "atp",
+      "wta",
+      "australian open",
+      "grand slam",
+      "wimbledon",
+      "roland garros",
+      "us open tennis",
+      "davis cup",
+      "united cup",
+      "sinner",
+      "alcaraz",
+      "djokovic",
+      "sabalenka",
+      "gauff",
+      "swiatek",
+      "rybakina",
+      "melbourne",
+      "kooyong"
+    ],
+    "news": [
+      {
+        "source": "Yahoo Sports Tennis",
+        "url": "https://sports.yahoo.com/tennis/rss/"
+      },
+      {
+        "source": "BBC Sport Tennis",
+        "url": "https://feeds.bbci.co.uk/sport/tennis/rss.xml"
+      },
+      {
+        "source": "Sky Sports Tennis",
+        "url": "https://www.skysports.com/rss/12110"
+      },
+      {
+        "source": "Tennishead",
+        "url": "https://www.tennishead.net/feed/"
+      },
+      {
+        "source": "Tennis Majors",
+        "url": "https://www.tennismajors.com/feed"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Tennishead",
+        "url": "https://www.tennishead.net/feed/"
+      },
+      {
+        "source": "Tennis Majors",
+        "url": "https://www.tennismajors.com/feed"
+      },
+      {
+        "source": "Tennis Abstract (Heavy Topspin)",
+        "url": "https://www.tennisabstract.com/blog/feed/"
+      }
+    ],
+    "videos": [
+      {
+        "source": "WTA",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaBIVVpHjq6j3tSyxwTE-8Q"
+      },
+      {
+        "source": "Australian Open",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeTKJSW1NTAkf27nNmjWt5A"
+      },
+      {
+        "source": "Tennis TV",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbcxFkd6B9xUU54InHv4Tig"
+      },
+      {
+        "source": "Tennis Channel",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCDitdIjOjS9Myza9I21IqzQ"
+      },
+      {
+        "source": "US Open Tennis Championships",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXbboag48Qlr78zzz6SkzkQ"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "The Tennis Podcast",
+        "url": "https://feeds.acast.com/public/shows/4d90c19e-d564-4949-a998-27e24cca2aee"
+      },
+      {
+        "source": "Served with Andy Roddick",
+        "url": "https://feeds.megaphone.fm/served"
+      },
+      {
+        "source": "No Challenges Remaining",
+        "url": "https://feed.podbean.com/nochallengesremaining/feed.xml"
+      },
+      {
+        "source": "The Inside-In Tennis Podcast",
+        "url": "https://feeds.simplecast.com/rOgTLuCg"
+      },
+      {
+        "source": "Nothing Major",
+        "url": "https://www.omnycontent.com/d/playlist/e73c998e-6e60-432f-8610-ae210140c5b1/dbcf7075-b1a5-4f4d-ade0-b4da0135fb2e/3b43a2f1-982b-4fe0-ae8e-b4da0135fb3a/podcast.rss"
+      },
+      {
+        "source": "The Body Serve",
+        "url": "https://feed.podbean.com/thebodyserve/feed.xml"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Ben Rothenberg",
+        "url": "https://bsky.app/profile/benrothenberg.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Reem Abulleil",
+        "url": "https://bsky.app/profile/reemabulleil.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Tennis Updates",
+        "url": "https://bsky.app/profile/tennisupdates.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Tennis Gazette",
+        "url": "https://bsky.app/profile/thetennisgazette.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Tennis Letter",
+        "url": "https://bsky.app/profile/thetennisletter.bsky.social/rss"
+      }
+    ],
+    "gaps": "Offseason: BBC tennis 4 items/7d, Sky tennis 3/7d; Tennis Abstract newest 6.8d (fails 3-day opinion rule on slow weeks). 'Nothing Major' is a TENNIS podcast (Querrey/Johnson/Isner), not golf. ESPN/CBS tennis feeds stale or blocked; tennis.com and atptour.com RSS 404/403; ATP Tour YouTube stayed 503. Official tennis Bluesky accounts (Tennis TV, WTA, Tennis Channel, Athletic Tennis) inactive. Tennis Gazette is a small outlet."
+  },
+  "golf": {
+    "keywords": [
+      "golf",
+      "pga tour",
+      "lpga",
+      "liv golf",
+      "dp world tour",
+      "masters",
+      "ryder cup",
+      "birdie",
+      "bogey",
+      "scheffler",
+      "mcilroy",
+      "tiger woods",
+      "fairway",
+      "putt",
+      "q-school",
+      "major championship",
+      "golf channel",
+      "tgl"
+    ],
+    "news": [
+      {
+        "source": "Golf.com",
+        "url": "https://golf.com/feed/"
+      },
+      {
+        "source": "Yahoo Sports Golf",
+        "url": "https://sports.yahoo.com/golf/rss/"
+      },
+      {
+        "source": "BBC Sport Golf",
+        "url": "https://feeds.bbci.co.uk/sport/golf/rss.xml"
+      },
+      {
+        "source": "Sky Sports Golf",
+        "url": "https://www.skysports.com/rss/12176"
+      },
+      {
+        "source": "Golf Monthly",
+        "url": "https://www.golf-monthly.co.uk/feeds/all"
+      },
+      {
+        "source": "GolfMagic",
+        "url": "https://www.golfmagic.com/rss.xml"
+      },
+      {
+        "source": "NBC Sports Golf",
+        "url": "https://www.nbcsports.com/golf.rss"
+      },
+      {
+        "source": "CBS Sports Golf",
+        "url": "https://www.cbssports.com/rss/headlines/golf/"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Golf.com",
+        "url": "https://golf.com/feed/"
+      },
+      {
+        "source": "Golf Monthly",
+        "url": "https://www.golf-monthly.co.uk/feeds/all"
+      },
+      {
+        "source": "GolfMagic",
+        "url": "https://www.golfmagic.com/rss.xml"
+      }
+    ],
+    "videos": [
+      {
+        "source": "PGA TOUR",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCKwGZZMrhNYKzucCtTPY2Nw"
+      },
+      {
+        "source": "No Laying Up",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZn1UAWT9W0pLTWCdt8CTBg"
+      },
+      {
+        "source": "LPGA",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWZbPo5_riXyCFDyaMl2yRA"
+      },
+      {
+        "source": "DP World Tour",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCvZwbZt6YZQ4wj_7qyjPDZw"
+      },
+      {
+        "source": "Fried Egg Golf",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCc5JXe0hSVA-VOh0x5qkXag"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "No Laying Up",
+        "url": "https://feeds.megaphone.fm/nolayingup"
+      },
+      {
+        "source": "Subpar (GOLF.com)",
+        "url": "https://rss.podscribe.ai/p/https://anchor.fm/s/ffab4ff0/podcast/rss"
+      },
+      {
+        "source": "Golf Channel Podcast with Rex & Lav",
+        "url": "https://feeds.simplecast.com/pArSbzdh"
+      },
+      {
+        "source": "The Chipping Forecast",
+        "url": "https://feeds.acast.com/public/shows/67a20fe79cd0aa28f735ff3b"
+      },
+      {
+        "source": "TrapDraw (No Laying Up)",
+        "url": "https://feeds.megaphone.fm/trapdraw"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Golf News Net",
+        "url": "https://bsky.app/profile/gnn.thegolfnewsnet.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Golfing Gazette",
+        "url": "https://bsky.app/profile/thegolfinggazette.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Golf Monthly (bridged)",
+        "url": "https://bsky.app/profile/golf-monthly.co.uk.web.brid.gy/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "EyeOnMajors",
+        "url": "https://bsky.app/profile/eyeonmajors.bsky.social/rss"
+      }
+    ],
+    "gaps": "SOCIAL IS THE BIG GAP: only 4, all small/aggregator accounts (Golf Monthly bridge posts are bare URLs; EyeOnMajors is a fantasy-golf brand). Fried Egg, No Laying Up, Golf Channel, LPGA, PGA of America, Eamon Lynch, Joel Beall, Dan Rapaport, James Colgan all inactive on Bluesky (15-750d). Recommend golf X/Instagram via rss.app (e.g. PGA TOUR, Golf Channel) instead - and remove the NBA posts currently shown. Golf Channel YouTube is fresh (0.1d) but failed the tool's English heuristic. LIV Golf YouTube stale 78d. TrapDraw newest 7.1d (weekly, within 10d podcast allowance). Golf Digest/Golfweek/Bunkered RSS blocked (403/402). CBS golf only 6 items/7d."
+  }
+}

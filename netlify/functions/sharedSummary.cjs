@@ -6,6 +6,8 @@ const {
 } = require("./blobStore");
 const { requireAdminAccess } = require("./adminAccess");
 const rssAggregator = require("./rss-aggregator.cjs");
+const { getSection } = require("./section-config.cjs");
+const { getSectionFeed } = require("./section-feed-core.cjs");
 const { enforceRateLimit } = require("./rateLimit");
 const fs = require("fs");
 const path = require("path");
@@ -304,6 +306,25 @@ function resolveSummaryCategory(category = "") {
 async function getLiveSummaryItems({ topic = "", category = "" } = {}) {
   const normalizedTopic = cleanText(topic);
   const normalizedCategory = cleanText(category);
+
+  // Menu categories and sub-pages summarize their own curated headlines (the
+  // same ones the page shows). Sub-page slugs such as "congress" are not
+  // aggregator categories, so the generic path below would summarize the
+  // general news feed instead — that is how Congress got a restaurant story.
+  const section =
+    normalizedCategory && !normalizedTopic ? getSection(normalizedCategory) : null;
+  if (section) {
+    const payload = await getSectionFeed(section.slug, "news", {
+      deadlineMs: 6000,
+    }).catch(() => null);
+    const sectionItems = Array.isArray(payload?.data)
+      ? payload.data.slice(0, 8)
+      : [];
+    if (sectionItems.length >= 3) return sectionItems;
+    // A sub-page with too few headlines must not fall back to general news.
+    if (section.parent) return sectionItems;
+  }
+
   const requestSets = [
     {
       type: "news",
@@ -403,11 +424,11 @@ function buildSummaryPrompt(topic = "", category = "", items = []) {
   const cleanCategory = cleanText(category);
   const scope =
     cleanTopic && cleanCategory
-      ? `topic "${cleanTopic}" within the ${toTitleCase(cleanCategory)} news category`
+      ? `topic "${cleanTopic}" within the ${sectionLabel(cleanCategory)} news category`
       : cleanTopic
         ? `topic "${cleanTopic}"`
         : cleanCategory
-          ? `${toTitleCase(cleanCategory)} news coverage`
+          ? `${sectionLabel(cleanCategory)} news coverage`
           : "today's top global news coverage";
 
   return [
@@ -500,7 +521,7 @@ function buildEditorialSummaryFromItems(
   const scopeLabel = cleanText(topic)
     ? cleanText(topic)
     : cleanText(category)
-      ? `${toTitleCase(category)} coverage`
+      ? `${sectionLabel(category)} coverage`
       : "today's top coverage";
 
   const overview = highlightLines[0]
@@ -720,7 +741,23 @@ function scheduleSummaryRefresh(key, request = {}) {
   return refreshPromise;
 }
 
+// For warmSectionSummaries.cjs: when a section's saved summary was written
+// and whether it is a placeholder rather than Claude's briefing.
+async function readSectionSummaryStatus(slug = "") {
+  const category = resolveSummaryCategory(slug);
+  const saved = await getJsonWithMetadata(STORE_NAMES.summaries, buildSummaryKey("", category));
+  const data = saved?.data;
+  if (!data) return null;
+  const provider = String(data.provider || "");
+  return {
+    timestamp: data.timestamp || data.persistedAt || null,
+    provider,
+    isFallback: data.isFallback === true || /editorial|fallback|digest/i.test(provider),
+  };
+}
+
 exports.getLiveSummaryItems = getLiveSummaryItems;
+exports.readSectionSummaryStatus = readSectionSummaryStatus;
 exports.writeSummaryAhead = writeSummaryAhead;
 exports._test = {
   getLiveSummaryItems,

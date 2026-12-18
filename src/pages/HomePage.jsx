@@ -606,7 +606,19 @@ function HomePage({ onBreakingNewsChange }) {
           <AdBreak slot="section-break" houseAd="flow" />
         ) : null}
 
-        {/* ── 7. Videos ── */}
+        {/* ── 7. Social Media (same order as category and topic pages) ── */}
+        <div ref={socialRef} data-section="social">
+          {shouldRenderSocialSection && shouldShowSocialSection ? (
+            <Suspense fallback={<SectionLoader />}>
+              <SocialMedia
+                socialPosts={socialPosts}
+                loadingSocial={loadingSocial}
+              />
+            </Suspense>
+          ) : null}
+        </div>
+
+        {/* ── 8. Videos ── */}
         <div ref={videosRef} data-section="videos">
           {shouldRenderVideosSection && shouldShowVideosSection ? (
             <Suspense fallback={<SectionLoader />}>
@@ -619,7 +631,7 @@ function HomePage({ onBreakingNewsChange }) {
           <AdBreak slot="section-break" houseAd="heard" />
         ) : null}
 
-        {/* ── 8. Podcasts ── */}
+        {/* ── 9. Podcasts ── */}
         <div ref={podcastsRef} data-section="podcasts">
           {shouldRenderPodcastsSection && shouldShowPodcastsSection ? (
             <Suspense fallback={<SectionLoader />}>
@@ -631,18 +643,6 @@ function HomePage({ onBreakingNewsChange }) {
         {shouldRenderPodcastsSection && shouldShowPodcastsSection ? (
           <AdBreak slot="section-break" houseAd="all-angles" />
         ) : null}
-
-        {/* ── 9. Social Media ── */}
-        <div ref={socialRef} data-section="social">
-          {shouldRenderSocialSection && shouldShowSocialSection ? (
-            <Suspense fallback={<SectionLoader />}>
-              <SocialMedia
-                socialPosts={socialPosts}
-                loadingSocial={loadingSocial}
-              />
-            </Suspense>
-          ) : null}
-        </div>
 
         <Suspense fallback={<SectionLoader />}>
           <Search />

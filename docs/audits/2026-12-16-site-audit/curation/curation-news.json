@@ -1,0 +1,795 @@
+{
+  "top-stories": {
+    "keywords": [
+      "breaking news",
+      "white house",
+      "congress",
+      "supreme court",
+      "president",
+      "senate",
+      "house of representatives",
+      "federal",
+      "election",
+      "ukraine",
+      "russia",
+      "israel",
+      "gaza",
+      "china",
+      "united nations",
+      "ceasefire",
+      "investigation",
+      "veto",
+      "immigration",
+      "g20",
+      "nato",
+      "summit"
+    ],
+    "news": [
+      {
+        "source": "NPR",
+        "url": "https://feeds.npr.org/1001/rss.xml",
+        "lean": "left"
+      },
+      {
+        "source": "CBS News",
+        "url": "https://www.cbsnews.com/latest/rss/main",
+        "lean": "center"
+      },
+      {
+        "source": "ABC News",
+        "url": "https://abcnews.go.com/abcnews/topstories",
+        "lean": "center"
+      },
+      {
+        "source": "NBC News",
+        "url": "https://feeds.nbcnews.com/nbcnews/public/news",
+        "lean": "center"
+      },
+      {
+        "source": "BBC News World",
+        "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Fox News",
+        "url": "http://feeds.foxnews.com/foxnews/latest",
+        "lean": "right"
+      },
+      {
+        "source": "The Hill",
+        "url": "https://thehill.com/homenews/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Washington Examiner",
+        "url": "https://www.washingtonexaminer.com/feed/",
+        "lean": "right"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "New York Times Opinion",
+        "url": "https://rss.nytimes.com/services/xml/rss/nyt/Opinion.xml",
+        "lean": "left"
+      },
+      {
+        "source": "Washington Post Opinions",
+        "url": "https://feeds.washingtonpost.com/rss/opinions",
+        "lean": "left"
+      },
+      {
+        "source": "The Hill Opinion",
+        "url": "https://thehill.com/opinion/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "The Dispatch",
+        "url": "https://thedispatch.com/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Fox News Opinion",
+        "url": "https://moxie.foxnews.com/google-publisher/opinion.xml",
+        "lean": "right"
+      },
+      {
+        "source": "National Review",
+        "url": "https://www.nationalreview.com/feed/",
+        "lean": "right"
+      }
+    ],
+    "videos": [
+      {
+        "source": "PBS NewsHour",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6ZFN9Tx6xh-skXCuRHCDpQ"
+      },
+      {
+        "source": "Associated Press",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC52X5wxOL_s5yw0dQk7NtgA"
+      },
+      {
+        "source": "Reuters",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChqUTb7kYRX8-EiaN3XFrSQ"
+      },
+      {
+        "source": "NBC News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeY0bbntWzzVIaj2z3QigXg"
+      },
+      {
+        "source": "ABC News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCBi2mrWuNuyYy4gbM6fU18Q"
+      },
+      {
+        "source": "CBS News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8p1vwvWtl6T73JiExfWs1g"
+      },
+      {
+        "source": "Fox News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXIJgqnII2ZOINSWNOGFThA"
+      },
+      {
+        "source": "NewsNation",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCjG8NtOig0USdrT5D1FpxQ"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "Up First from NPR",
+        "url": "https://feeds.npr.org/510318/podcast.xml"
+      },
+      {
+        "source": "The Daily (NYT)",
+        "url": "https://feeds.simplecast.com/Sl5CSM3S"
+      },
+      {
+        "source": "Start Here (ABC News)",
+        "url": "https://feeds.megaphone.fm/ESP8447327256"
+      },
+      {
+        "source": "The Fox News Rundown",
+        "url": "https://feeds.megaphone.fm/FOXM1880458659"
+      },
+      {
+        "source": "Global News Podcast (BBC)",
+        "url": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss"
+      },
+      {
+        "source": "NPR News Now",
+        "url": "https://feeds.npr.org/500005/podcast.xml"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Reuters",
+        "url": "https://bsky.app/profile/reuters.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "NPR",
+        "url": "https://bsky.app/profile/npr.org/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "CBS News",
+        "url": "https://bsky.app/profile/cbsnews.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "NBC News",
+        "url": "https://bsky.app/profile/nbcnews.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Hill",
+        "url": "https://bsky.app/profile/thehill.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Axios",
+        "url": "https://bsky.app/profile/axios.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Free Press",
+        "url": "https://bsky.app/profile/thefp.com/rss"
+      }
+    ],
+    "gaps": "None vs targets. Right-leaning Bluesky options are thin (The Free Press, NY Post, Reason post actively; Washington Examiner, The Dispatch, AP official accounts are dormant). Guardian RSS returned 403 to the verifier; BBC front-page feed (news/rss.xml) reported a future-dated item so the BBC World feed is used instead."
+  },
+  "us-news": {
+    "keywords": [
+      "congress",
+      "white house",
+      "supreme court",
+      "federal",
+      "senate",
+      "house republicans",
+      "house democrats",
+      "governor",
+      "state legislature",
+      "immigration",
+      "border patrol",
+      "fbi",
+      "justice department",
+      "doj",
+      "pentagon",
+      "national guard",
+      "medicaid",
+      "social security",
+      "midterm",
+      "americans",
+      "u.s.",
+      "nationwide",
+      "trump administration"
+    ],
+    "news": [
+      {
+        "source": "NPR National",
+        "url": "https://feeds.npr.org/1003/rss.xml",
+        "lean": "left"
+      },
+      {
+        "source": "CBS News U.S.",
+        "url": "https://www.cbsnews.com/latest/rss/us",
+        "lean": "center"
+      },
+      {
+        "source": "ABC News U.S.",
+        "url": "https://abcnews.go.com/abcnews/usheadlines",
+        "lean": "center"
+      },
+      {
+        "source": "BBC News US & Canada",
+        "url": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Fox News U.S.",
+        "url": "https://moxie.foxnews.com/google-publisher/us.xml",
+        "lean": "right"
+      },
+      {
+        "source": "New York Post U.S. News",
+        "url": "https://nypost.com/us-news/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Times National",
+        "url": "https://www.washingtontimes.com/rss/headlines/news/national/",
+        "lean": "right"
+      },
+      {
+        "source": "The Hill",
+        "url": "https://thehill.com/homenews/feed/",
+        "lean": "center"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "New York Times Opinion",
+        "url": "https://rss.nytimes.com/services/xml/rss/nyt/Opinion.xml",
+        "lean": "left"
+      },
+      {
+        "source": "The Atlantic",
+        "url": "https://www.theatlantic.com/feed/all/",
+        "lean": "left"
+      },
+      {
+        "source": "Washington Post Opinions",
+        "url": "https://feeds.washingtonpost.com/rss/opinions",
+        "lean": "left"
+      },
+      {
+        "source": "The Hill Opinion",
+        "url": "https://thehill.com/opinion/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Washington Examiner Opinion",
+        "url": "https://www.washingtonexaminer.com/opinion/feed/",
+        "lean": "right"
+      },
+      {
+        "source": "National Review The Corner",
+        "url": "https://www.nationalreview.com/corner/feed/",
+        "lean": "right"
+      }
+    ],
+    "videos": [
+      {
+        "source": "PBS NewsHour",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC6ZFN9Tx6xh-skXCuRHCDpQ"
+      },
+      {
+        "source": "The Hill",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCPWXiRWZ29zrxPFIQT7eHSA"
+      },
+      {
+        "source": "NBC News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCeY0bbntWzzVIaj2z3QigXg"
+      },
+      {
+        "source": "CBS News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC8p1vwvWtl6T73JiExfWs1g"
+      },
+      {
+        "source": "NewsNation",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCCjG8NtOig0USdrT5D1FpxQ"
+      },
+      {
+        "source": "Fox News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXIJgqnII2ZOINSWNOGFThA"
+      },
+      {
+        "source": "MS NOW",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCaXkIU1QidjPwiAYu6GcHjg"
+      },
+      {
+        "source": "Newsmax",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCx6h-dWzJ5NpAlja1YsApdg"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "Up First from NPR",
+        "url": "https://feeds.npr.org/510318/podcast.xml"
+      },
+      {
+        "source": "Consider This from NPR",
+        "url": "https://feeds.npr.org/510355/podcast.xml"
+      },
+      {
+        "source": "The NPR Politics Podcast",
+        "url": "https://feeds.npr.org/510310/podcast.xml"
+      },
+      {
+        "source": "Today, Explained (Vox)",
+        "url": "https://feeds.megaphone.fm/VMP5705694065"
+      },
+      {
+        "source": "Start Here (ABC News)",
+        "url": "https://feeds.megaphone.fm/ESP8447327256"
+      },
+      {
+        "source": "The Fox News Rundown",
+        "url": "https://feeds.megaphone.fm/FOXM1880458659"
+      },
+      {
+        "source": "The Daily (NYT)",
+        "url": "https://feeds.simplecast.com/Sl5CSM3S"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "NPR",
+        "url": "https://bsky.app/profile/npr.org/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "CBS News",
+        "url": "https://bsky.app/profile/cbsnews.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Hill",
+        "url": "https://bsky.app/profile/thehill.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Axios",
+        "url": "https://bsky.app/profile/axios.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Washington Post",
+        "url": "https://bsky.app/profile/washingtonpost.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "New York Post",
+        "url": "https://bsky.app/profile/nypost.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Reason Magazine",
+        "url": "https://bsky.app/profile/reason.com/rss"
+      }
+    ],
+    "gaps": "None vs targets. NY Post Bluesky mixes in sports; rely on keyword filter. The Atlantic feed covers all topics (mostly US politics/culture)."
+  },
+  "world-news": {
+    "keywords": [
+      "ukraine",
+      "russia",
+      "kremlin",
+      "putin",
+      "zelensky",
+      "israel",
+      "gaza",
+      "lebanon",
+      "syria",
+      "iran",
+      "china",
+      "beijing",
+      "taiwan",
+      "united nations",
+      "nato",
+      "european union",
+      "diplomacy",
+      "ceasefire",
+      "foreign minister",
+      "prime minister",
+      "embassy",
+      "sanctions",
+      "refugees",
+      "g20",
+      "middle east"
+    ],
+    "news": [
+      {
+        "source": "BBC News World",
+        "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+        "lean": "center"
+      },
+      {
+        "source": "NPR World",
+        "url": "https://feeds.npr.org/1004/rss.xml",
+        "lean": "left"
+      },
+      {
+        "source": "Al Jazeera English",
+        "url": "https://www.aljazeera.com/xml/rss/all.xml",
+        "lean": "left"
+      },
+      {
+        "source": "France 24",
+        "url": "https://www.france24.com/en/rss",
+        "lean": "center"
+      },
+      {
+        "source": "Sky News World",
+        "url": "https://feeds.skynews.com/feeds/rss/world.xml",
+        "lean": "center"
+      },
+      {
+        "source": "CBS News World",
+        "url": "https://www.cbsnews.com/latest/rss/world",
+        "lean": "center"
+      },
+      {
+        "source": "ABC News International",
+        "url": "https://abcnews.go.com/abcnews/internationalheadlines",
+        "lean": "center"
+      },
+      {
+        "source": "Fox News World",
+        "url": "https://moxie.foxnews.com/google-publisher/world.xml",
+        "lean": "right"
+      },
+      {
+        "source": "Washington Times World",
+        "url": "https://www.washingtontimes.com/rss/headlines/news/world/",
+        "lean": "right"
+      },
+      {
+        "source": "New York Post World News",
+        "url": "https://nypost.com/world-news/feed/",
+        "lean": "right"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Foreign Policy",
+        "url": "https://foreignpolicy.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Foreign Affairs",
+        "url": "https://www.foreignaffairs.com/rss.xml",
+        "lean": "center"
+      },
+      {
+        "source": "Project Syndicate",
+        "url": "https://www.project-syndicate.org/rss",
+        "lean": "center"
+      },
+      {
+        "source": "War on the Rocks",
+        "url": "https://warontherocks.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "The Nation (World)",
+        "url": "https://www.thenation.com/subject/world/feed/",
+        "lean": "left"
+      },
+      {
+        "source": "The National Interest",
+        "url": "https://nationalinterest.org/feed",
+        "lean": "right"
+      }
+    ],
+    "videos": [
+      {
+        "source": "BBC News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC16niRr50-MSBwiO3YDb3RA"
+      },
+      {
+        "source": "Al Jazeera English",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCNye-wNBqNL5ZzHSJj3l8Bg"
+      },
+      {
+        "source": "DW News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCknLrEdhRCp1aegoMqRaCZg"
+      },
+      {
+        "source": "FRANCE 24 English",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQfwfsi5VrQ8yKZ-UWmAEFg"
+      },
+      {
+        "source": "Sky News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCoMdktPbSTixAyNGwb-UYkQ"
+      },
+      {
+        "source": "Reuters",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UChqUTb7kYRX8-EiaN3XFrSQ"
+      },
+      {
+        "source": "Associated Press",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC52X5wxOL_s5yw0dQk7NtgA"
+      },
+      {
+        "source": "Guardian News",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCIRYBXDze5krPDzAEOxFGVA"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "Global News Podcast (BBC)",
+        "url": "https://podcasts.files.bbci.co.uk/p02nq0gn.rss"
+      },
+      {
+        "source": "The Global Story (BBC)",
+        "url": "https://podcasts.files.bbci.co.uk/w13xtvsd.rss"
+      },
+      {
+        "source": "The World (PRX/GBH)",
+        "url": "https://latest-edition.feed.theworld.org/"
+      },
+      {
+        "source": "The Intelligence (The Economist)",
+        "url": "https://feeds.acast.com/public/shows/theintelligencepodcast"
+      },
+      {
+        "source": "Ukraine: The Latest (The Telegraph)",
+        "url": "https://feeds.acast.com/public/shows/ukraine-the-latest"
+      },
+      {
+        "source": "Foreign Policy Live",
+        "url": "https://feeds.megaphone.fm/FGP8797000077"
+      },
+      {
+        "source": "The Rest Is Politics",
+        "url": "https://feeds.acast.com/public/shows/the-rest-is-politics"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Reuters",
+        "url": "https://bsky.app/profile/reuters.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Al Jazeera English",
+        "url": "https://bsky.app/profile/aljazeera.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "FRANCE 24 English",
+        "url": "https://bsky.app/profile/en.france24.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Kyiv Independent",
+        "url": "https://bsky.app/profile/kyivindependent.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Foreign Policy",
+        "url": "https://bsky.app/profile/foreignpolicy.com/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Guardian",
+        "url": "https://bsky.app/profile/theguardian.com/rss"
+      }
+    ],
+    "gaps": "None vs targets. Foreign Policy Live is weekly (newest 7.4 days at check). Sky News and DW News Bluesky accounts are dormant/empty, so excluded. Social has no right-leaning world-focused account that is active on Bluesky."
+  },
+  "media-industry": {
+    "keywords": [
+      "journalism",
+      "journalist",
+      "newsroom",
+      "press freedom",
+      "publisher",
+      "newspaper",
+      "local news",
+      "cable news",
+      "broadcast network",
+      "anchor",
+      "cnn",
+      "ms now",
+      "fox news channel",
+      "bbc",
+      "npr",
+      "pbs",
+      "streaming deal",
+      "media company",
+      "paramount",
+      "skydance",
+      "warner bros. discovery",
+      "newsletter",
+      "substack",
+      "podcaster",
+      "editor-in-chief"
+    ],
+    "news": [
+      {
+        "source": "Poynter",
+        "url": "https://www.poynter.org/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Nieman Lab",
+        "url": "https://www.niemanlab.org/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Columbia Journalism Review",
+        "url": "https://www.cjr.org/feed",
+        "lean": "left"
+      },
+      {
+        "source": "TheWrap Media & Platforms",
+        "url": "https://www.thewrap.com/category/media/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Committee to Protect Journalists",
+        "url": "https://cpj.org/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Journalism UK",
+        "url": "https://www.journalism.co.uk/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Mediaite",
+        "url": "https://www.mediaite.com/feed/",
+        "lean": "center"
+      },
+      {
+        "source": "Hollywood Reporter Business",
+        "url": "https://www.hollywoodreporter.com/c/business/business-news/feed/",
+        "lean": "center"
+      }
+    ],
+    "opinions": [
+      {
+        "source": "Margaret Sullivan (American Crisis)",
+        "url": "https://margaretsullivan.substack.com/feed",
+        "lean": "left"
+      },
+      {
+        "source": "Puck",
+        "url": "https://www.puck.news/feed",
+        "lean": "center"
+      },
+      {
+        "source": "NewsBusters (Media Research Center)",
+        "url": "https://www.newsbusters.org/rss.xml",
+        "lean": "right"
+      },
+      {
+        "source": "Racket News (Matt Taibbi)",
+        "url": "https://www.racket.news/feed",
+        "lean": "right"
+      }
+    ],
+    "videos": [
+      {
+        "source": "Mediaite",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCGJNv0jLqnkp9VbEXTbRd5w"
+      },
+      {
+        "source": "Freedom of the Press Foundation",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWbD75COMZwBUpZ7u3KYnfA"
+      },
+      {
+        "source": "The Poynter Institute",
+        "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCXiPS-hRRbycfMWkwM60ThQ"
+      }
+    ],
+    "podcasts": [
+      {
+        "source": "On the Media (WNYC)",
+        "url": "https://feeds.simplecast.com/o4jAFXaw"
+      },
+      {
+        "source": "The Media Show (BBC Radio 4)",
+        "url": "https://podcasts.files.bbci.co.uk/b00dv9hq.rss"
+      },
+      {
+        "source": "The Press Box (The Ringer)",
+        "url": "https://feeds.megaphone.fm/the-press-box"
+      },
+      {
+        "source": "The Town with Matthew Belloni",
+        "url": "https://feeds.megaphone.fm/the-town-with-matthew-belloni"
+      },
+      {
+        "source": "The Kicker (CJR)",
+        "url": "https://rss.buzzsprout.com/2346292.rss"
+      }
+    ],
+    "social": [
+      {
+        "platform": "Bluesky",
+        "source": "Nieman Lab",
+        "url": "https://bsky.app/profile/niemanlab.org/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Press Gazette",
+        "url": "https://bsky.app/profile/pressgazette.co.uk/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Columbia Journalism Review",
+        "url": "https://bsky.app/profile/columjournreview.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Brian Stelter",
+        "url": "https://bsky.app/profile/brianstelter.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Oliver Darcy (Status)",
+        "url": "https://bsky.app/profile/oliverdarcy.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Committee to Protect Journalists",
+        "url": "https://bsky.app/profile/pressfreedom.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Freedom of the Press Foundation",
+        "url": "https://bsky.app/profile/freedom.press/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "The Poynter Institute",
+        "url": "https://bsky.app/profile/poynterinstitute.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "Reuters Institute",
+        "url": "https://bsky.app/profile/reutersinstitute.bsky.social/rss"
+      },
+      {
+        "platform": "Bluesky",
+        "source": "David Folkenflik (NPR)",
+        "url": "https://bsky.app/profile/davidfolkenflik.bsky.social/rss"
+      }
+    ],
+    "gaps": "Videos: only 3 dedicated channels verified (target 5); Poynter posts infrequently (1 video in last 7d). Reliable Sources/MediaBuzz/Ankler/Ad Age YouTube channels could not be verified (handle mismatch or YouTube 503 rate limiting); Nieman Lab, Reuters Institute and Press Gazette YouTube channels are stale; Hollywood Reporter/Variety/TheWrap YouTube are celebrity-heavy and excluded. Mediaite and Hollywood Reporter Business news feeds are partly off-topic (politics / studio business), so keyword filtering is needed. Press Gazette, Guardian Media, Semafor Media, Axios Media Trends RSS were 403/404; Status RSS flagged non-English by verifier; CNN Reliable Sources podcast feed is dead (2022). Opinion has 4 sources, Puck mixes media with politics/Hollywood."
+  }
+}
